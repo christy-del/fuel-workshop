@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Validate 00_context/ before any workflow is allowed to use it.
+
+Usage:  python3 validate_context.py <workspace_dir> <YYYY-MM>
+Exit code 0 = valid, 1 = invalid (problems printed). Writes nothing.
+"""
+import glob, json, os, sys
+
+PL_CATS = {"revenue", "cogs", "sm", "rnd", "ga", "da", "interest", "tax", "other_income_expense"}
+BS_CATS = {"cash", "ar", "prepaid", "fixed_assets", "other_current_assets", "other_assets", "ap", "accrued",
+           "deferred_revenue", "debt", "other_current_liabilities", "other_liabilities", "equity"}
+ROLES_SINGLE = ["gl_detail", "revenue_by_customer", "ar_aging", "ap_aging", "payroll"]
+NORM_CLASSES = {"one_time", "temporary", "error", "recurring", "variable", "timing"}
+
+
+def main(ws, period):
+    ctx = os.path.join(ws, "00_context")
+    errs, warns = [], []
+    need = ["company_profile.md", "data_map.json", "thresholds.json", "known_events.md", "context_log.md"]
+    for f in need:
+        if not os.path.exists(os.path.join(ctx, f)):
+            errs.append(f"missing 00_context/{f}")
+    if errs:
+        return report(errs, warns)
+    dm = json.load(open(os.path.join(ctx, "data_map.json")))
+    th = json.load(open(os.path.join(ctx, "thresholds.json")))
+    inp = os.path.join(ws, "01_inputs", period)
+
+    files = dm.get("files", {})
+    for role in ROLES_SINGLE:
+        pat = files.get(role)
+        if not pat:
+            errs.append(f"data_map.files.{role} not set (use null + reason in data_map.unavailable if truly missing)")
+            continue
+        hits = glob.glob(os.path.join(inp, pat))
+        if len(hits) != 1:
+            errs.append(f"data_map.files.{role} pattern '{pat}' matches {len(hits)} files in 01_inputs/{period} (need exactly 1)")
+    banks = files.get("bank_statements") or []
+    if not banks:
+        errs.append("data_map.files.bank_statements: list at least one pattern")
+    for pat in banks:
+        if len(glob.glob(os.path.join(inp, pat))) != 1:
+            errs.append(f"bank pattern '{pat}' does not match exactly 1 file")
+    st = files.get("statements")
+    if st:
+        for k in ("pl", "bs", "cf"):
+            if not st.get(k) or len(glob.glob(os.path.join(inp, st[k]))) != 1:
+                errs.append(f"data_map.files.statements.{k} must match exactly 1 file")
+    else:
+        if not files.get("financial_statements") or len(glob.glob(os.path.join(inp, files["financial_statements"]))) != 1:
+            errs.append("set data_map.files.statements {pl,bs,cf} (CSV) or files.financial_statements (xlsx) + sheets")
+        for k in ("pl", "bs", "cf"):
+            if not dm.get("sheets", {}).get(k):
+                errs.append(f"data_map.sheets.{k} missing")
+
+    plm, bsm = dm.get("pl_mapping", {}), dm.get("bs_mapping", {})
+    for code, cat in plm.items():
+        if cat not in PL_CATS:
+            errs.append(f"pl_mapping {code} -> '{cat}' is not one of {sorted(PL_CATS)}")
+    for code, cat in bsm.items():
+        if cat not in BS_CATS:
+            errs.append(f"bs_mapping {code} -> '{cat}' is not one of {sorted(BS_CATS)}")
+    scan_p = os.path.join(ctx, "_scan.json")
+    if os.path.exists(scan_p):
+        scan = json.load(open(scan_p))
+        for a in scan.get("pl_accounts", []):
+            if a["code"] not in plm:
+                errs.append(f"P&L account {a['code']} {a['name']} is not mapped")
+        for a in scan.get("bs_accounts", []):
+            if a["code"] not in bsm:
+                errs.append(f"BS account {a['code']} {a['name']} is not mapped")
+    else:
+        warns.append("_scan.json not found - cannot confirm every account is mapped")
+    if not dm.get("payroll_department_map"):
+        warns.append("payroll_department_map missing - payroll tie-out will be skipped")
+    sot = dm.get("source_of_truth", {})
+    for k in ("cash", "pl_bs"):
+        if k not in sot:
+            errs.append(f"data_map.source_of_truth.{k} missing")
+
+    m = th.get("materiality", {})
+    for k in ("mom_pct", "mom_abs"):
+        if not isinstance(m.get(k), (int, float)):
+            errs.append(f"thresholds.materiality.{k} must be a number")
+    if th.get("archetype") not in ("saas", "services", "ecommerce", "marketplace", "other"):
+        errs.append("thresholds.archetype must be saas|services|ecommerce|marketplace|other")
+    pol = th.get("normalization_policy", {})
+    for k in ("exclude", "include"):
+        bad = set(pol.get(k, [])) - NORM_CLASSES
+        if bad or not pol.get(k):
+            errs.append(f"thresholds.normalization_policy.{k} invalid: {bad or 'empty'}")
+    if th.get("runway_basis") not in ("trailing_3m", "trailing_6m", "trailing_12m"):
+        errs.append("thresholds.runway_basis must be trailing_3m|trailing_6m|trailing_12m")
+    bm = th.get("benchmarks", {})
+    for key in ("gross_margin_pct", "ebitda_margin_pct", "opex_pct_rev", "dso_days", "current_ratio", "debt_to_equity", "runway_months"):
+        if key not in bm:
+            errs.append(f"thresholds.benchmarks.{key} missing")
+    log = open(os.path.join(ctx, "context_log.md")).read()
+    if period not in log and period.replace("-", "") not in log:
+        warns.append(f"context_log.md has no entry mentioning {period}")
+    return report(errs, warns)
+
+
+def report(errs, warns):
+    for w in warns:
+        print("WARN  " + w)
+    for e in errs:
+        print("ERROR " + e)
+    print("CONTEXT VALID" if not errs else f"CONTEXT INVALID ({len(errs)} errors)")
+    return 0 if not errs else 1
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    sys.exit(main(sys.argv[1], sys.argv[2]))

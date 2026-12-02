@@ -1,0 +1,55 @@
+# CFO × Claude workshop — accurate finance automations
+
+Kit for a 30-minute hands-on workshop: build a monthly financial analysis on Claude that gives the
+**same structure every month, every number traceable, and errors caught before the CFO sees them.**
+
+## What's inside
+
+| Folder | What |
+|---|---|
+| `plugins/finance-context-builder` | Skill that scans a company folder, pre-fills the context and asks the CFO 5–7 questions → `00_context/` |
+| `plugins/basic-reports-analysis` | 6 skills: orchestrator → intake → statements analysis → insights → QA → report |
+| `workspace-template/Brightwave` | Fictional SaaS company with 14 months of raw data (QuickBooks P&L / BS / CF exports, GL, AR/AP aging, payroll, bank statements) |
+
+## Install (Claude desktop app → Cowork)
+
+1. **Customize → Plugins → Add → Add marketplace** → paste `https://github.com/christy-del/fuel-workshop`.
+   Install **finance-context-builder** and **basic-reports-analysis**.
+2. Download this repository: green **Code** button → **Download ZIP**, unzip it.
+   *Fallback for step 1:* **Customize → Plugins → Add → Upload plugin** and pick the folders
+   `plugins/finance-context-builder` and `plugins/basic-reports-analysis` from the unzipped repo (or zip each folder and upload the zip).
+3. Copy `workspace-template/Brightwave` to e.g. `Documents/CFO-Workshop/Brightwave`.
+4. In Cowork create a project **CFO Workshop** and add the `Brightwave` folder to it.
+5. Check: in a new chat in that project type *"What plugins and folders do you have access to?"* —
+   you should see both plugins and the Brightwave folder.
+
+Claude Code users: `/plugin marketplace add christy-del/fuel-workshop`, then
+`/plugin install finance-context-builder@fuel-workshop` and `/plugin install basic-reports-analysis@fuel-workshop`.
+
+## Run
+
+```
+Build the finance context for Brightwave for 2026-07.      (answer the questions from Brightwave_company_brief.md)
+Run the basic reports analysis for Brightwave, 2026-07.
+```
+
+## Folder contract
+
+```
+<Company>/
+  00_context/            context: company profile, data map, thresholds, known events, change log
+  01_inputs/<YYYY-MM>/   raw data for the month (read-only)
+  02_working/<YYYY-MM>/  every step's output = audit trail
+  03_outputs/<YYYY-MM>/  final HTML report
+```
+
+## Design principles
+
+1. **Context first** — thresholds, mappings and known events are written once, not re-typed in prompts.
+2. **Numbers by script, words by model** — the model never adds up a column.
+3. **Intake checks integrity, not just presence** — BS balances, CF ties, GL ties, bank ties, duplicates.
+4. **Separate QA gate** — explanations are checked against the numbers before the report is built.
+5. **Fixed template** — stable layout and formulas; only numbers and checked explanations change.
+6. **Everything leaves a trail** — `02_working/` shows which step produced which number.
+
+All data is fictional. MIT licence. Made by Christy (Fuel Finance).

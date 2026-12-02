@@ -1,0 +1,7 @@
+{
+  "name": "basic-reports-analysis",
+  "version": "1.0.0",
+  "description": "Monthly financial analysis workflow for one company folder: intake (completeness + integrity checks) -> statements analysis (P&L, cash flow, ratios, computed by script) -> evidence pack -> insights (root causes by the model) -> QA gate (explanations checked against the numbers) -> fixed-template HTML report. Requires 00_context built by finance-context-builder.",
+  "author": {"name": "Christy - Fuel Finance"},
+  "keywords": ["finance", "cfo", "fp&a", "monthly analysis", "variance", "cash flow"]
+}

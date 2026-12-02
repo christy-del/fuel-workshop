@@ -1,0 +1,43 @@
+{
+  "_note": "Default Healthy/Watch bands by archetype. Anything worse than Watch = At Risk. CFO targets in thresholds.json override these. Lower-is-better metrics use *_max keys.",
+  "universal": {
+    "current_ratio": {"healthy_min": 1.5, "watch_min": 1.0},
+    "debt_to_equity": {"healthy_max": 1.0, "watch_max": 2.0},
+    "runway_months": {"healthy_min": 12, "watch_min": 6},
+    "interest_coverage": {"healthy_min": 5.0, "watch_min": 2.0},
+    "top1_customer_pct": {"healthy_max": 15, "watch_max": 25},
+    "ar_overdue_60_pct": {"healthy_max": 5, "watch_max": 10}
+  },
+  "saas": {
+    "gross_margin_pct": {"healthy_min": 75, "watch_min": 60},
+    "ebitda_margin_pct": {"healthy_min": 15, "watch_min": 0},
+    "opex_pct_rev": {"healthy_max": 60, "watch_max": 80},
+    "sm_pct_rev": {"healthy_max": 40, "watch_max": 55},
+    "rnd_pct_rev": {"healthy_max": 30, "watch_max": 40},
+    "ga_pct_rev": {"healthy_max": 15, "watch_max": 20},
+    "dso_days": {"healthy_max": 30, "watch_max": 45},
+    "ocf_to_ebitda": {"healthy_min": 0.8, "watch_min": 0.4},
+    "rule_of_40": {"healthy_min": 40, "watch_min": 25}
+  },
+  "services": {
+    "gross_margin_pct": {"healthy_min": 50, "watch_min": 35},
+    "ebitda_margin_pct": {"healthy_min": 15, "watch_min": 5},
+    "opex_pct_rev": {"healthy_max": 40, "watch_max": 55},
+    "dso_days": {"healthy_max": 45, "watch_max": 60},
+    "ocf_to_ebitda": {"healthy_min": 0.8, "watch_min": 0.4}
+  },
+  "ecommerce": {
+    "gross_margin_pct": {"healthy_min": 40, "watch_min": 25},
+    "ebitda_margin_pct": {"healthy_min": 10, "watch_min": 3},
+    "opex_pct_rev": {"healthy_max": 30, "watch_max": 40},
+    "dso_days": {"healthy_max": 15, "watch_max": 30},
+    "ocf_to_ebitda": {"healthy_min": 0.7, "watch_min": 0.3}
+  },
+  "marketplace": {
+    "gross_margin_pct": {"healthy_min": 60, "watch_min": 40},
+    "ebitda_margin_pct": {"healthy_min": 10, "watch_min": 0},
+    "opex_pct_rev": {"healthy_max": 45, "watch_max": 60},
+    "dso_days": {"healthy_max": 30, "watch_max": 45},
+    "ocf_to_ebitda": {"healthy_min": 0.7, "watch_min": 0.3}
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "fuel-workshop",
+  "owner": {
+    "name": "Christy - Fuel Finance"
+  },
+  "metadata": {
+    "description": "Workshop kit: build accurate finance automations on Claude. Two plugins: finance-context-builder and basic-reports-analysis.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "finance-context-builder",
+      "source": "./plugins/finance-context-builder",
+      "description": "Builds and updates the finance context (data map, account mapping, thresholds, known events) by scanning the company folder and a 5-7 question CFO interview.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "basic-reports-analysis",
+      "source": "./plugins/basic-reports-analysis",
+      "description": "Monthly P&L / cash-flow / balance-sheet analysis with intake integrity checks, script-computed metrics, model-written insights, a QA gate and a fixed-template HTML report.",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "finance-context-builder",
+  "version": "1.0.0",
+  "description": "Builds and updates the finance context layer (company profile, data map, account mapping, thresholds, known events) that analysis workflows read first. Scans the company folder, pre-fills, asks the CFO 5-7 questions, validates.",
+  "author": {"name": "Christy - Fuel Finance"},
+  "keywords": ["finance", "cfo", "context", "fp&a"]
+}

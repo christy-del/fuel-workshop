@@ -1,0 +1,613 @@
+Date,Journal No,Account,Account Name,Description,Counterparty,Reference,Debit,Credit
+2025-06-01,JE-50001,7100,Rent & Office,Office rent,Regus,RENT-2506,4500,
+2025-06-30,JE-50002,4000,Subscription Revenue,Subscription revenue,Acme Logistics,REV-2506,,14630
+2025-06-30,JE-50003,4000,Subscription Revenue,Subscription revenue,Bluepeak Retail,REV-2506,,12020
+2025-06-30,JE-50004,4000,Subscription Revenue,Subscription revenue,Cobalt Health,REV-2506,,11290
+2025-06-30,JE-50005,4000,Subscription Revenue,Subscription revenue,Driftwood Media,REV-2506,,10030
+2025-06-30,JE-50006,4000,Subscription Revenue,Subscription revenue,Ember Foods,REV-2506,,9610
+2025-06-30,JE-50007,4000,Subscription Revenue,Subscription revenue,Fathom Labs,REV-2506,,9200
+2025-06-30,JE-50008,4000,Subscription Revenue,Subscription revenue,Gridline Energy,REV-2506,,8780
+2025-06-30,JE-50009,4000,Subscription Revenue,Subscription revenue,Harbor Freight Co,REV-2506,,8360
+2025-06-30,JE-50010,4000,Subscription Revenue,Subscription revenue,Ironclad Security,REV-2506,,7940
+2025-06-30,JE-50011,4000,Subscription Revenue,Subscription revenue,Juniper Travel,REV-2506,,7520
+2025-06-30,JE-50012,4000,Subscription Revenue,Subscription revenue,Kestrel Labs,REV-2506,,7310
+2025-06-30,JE-50013,4000,Subscription Revenue,Subscription revenue,Lumen Education,REV-2506,,7110
+2025-06-30,JE-50014,4000,Subscription Revenue,Subscription revenue,Meridian Legal,REV-2506,,6690
+2025-06-30,JE-50015,4000,Subscription Revenue,Subscription revenue,Nimbus Games,REV-2506,,6270
+2025-06-30,JE-50016,4000,Subscription Revenue,Subscription revenue,Orchid Wellness,REV-2506,,5850
+2025-06-30,JE-50017,4000,Subscription Revenue,Subscription revenue,Pinecrest Realty,REV-2506,,5430
+2025-06-30,JE-50018,4000,Subscription Revenue,Subscription revenue,Quarry Analytics,REV-2506,,5020
+2025-06-30,JE-50019,4000,Subscription Revenue,Subscription revenue,Redwood Capital,REV-2506,,4600
+2025-06-30,JE-50020,4000,Subscription Revenue,Subscription revenue,Sable Fashion,REV-2506,,4180
+2025-06-30,JE-50021,4000,Subscription Revenue,Subscription revenue,Tidewater Ports,REV-2506,,3760
+2025-06-30,JE-50022,4000,Subscription Revenue,Subscription revenue,Halcyon Media,REV-2506,,3970
+2025-06-30,JE-50023,4000,Subscription Revenue,Subscription revenue,Umbra Insurance,REV-2506,,5710
+2025-06-30,JE-50024,4000,Subscription Revenue,Subscription revenue,Vector Telecom,REV-2506,,5500
+2025-06-30,JE-50025,4000,Subscription Revenue,Subscription revenue,Willow Banking,REV-2506,,7000
+2025-06-30,JE-50026,4100,Professional Services Revenue,Implementation fees,Various,SVC-2506,,1550
+2025-06-30,JE-50027,5000,Hosting - AWS,AWS compute & storage,Amazon Web Services,AWS-2506,16000,
+2025-06-30,JE-50028,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2506,4200,
+2025-06-30,JE-50029,5100,Customer Support Payroll,Support team payroll (fully loaded),Gusto Payroll,PR-2506,13638,
+2025-06-30,JE-50030,5200,Third-Party Software (COGS),"Zendesk, Twilio",Various SaaS,SW-2506,2500,
+2025-06-30,JE-50031,6000,Sales & Marketing Payroll,S&M team payroll (fully loaded),Gusto Payroll,PR-2506,31647,
+2025-06-30,JE-50032,6010,Sales Commissions,Commissions on new bookings,Sales team,COM-2506,1500,
+2025-06-30,JE-50033,6100,Paid Advertising,Google & LinkedIn Ads,Google Ads / LinkedIn,ADS-2506,9860,
+2025-06-30,JE-50034,6200,Marketing Tools & Events,"HubSpot, events",HubSpot,MKT-2506,3000,
+2025-06-30,JE-50035,6500,Engineering Payroll,Engineering payroll (fully loaded),Gusto Payroll,PR-2506,66184,
+2025-06-30,JE-50036,6510,Dev Tools & Software,"GitHub, JetBrains, Datadog",Various SaaS,DEV-2506,4000,
+2025-06-30,JE-50037,7000,G&A Payroll,G&A payroll (fully loaded),Gusto Payroll,PR-2506,18111,
+2025-06-30,JE-50038,7200,Professional Fees,Accounting & legal,Baker & Lowe LLP,PF-2506,1900,
+2025-06-30,JE-50039,7300,Insurance & Other,Insurance amortization,Hiscox,INS-2506,1200,
+2025-06-30,JE-50040,8000,Depreciation & Amortization,Monthly depreciation,-,DEP-2506,4000,
+2025-06-30,JE-50041,8100,Interest Expense,Term loan interest,SVB Term Loan,INT-0,707,
+2025-06-30,JE-50042,8200,Income Tax Expense,Income tax provision (paid monthly),IRS,TAX-0,,
+2025-07-01,JE-50043,7100,Rent & Office,Office rent,Regus,RENT-2507,4500,
+2025-07-31,JE-50044,4000,Subscription Revenue,Subscription revenue,Acme Logistics,REV-2507,,15130
+2025-07-31,JE-50045,4000,Subscription Revenue,Subscription revenue,Bluepeak Retail,REV-2507,,12430
+2025-07-31,JE-50046,4000,Subscription Revenue,Subscription revenue,Cobalt Health,REV-2507,,11670
+2025-07-31,JE-50047,4000,Subscription Revenue,Subscription revenue,Driftwood Media,REV-2507,,10370
+2025-07-31,JE-50048,4000,Subscription Revenue,Subscription revenue,Ember Foods,REV-2507,,9940
+2025-07-31,JE-50049,4000,Subscription Revenue,Subscription revenue,Fathom Labs,REV-2507,,9510
+2025-07-31,JE-50050,4000,Subscription Revenue,Subscription revenue,Gridline Energy,REV-2507,,9080
+2025-07-31,JE-50051,4000,Subscription Revenue,Subscription revenue,Harbor Freight Co,REV-2507,,8640
+2025-07-31,JE-50052,4000,Subscription Revenue,Subscription revenue,Ironclad Security,REV-2507,,8210
+2025-07-31,JE-50053,4000,Subscription Revenue,Subscription revenue,Juniper Travel,REV-2507,,7780
+2025-07-31,JE-50054,4000,Subscription Revenue,Subscription revenue,Kestrel Labs,REV-2507,,7560
+2025-07-31,JE-50055,4000,Subscription Revenue,Subscription revenue,Lumen Education,REV-2507,,7350
+2025-07-31,JE-50056,4000,Subscription Revenue,Subscription revenue,Meridian Legal,REV-2507,,6920
+2025-07-31,JE-50057,4000,Subscription Revenue,Subscription revenue,Nimbus Games,REV-2507,,6480
+2025-07-31,JE-50058,4000,Subscription Revenue,Subscription revenue,Orchid Wellness,REV-2507,,6050
+2025-07-31,JE-50059,4000,Subscription Revenue,Subscription revenue,Pinecrest Realty,REV-2507,,5620
+2025-07-31,JE-50060,4000,Subscription Revenue,Subscription revenue,Quarry Analytics,REV-2507,,5190
+2025-07-31,JE-50061,4000,Subscription Revenue,Subscription revenue,Redwood Capital,REV-2507,,4750
+2025-07-31,JE-50062,4000,Subscription Revenue,Subscription revenue,Sable Fashion,REV-2507,,4320
+2025-07-31,JE-50063,4000,Subscription Revenue,Subscription revenue,Tidewater Ports,REV-2507,,3890
+2025-07-31,JE-50064,4000,Subscription Revenue,Subscription revenue,Halcyon Media,REV-2507,,4110
+2025-07-31,JE-50065,4000,Subscription Revenue,Subscription revenue,Umbra Insurance,REV-2507,,5710
+2025-07-31,JE-50066,4000,Subscription Revenue,Subscription revenue,Vector Telecom,REV-2507,,5500
+2025-07-31,JE-50067,4000,Subscription Revenue,Subscription revenue,Willow Banking,REV-2507,,7000
+2025-07-31,JE-50068,4100,Professional Services Revenue,Implementation fees,Various,SVC-2507,,1687
+2025-07-31,JE-50069,5000,Hosting - AWS,AWS compute & storage,Amazon Web Services,AWS-2507,16490,
+2025-07-31,JE-50070,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2507,4200,
+2025-07-31,JE-50071,5100,Customer Support Payroll,Support team payroll (fully loaded),Gusto Payroll,PR-2507,13802,
+2025-07-31,JE-50072,5200,Third-Party Software (COGS),"Zendesk, Twilio",Various SaaS,SW-2507,2550,
+2025-07-31,JE-50073,6000,Sales & Marketing Payroll,S&M team payroll (fully loaded),Gusto Payroll,PR-2507,32344,
+2025-07-31,JE-50074,6010,Sales Commissions,Commissions on new bookings,Sales team,COM-2507,1711,
+2025-07-31,JE-50075,6100,Paid Advertising,Google & LinkedIn Ads,Google Ads / LinkedIn,ADS-2507,10170,
+2025-07-31,JE-50076,6200,Marketing Tools & Events,"HubSpot, events",HubSpot,MKT-2507,3030,
+2025-07-31,JE-50077,6500,Engineering Payroll,Engineering payroll (fully loaded),Gusto Payroll,PR-2507,66583,
+2025-07-31,JE-50078,6510,Dev Tools & Software,"GitHub, JetBrains, Datadog",Various SaaS,DEV-2507,4040,
+2025-07-31,JE-50079,7000,G&A Payroll,G&A payroll (fully loaded),Gusto Payroll,PR-2507,18292,
+2025-07-31,JE-50080,7200,Professional Fees,Accounting & legal,Baker & Lowe LLP,PF-2507,2289,
+2025-07-31,JE-50081,7300,Insurance & Other,Insurance amortization,Hiscox,INS-2507,1200,
+2025-07-31,JE-50082,8000,Depreciation & Amortization,Monthly depreciation,-,DEP-2507,4000,
+2025-07-31,JE-50083,8100,Interest Expense,Term loan interest,SVB Term Loan,INT-1,693,
+2025-07-31,JE-50084,8200,Income Tax Expense,Income tax provision (paid monthly),IRS,TAX-1,,
+2025-08-01,JE-50085,7100,Rent & Office,Office rent,Regus,RENT-2508,4500,
+2025-08-31,JE-50086,4000,Subscription Revenue,Subscription revenue,Acme Logistics,REV-2508,,15640
+2025-08-31,JE-50087,4000,Subscription Revenue,Subscription revenue,Bluepeak Retail,REV-2508,,12850
+2025-08-31,JE-50088,4000,Subscription Revenue,Subscription revenue,Cobalt Health,REV-2508,,12070
+2025-08-31,JE-50089,4000,Subscription Revenue,Subscription revenue,Driftwood Media,REV-2508,,10730
+2025-08-31,JE-50090,4000,Subscription Revenue,Subscription revenue,Ember Foods,REV-2508,,10280
+2025-08-31,JE-50091,4000,Subscription Revenue,Subscription revenue,Fathom Labs,REV-2508,,9830
+2025-08-31,JE-50092,4000,Subscription Revenue,Subscription revenue,Gridline Energy,REV-2508,,9390
+2025-08-31,JE-50093,4000,Subscription Revenue,Subscription revenue,Harbor Freight Co,REV-2508,,8940
+2025-08-31,JE-50094,4000,Subscription Revenue,Subscription revenue,Ironclad Security,REV-2508,,8490
+2025-08-31,JE-50095,4000,Subscription Revenue,Subscription revenue,Juniper Travel,REV-2508,,8040
+2025-08-31,JE-50096,4000,Subscription Revenue,Subscription revenue,Kestrel Labs,REV-2508,,7820
+2025-08-31,JE-50097,4000,Subscription Revenue,Subscription revenue,Lumen Education,REV-2508,,7600
+2025-08-31,JE-50098,4000,Subscription Revenue,Subscription revenue,Meridian Legal,REV-2508,,7150
+2025-08-31,JE-50099,4000,Subscription Revenue,Subscription revenue,Nimbus Games,REV-2508,,6700
+2025-08-31,JE-50100,4000,Subscription Revenue,Subscription revenue,Orchid Wellness,REV-2508,,6260
+2025-08-31,JE-50101,4000,Subscription Revenue,Subscription revenue,Pinecrest Realty,REV-2508,,5810
+2025-08-31,JE-50102,4000,Subscription Revenue,Subscription revenue,Quarry Analytics,REV-2508,,5360
+2025-08-31,JE-50103,4000,Subscription Revenue,Subscription revenue,Redwood Capital,REV-2508,,4920
+2025-08-31,JE-50104,4000,Subscription Revenue,Subscription revenue,Sable Fashion,REV-2508,,4470
+2025-08-31,JE-50105,4000,Subscription Revenue,Subscription revenue,Tidewater Ports,REV-2508,,4020
+2025-08-31,JE-50106,4000,Subscription Revenue,Subscription revenue,Halcyon Media,REV-2508,,4250
+2025-08-31,JE-50107,4000,Subscription Revenue,Subscription revenue,Umbra Insurance,REV-2508,,5710
+2025-08-31,JE-50108,4000,Subscription Revenue,Subscription revenue,Vector Telecom,REV-2508,,5500
+2025-08-31,JE-50109,4000,Subscription Revenue,Subscription revenue,Willow Banking,REV-2508,,7000
+2025-08-31,JE-50110,4100,Professional Services Revenue,Implementation fees,Various,SVC-2508,,1824
+2025-08-31,JE-50111,5000,Hosting - AWS,AWS compute & storage,Amazon Web Services,AWS-2508,16990,
+2025-08-31,JE-50112,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2508,4200,
+2025-08-31,JE-50113,5100,Customer Support Payroll,Support team payroll (fully loaded),Gusto Payroll,PR-2508,13967,
+2025-08-31,JE-50114,5200,Third-Party Software (COGS),"Zendesk, Twilio",Various SaaS,SW-2508,2601,
+2025-08-31,JE-50115,6000,Sales & Marketing Payroll,S&M team payroll (fully loaded),Gusto Payroll,PR-2508,33055,
+2025-08-31,JE-50116,6010,Sales Commissions,Commissions on new bookings,Sales team,COM-2508,1922,
+2025-08-31,JE-50117,6100,Paid Advertising,Google & LinkedIn Ads,Google Ads / LinkedIn,ADS-2508,10490,
+2025-08-31,JE-50118,6200,Marketing Tools & Events,"HubSpot, events",HubSpot,MKT-2508,3060,
+2025-08-31,JE-50119,6500,Engineering Payroll,Engineering payroll (fully loaded),Gusto Payroll,PR-2508,66980,
+2025-08-31,JE-50120,6510,Dev Tools & Software,"GitHub, JetBrains, Datadog",Various SaaS,DEV-2508,4080,
+2025-08-31,JE-50121,7000,G&A Payroll,G&A payroll (fully loaded),Gusto Payroll,PR-2508,18475,
+2025-08-31,JE-50122,7200,Professional Fees,Accounting & legal,Baker & Lowe LLP,PF-2508,2678,
+2025-08-31,JE-50123,7300,Insurance & Other,Insurance amortization,Hiscox,INS-2508,1200,
+2025-08-31,JE-50124,8000,Depreciation & Amortization,Monthly depreciation,-,DEP-2508,4000,
+2025-08-31,JE-50125,8100,Interest Expense,Term loan interest,SVB Term Loan,INT-2,680,
+2025-08-31,JE-50126,8200,Income Tax Expense,Income tax provision (paid monthly),IRS,TAX-2,373,
+2025-09-01,JE-50127,7100,Rent & Office,Office rent,Regus,RENT-2509,4500,
+2025-09-30,JE-50128,4000,Subscription Revenue,Subscription revenue,Acme Logistics,REV-2509,,16170
+2025-09-30,JE-50129,4000,Subscription Revenue,Subscription revenue,Bluepeak Retail,REV-2509,,13290
+2025-09-30,JE-50130,4000,Subscription Revenue,Subscription revenue,Cobalt Health,REV-2509,,12480
+2025-09-30,JE-50131,4000,Subscription Revenue,Subscription revenue,Driftwood Media,REV-2509,,11090
+2025-09-30,JE-50132,4000,Subscription Revenue,Subscription revenue,Ember Foods,REV-2509,,10630
+2025-09-30,JE-50133,4000,Subscription Revenue,Subscription revenue,Fathom Labs,REV-2509,,10170
+2025-09-30,JE-50134,4000,Subscription Revenue,Subscription revenue,Gridline Energy,REV-2509,,9700
+2025-09-30,JE-50135,4000,Subscription Revenue,Subscription revenue,Harbor Freight Co,REV-2509,,9240
+2025-09-30,JE-50136,4000,Subscription Revenue,Subscription revenue,Ironclad Security,REV-2509,,8780
+2025-09-30,JE-50137,4000,Subscription Revenue,Subscription revenue,Juniper Travel,REV-2509,,8320
+2025-09-30,JE-50138,4000,Subscription Revenue,Subscription revenue,Kestrel Labs,REV-2509,,8090
+2025-09-30,JE-50139,4000,Subscription Revenue,Subscription revenue,Lumen Education,REV-2509,,7860
+2025-09-30,JE-50140,4000,Subscription Revenue,Subscription revenue,Meridian Legal,REV-2509,,7390
+2025-09-30,JE-50141,4000,Subscription Revenue,Subscription revenue,Nimbus Games,REV-2509,,6930
+2025-09-30,JE-50142,4000,Subscription Revenue,Subscription revenue,Orchid Wellness,REV-2509,,6470
+2025-09-30,JE-50143,4000,Subscription Revenue,Subscription revenue,Pinecrest Realty,REV-2509,,6010
+2025-09-30,JE-50144,4000,Subscription Revenue,Subscription revenue,Quarry Analytics,REV-2509,,5550
+2025-09-30,JE-50145,4000,Subscription Revenue,Subscription revenue,Redwood Capital,REV-2509,,5080
+2025-09-30,JE-50146,4000,Subscription Revenue,Subscription revenue,Sable Fashion,REV-2509,,4620
+2025-09-30,JE-50147,4000,Subscription Revenue,Subscription revenue,Tidewater Ports,REV-2509,,4160
+2025-09-30,JE-50148,4000,Subscription Revenue,Subscription revenue,Halcyon Media,REV-2509,,4390
+2025-09-30,JE-50149,4000,Subscription Revenue,Subscription revenue,Yonder Studio,REV-2509,,2500
+2025-09-30,JE-50150,4000,Subscription Revenue,Subscription revenue,Umbra Insurance,REV-2509,,5710
+2025-09-30,JE-50151,4000,Subscription Revenue,Subscription revenue,Vector Telecom,REV-2509,,5500
+2025-09-30,JE-50152,4000,Subscription Revenue,Subscription revenue,Willow Banking,REV-2509,,7000
+2025-09-30,JE-50153,4100,Professional Services Revenue,Implementation fees,Various,SVC-2509,,1961
+2025-09-30,JE-50154,5000,Hosting - AWS,AWS compute & storage,Amazon Web Services,AWS-2509,17740,
+2025-09-30,JE-50155,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2509,4200,
+2025-09-30,JE-50156,5100,Customer Support Payroll,Support team payroll (fully loaded),Gusto Payroll,PR-2509,14135,
+2025-09-30,JE-50157,5200,Third-Party Software (COGS),"Zendesk, Twilio",Various SaaS,SW-2509,2653,
+2025-09-30,JE-50158,6000,Sales & Marketing Payroll,S&M team payroll (fully loaded),Gusto Payroll,PR-2509,33782,
+2025-09-30,JE-50159,6010,Sales Commissions,Commissions on new bookings,Sales team,COM-2509,2133,
+2025-09-30,JE-50160,6100,Paid Advertising,Google & LinkedIn Ads,Google Ads / LinkedIn,ADS-2509,10950,
+2025-09-30,JE-50161,6200,Marketing Tools & Events,"HubSpot, events",HubSpot,MKT-2509,3091,
+2025-09-30,JE-50162,6500,Engineering Payroll,Engineering payroll (fully loaded),Gusto Payroll,PR-2509,67382,
+2025-09-30,JE-50163,6510,Dev Tools & Software,"GitHub, JetBrains, Datadog",Various SaaS,DEV-2509,4121,
+2025-09-30,JE-50164,7000,G&A Payroll,G&A payroll (fully loaded),Gusto Payroll,PR-2509,18660,
+2025-09-30,JE-50165,7200,Professional Fees,Accounting & legal,Baker & Lowe LLP,PF-2509,3067,
+2025-09-30,JE-50166,7300,Insurance & Other,Insurance amortization,Hiscox,INS-2509,1200,
+2025-09-30,JE-50167,8000,Depreciation & Amortization,Monthly depreciation,-,DEP-2509,4000,
+2025-09-30,JE-50168,8100,Interest Expense,Term loan interest,SVB Term Loan,INT-3,667,
+2025-09-30,JE-50169,8200,Income Tax Expense,Income tax provision (paid monthly),IRS,TAX-3,1430,
+2025-10-01,JE-50170,7100,Rent & Office,Office rent,Regus,RENT-2510,4500,
+2025-10-31,JE-50171,4000,Subscription Revenue,Subscription revenue,Acme Logistics,REV-2510,,16720
+2025-10-31,JE-50172,4000,Subscription Revenue,Subscription revenue,Bluepeak Retail,REV-2510,,13740
+2025-10-31,JE-50173,4000,Subscription Revenue,Subscription revenue,Cobalt Health,REV-2510,,12900
+2025-10-31,JE-50174,4000,Subscription Revenue,Subscription revenue,Driftwood Media,REV-2510,,11470
+2025-10-31,JE-50175,4000,Subscription Revenue,Subscription revenue,Ember Foods,REV-2510,,10990
+2025-10-31,JE-50176,4000,Subscription Revenue,Subscription revenue,Fathom Labs,REV-2510,,10510
+2025-10-31,JE-50177,4000,Subscription Revenue,Subscription revenue,Gridline Energy,REV-2510,,10030
+2025-10-31,JE-50178,4000,Subscription Revenue,Subscription revenue,Harbor Freight Co,REV-2510,,9560
+2025-10-31,JE-50179,4000,Subscription Revenue,Subscription revenue,Ironclad Security,REV-2510,,9080
+2025-10-31,JE-50180,4000,Subscription Revenue,Subscription revenue,Juniper Travel,REV-2510,,8600
+2025-10-31,JE-50181,4000,Subscription Revenue,Subscription revenue,Kestrel Labs,REV-2510,,8360
+2025-10-31,JE-50182,4000,Subscription Revenue,Subscription revenue,Lumen Education,REV-2510,,8120
+2025-10-31,JE-50183,4000,Subscription Revenue,Subscription revenue,Meridian Legal,REV-2510,,7650
+2025-10-31,JE-50184,4000,Subscription Revenue,Subscription revenue,Nimbus Games,REV-2510,,7170
+2025-10-31,JE-50185,4000,Subscription Revenue,Subscription revenue,Orchid Wellness,REV-2510,,6690
+2025-10-31,JE-50186,4000,Subscription Revenue,Subscription revenue,Pinecrest Realty,REV-2510,,6210
+2025-10-31,JE-50187,4000,Subscription Revenue,Subscription revenue,Quarry Analytics,REV-2510,,5730
+2025-10-31,JE-50188,4000,Subscription Revenue,Subscription revenue,Redwood Capital,REV-2510,,5260
+2025-10-31,JE-50189,4000,Subscription Revenue,Subscription revenue,Sable Fashion,REV-2510,,4780
+2025-10-31,JE-50190,4000,Subscription Revenue,Subscription revenue,Tidewater Ports,REV-2510,,4300
+2025-10-31,JE-50191,4000,Subscription Revenue,Subscription revenue,Halcyon Media,REV-2510,,4540
+2025-10-31,JE-50192,4000,Subscription Revenue,Subscription revenue,Yonder Studio,REV-2510,,2580
+2025-10-31,JE-50193,4000,Subscription Revenue,Subscription revenue,Umbra Insurance,REV-2510,,6000
+2025-10-31,JE-50194,4000,Subscription Revenue,Subscription revenue,Vector Telecom,REV-2510,,5500
+2025-10-31,JE-50195,4000,Subscription Revenue,Subscription revenue,Willow Banking,REV-2510,,7000
+2025-10-31,JE-50196,4100,Professional Services Revenue,Implementation fees,Various,SVC-2510,,2098
+2025-10-31,JE-50197,5000,Hosting - AWS,AWS compute & storage,Amazon Web Services,AWS-2510,18310,
+2025-10-31,JE-50198,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2510,4200,
+2025-10-31,JE-50199,5100,Customer Support Payroll,Support team payroll (fully loaded),Gusto Payroll,PR-2510,14304,
+2025-10-31,JE-50200,5200,Third-Party Software (COGS),"Zendesk, Twilio",Various SaaS,SW-2510,2706,
+2025-10-31,JE-50201,6000,Sales & Marketing Payroll,S&M team payroll (fully loaded),Gusto Payroll,PR-2510,34526,
+2025-10-31,JE-50202,6010,Sales Commissions,Commissions on new bookings,Sales team,COM-2510,1644,
+2025-10-31,JE-50203,6100,Paid Advertising,Google & LinkedIn Ads,Google Ads / LinkedIn,ADS-2510,11310,
+2025-10-31,JE-50204,6200,Marketing Tools & Events,"HubSpot, events",HubSpot,MKT-2510,3122,
+2025-10-31,JE-50205,6500,Engineering Payroll,Engineering payroll (fully loaded),Gusto Payroll,PR-2510,67787,
+2025-10-31,JE-50206,6510,Dev Tools & Software,"GitHub, JetBrains, Datadog",Various SaaS,DEV-2510,4162,
+2025-10-31,JE-50207,7000,G&A Payroll,G&A payroll (fully loaded),Gusto Payroll,PR-2510,18846,
+2025-10-31,JE-50208,7200,Professional Fees,Accounting & legal,Baker & Lowe LLP,PF-2510,2256,
+2025-10-31,JE-50209,7300,Insurance & Other,Insurance amortization,Hiscox,INS-2510,1200,
+2025-10-31,JE-50210,8000,Depreciation & Amortization,Monthly depreciation,-,DEP-2510,4000,
+2025-10-31,JE-50211,8100,Interest Expense,Term loan interest,SVB Term Loan,INT-4,653,
+2025-10-31,JE-50212,8200,Income Tax Expense,Income tax provision (paid monthly),IRS,TAX-4,2533,
+2025-11-01,JE-50213,7100,Rent & Office,Office rent,Regus,RENT-2511,4500,
+2025-11-30,JE-50214,4000,Subscription Revenue,Subscription revenue,Acme Logistics,REV-2511,,17290
+2025-11-30,JE-50215,4000,Subscription Revenue,Subscription revenue,Bluepeak Retail,REV-2511,,14200
+2025-11-30,JE-50216,4000,Subscription Revenue,Subscription revenue,Cobalt Health,REV-2511,,13340
+2025-11-30,JE-50217,4000,Subscription Revenue,Subscription revenue,Driftwood Media,REV-2511,,11860
+2025-11-30,JE-50218,4000,Subscription Revenue,Subscription revenue,Ember Foods,REV-2511,,11360
+2025-11-30,JE-50219,4000,Subscription Revenue,Subscription revenue,Fathom Labs,REV-2511,,10870
+2025-11-30,JE-50220,4000,Subscription Revenue,Subscription revenue,Gridline Energy,REV-2511,,10380
+2025-11-30,JE-50221,4000,Subscription Revenue,Subscription revenue,Harbor Freight Co,REV-2511,,9880
+2025-11-30,JE-50222,4000,Subscription Revenue,Subscription revenue,Ironclad Security,REV-2511,,9390
+2025-11-30,JE-50223,4000,Subscription Revenue,Subscription revenue,Juniper Travel,REV-2511,,8890
+2025-11-30,JE-50224,4000,Subscription Revenue,Subscription revenue,Kestrel Labs,REV-2511,,8650
+2025-11-30,JE-50225,4000,Subscription Revenue,Subscription revenue,Lumen Education,REV-2511,,8400
+2025-11-30,JE-50226,4000,Subscription Revenue,Subscription revenue,Meridian Legal,REV-2511,,7900
+2025-11-30,JE-50227,4000,Subscription Revenue,Subscription revenue,Nimbus Games,REV-2511,,7410
+2025-11-30,JE-50228,4000,Subscription Revenue,Subscription revenue,Orchid Wellness,REV-2511,,6920
+2025-11-30,JE-50229,4000,Subscription Revenue,Subscription revenue,Pinecrest Realty,REV-2511,,6420
+2025-11-30,JE-50230,4000,Subscription Revenue,Subscription revenue,Quarry Analytics,REV-2511,,5930
+2025-11-30,JE-50231,4000,Subscription Revenue,Subscription revenue,Redwood Capital,REV-2511,,5430
+2025-11-30,JE-50232,4000,Subscription Revenue,Subscription revenue,Sable Fashion,REV-2511,,4940
+2025-11-30,JE-50233,4000,Subscription Revenue,Subscription revenue,Tidewater Ports,REV-2511,,4450
+2025-11-30,JE-50234,4000,Subscription Revenue,Subscription revenue,Halcyon Media,REV-2511,,4690
+2025-11-30,JE-50235,4000,Subscription Revenue,Subscription revenue,Yonder Studio,REV-2511,,2670
+2025-11-30,JE-50236,4000,Subscription Revenue,Subscription revenue,Umbra Insurance,REV-2511,,6000
+2025-11-30,JE-50237,4000,Subscription Revenue,Subscription revenue,Vector Telecom,REV-2511,,5500
+2025-11-30,JE-50238,4000,Subscription Revenue,Subscription revenue,Willow Banking,REV-2511,,7000
+2025-11-30,JE-50239,4100,Professional Services Revenue,Implementation fees,Various,SVC-2511,,2235
+2025-11-30,JE-50240,5000,Hosting - AWS,AWS compute & storage,Amazon Web Services,AWS-2511,18880,
+2025-11-30,JE-50241,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2511,4200,
+2025-11-30,JE-50242,5100,Customer Support Payroll,Support team payroll (fully loaded),Gusto Payroll,PR-2511,14476,
+2025-11-30,JE-50243,5200,Third-Party Software (COGS),"Zendesk, Twilio",Various SaaS,SW-2511,2760,
+2025-11-30,JE-50244,6000,Sales & Marketing Payroll,S&M team payroll (fully loaded),Gusto Payroll,PR-2511,35286,
+2025-11-30,JE-50245,6010,Sales Commissions,Commissions on new bookings,Sales team,COM-2511,1855,
+2025-11-30,JE-50246,6100,Paid Advertising,Google & LinkedIn Ads,Google Ads / LinkedIn,ADS-2511,11660,
+2025-11-30,JE-50247,6200,Marketing Tools & Events,"HubSpot, events",HubSpot,MKT-2511,3153,
+2025-11-30,JE-50248,6500,Engineering Payroll,Engineering payroll (fully loaded),Gusto Payroll,PR-2511,68193,
+2025-11-30,JE-50249,6510,Dev Tools & Software,"GitHub, JetBrains, Datadog",Various SaaS,DEV-2511,4204,
+2025-11-30,JE-50250,7000,G&A Payroll,G&A payroll (fully loaded),Gusto Payroll,PR-2511,19035,
+2025-11-30,JE-50251,7200,Professional Fees,Accounting & legal,Baker & Lowe LLP,PF-2511,2645,
+2025-11-30,JE-50252,7300,Insurance & Other,Insurance amortization,Hiscox,INS-2511,1200,
+2025-11-30,JE-50253,8000,Depreciation & Amortization,Monthly depreciation,-,DEP-2511,4000,
+2025-11-30,JE-50254,8100,Interest Expense,Term loan interest,SVB Term Loan,INT-5,640,
+2025-11-30,JE-50255,8200,Income Tax Expense,Income tax provision (paid monthly),IRS,TAX-5,3217,
+2025-12-01,JE-50256,7100,Rent & Office,Office rent,Regus,RENT-2512,4500,
+2025-12-31,JE-50257,4000,Subscription Revenue,Subscription revenue,Acme Logistics,REV-2512,,17880
+2025-12-31,JE-50258,4000,Subscription Revenue,Subscription revenue,Bluepeak Retail,REV-2512,,14690
+2025-12-31,JE-50259,4000,Subscription Revenue,Subscription revenue,Cobalt Health,REV-2512,,13790
+2025-12-31,JE-50260,4000,Subscription Revenue,Subscription revenue,Driftwood Media,REV-2512,,12260
+2025-12-31,JE-50261,4000,Subscription Revenue,Subscription revenue,Ember Foods,REV-2512,,11750
+2025-12-31,JE-50262,4000,Subscription Revenue,Subscription revenue,Fathom Labs,REV-2512,,11240
+2025-12-31,JE-50263,4000,Subscription Revenue,Subscription revenue,Gridline Energy,REV-2512,,10730
+2025-12-31,JE-50264,4000,Subscription Revenue,Subscription revenue,Harbor Freight Co,REV-2512,,10220
+2025-12-31,JE-50265,4000,Subscription Revenue,Subscription revenue,Ironclad Security,REV-2512,,9710
+2025-12-31,JE-50266,4000,Subscription Revenue,Subscription revenue,Juniper Travel,REV-2512,,9200
+2025-12-31,JE-50267,4000,Subscription Revenue,Subscription revenue,Kestrel Labs,REV-2512,,8940
+2025-12-31,JE-50268,4000,Subscription Revenue,Subscription revenue,Lumen Education,REV-2512,,8680
+2025-12-31,JE-50269,4000,Subscription Revenue,Subscription revenue,Meridian Legal,REV-2512,,8170
+2025-12-31,JE-50270,4000,Subscription Revenue,Subscription revenue,Nimbus Games,REV-2512,,7660
+2025-12-31,JE-50271,4000,Subscription Revenue,Subscription revenue,Orchid Wellness,REV-2512,,7150
+2025-12-31,JE-50272,4000,Subscription Revenue,Subscription revenue,Pinecrest Realty,REV-2512,,6640
+2025-12-31,JE-50273,4000,Subscription Revenue,Subscription revenue,Quarry Analytics,REV-2512,,6130
+2025-12-31,JE-50274,4000,Subscription Revenue,Subscription revenue,Redwood Capital,REV-2512,,5620
+2025-12-31,JE-50275,4000,Subscription Revenue,Subscription revenue,Sable Fashion,REV-2512,,5110
+2025-12-31,JE-50276,4000,Subscription Revenue,Subscription revenue,Tidewater Ports,REV-2512,,4600
+2025-12-31,JE-50277,4000,Subscription Revenue,Subscription revenue,Halcyon Media,REV-2512,,4850
+2025-12-31,JE-50278,4000,Subscription Revenue,Subscription revenue,Yonder Studio,REV-2512,,2760
+2025-12-31,JE-50279,4000,Subscription Revenue,Subscription revenue,Zephyr Robotics,REV-2512,,3000
+2025-12-31,JE-50280,4000,Subscription Revenue,Subscription revenue,Umbra Insurance,REV-2512,,6000
+2025-12-31,JE-50281,4000,Subscription Revenue,Subscription revenue,Vector Telecom,REV-2512,,5500
+2025-12-31,JE-50282,4000,Subscription Revenue,Subscription revenue,Willow Banking,REV-2512,,7000
+2025-12-31,JE-50283,4100,Professional Services Revenue,Implementation fees,Various,SVC-2512,,2372
+2025-12-31,JE-50284,5000,Hosting - AWS,AWS compute & storage,Amazon Web Services,AWS-2512,19740,
+2025-12-31,JE-50285,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2512,4200,
+2025-12-31,JE-50286,5100,Customer Support Payroll,Support team payroll (fully loaded),Gusto Payroll,PR-2512,14650,
+2025-12-31,JE-50287,5200,Third-Party Software (COGS),"Zendesk, Twilio",Various SaaS,SW-2512,2815,
+2025-12-31,JE-50288,6000,Sales & Marketing Payroll,S&M team payroll (fully loaded),Gusto Payroll,PR-2512,36061,
+2025-12-31,JE-50289,6010,Sales Commissions,Commissions on new bookings,Sales team,COM-2512,2066,
+2025-12-31,JE-50290,6100,Paid Advertising,Google & LinkedIn Ads,Google Ads / LinkedIn,ADS-2512,12190,
+2025-12-31,JE-50291,6200,Marketing Tools & Events,"HubSpot, events",HubSpot,MKT-2512,3185,
+2025-12-31,JE-50292,6500,Engineering Payroll,Engineering payroll (fully loaded),Gusto Payroll,PR-2512,68603,
+2025-12-31,JE-50293,6510,Dev Tools & Software,"GitHub, JetBrains, Datadog",Various SaaS,DEV-2512,4246,
+2025-12-31,JE-50294,7000,G&A Payroll,G&A payroll (fully loaded),Gusto Payroll,PR-2512,19225,
+2025-12-31,JE-50295,7200,Professional Fees,Accounting & legal,Baker & Lowe LLP,PF-2512,3034,
+2025-12-31,JE-50296,7300,Insurance & Other,Insurance amortization,Hiscox,INS-2512,1200,
+2025-12-31,JE-50297,8000,Depreciation & Amortization,Monthly depreciation,-,DEP-2512,4000,
+2025-12-31,JE-50298,8100,Interest Expense,Term loan interest,SVB Term Loan,INT-6,627,
+2025-12-31,JE-50299,8200,Income Tax Expense,Income tax provision (paid monthly),IRS,TAX-6,4475,
+2026-01-01,JE-50300,7100,Rent & Office,Office rent,Regus,RENT-2601,4500,
+2026-01-31,JE-50301,4000,Subscription Revenue,Subscription revenue,Acme Logistics,REV-2601,,18490
+2026-01-31,JE-50302,4000,Subscription Revenue,Subscription revenue,Bluepeak Retail,REV-2601,,15190
+2026-01-31,JE-50303,4000,Subscription Revenue,Subscription revenue,Cobalt Health,REV-2601,,14260
+2026-01-31,JE-50304,4000,Subscription Revenue,Subscription revenue,Driftwood Media,REV-2601,,12680
+2026-01-31,JE-50305,4000,Subscription Revenue,Subscription revenue,Ember Foods,REV-2601,,12150
+2026-01-31,JE-50306,4000,Subscription Revenue,Subscription revenue,Fathom Labs,REV-2601,,11620
+2026-01-31,JE-50307,4000,Subscription Revenue,Subscription revenue,Gridline Energy,REV-2601,,11090
+2026-01-31,JE-50308,4000,Subscription Revenue,Subscription revenue,Harbor Freight Co,REV-2601,,10560
+2026-01-31,JE-50309,4000,Subscription Revenue,Subscription revenue,Ironclad Security,REV-2601,,10040
+2026-01-31,JE-50310,4000,Subscription Revenue,Subscription revenue,Juniper Travel,REV-2601,,9510
+2026-01-31,JE-50311,4000,Subscription Revenue,Subscription revenue,Kestrel Labs,REV-2601,,9240
+2026-01-31,JE-50312,4000,Subscription Revenue,Subscription revenue,Lumen Education,REV-2601,,8980
+2026-01-31,JE-50313,4000,Subscription Revenue,Subscription revenue,Meridian Legal,REV-2601,,8450
+2026-01-31,JE-50314,4000,Subscription Revenue,Subscription revenue,Nimbus Games,REV-2601,,7920
+2026-01-31,JE-50315,4000,Subscription Revenue,Subscription revenue,Orchid Wellness,REV-2601,,7400
+2026-01-31,JE-50316,4000,Subscription Revenue,Subscription revenue,Pinecrest Realty,REV-2601,,6870
+2026-01-31,JE-50317,4000,Subscription Revenue,Subscription revenue,Quarry Analytics,REV-2601,,6340
+2026-01-31,JE-50318,4000,Subscription Revenue,Subscription revenue,Redwood Capital,REV-2601,,5810
+2026-01-31,JE-50319,4000,Subscription Revenue,Subscription revenue,Sable Fashion,REV-2601,,5280
+2026-01-31,JE-50320,4000,Subscription Revenue,Subscription revenue,Tidewater Ports,REV-2601,,4750
+2026-01-31,JE-50321,4000,Subscription Revenue,Subscription revenue,Halcyon Media,REV-2601,,5020
+2026-01-31,JE-50322,4000,Subscription Revenue,Subscription revenue,Yonder Studio,REV-2601,,2860
+2026-01-31,JE-50323,4000,Subscription Revenue,Subscription revenue,Zephyr Robotics,REV-2601,,3100
+2026-01-31,JE-50324,4000,Subscription Revenue,Subscription revenue,Umbra Insurance,REV-2601,,6000
+2026-01-31,JE-50325,4000,Subscription Revenue,Subscription revenue,Vector Telecom,REV-2601,,5500
+2026-01-31,JE-50326,4000,Subscription Revenue,Subscription revenue,Willow Banking,REV-2601,,7350
+2026-01-31,JE-50327,4100,Professional Services Revenue,Implementation fees,Various,SVC-2601,,1609
+2026-01-31,JE-50328,5000,Hosting - AWS,AWS compute & storage,Amazon Web Services,AWS-2601,20380,
+2026-01-31,JE-50329,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2601,4200,
+2026-01-31,JE-50330,5100,Customer Support Payroll,Support team payroll (fully loaded),Gusto Payroll,PR-2601,14825,
+2026-01-31,JE-50331,5200,Third-Party Software (COGS),"Zendesk, Twilio",Various SaaS,SW-2601,2872,
+2026-01-31,JE-50332,6000,Sales & Marketing Payroll,S&M team payroll (fully loaded),Gusto Payroll,PR-2601,36854,
+2026-01-31,JE-50333,6010,Sales Commissions,Commissions on new bookings,Sales team,COM-2601,1577,
+2026-01-31,JE-50334,6100,Paid Advertising,Google & LinkedIn Ads,Google Ads / LinkedIn,ADS-2601,12540,
+2026-01-31,JE-50335,6200,Marketing Tools & Events,"HubSpot, events",HubSpot,MKT-2601,3216,
+2026-01-31,JE-50336,6500,Engineering Payroll,Engineering payroll (fully loaded),Gusto Payroll,PR-2601,76897,
+2026-01-31,JE-50337,6510,Dev Tools & Software,"GitHub, JetBrains, Datadog",Various SaaS,DEV-2601,4289,
+2026-01-31,JE-50338,7000,G&A Payroll,G&A payroll (fully loaded),Gusto Payroll,PR-2601,19417,
+2026-01-31,JE-50339,7200,Professional Fees,Accounting & legal,Baker & Lowe LLP,PF-2601,2223,
+2026-01-31,JE-50340,7300,Insurance & Other,Insurance amortization,Hiscox,INS-2601,1200,
+2026-01-31,JE-50341,8000,Depreciation & Amortization,Monthly depreciation,-,DEP-2601,4000,
+2026-01-31,JE-50342,8100,Interest Expense,Term loan interest,SVB Term Loan,INT-7,613,
+2026-01-31,JE-50343,8200,Income Tax Expense,Income tax provision (paid monthly),IRS,TAX-7,3878,
+2026-02-01,JE-50344,7100,Rent & Office,Office rent,Regus,RENT-2602,4500,
+2026-02-28,JE-50345,4000,Subscription Revenue,Subscription revenue,Acme Logistics,REV-2602,,19120
+2026-02-28,JE-50346,4000,Subscription Revenue,Subscription revenue,Bluepeak Retail,REV-2602,,15700
+2026-02-28,JE-50347,4000,Subscription Revenue,Subscription revenue,Cobalt Health,REV-2602,,14750
+2026-02-28,JE-50348,4000,Subscription Revenue,Subscription revenue,Driftwood Media,REV-2602,,13110
+2026-02-28,JE-50349,4000,Subscription Revenue,Subscription revenue,Ember Foods,REV-2602,,12560
+2026-02-28,JE-50350,4000,Subscription Revenue,Subscription revenue,Fathom Labs,REV-2602,,12020
+2026-02-28,JE-50351,4000,Subscription Revenue,Subscription revenue,Gridline Energy,REV-2602,,11470
+2026-02-28,JE-50352,4000,Subscription Revenue,Subscription revenue,Harbor Freight Co,REV-2602,,10920
+2026-02-28,JE-50353,4000,Subscription Revenue,Subscription revenue,Ironclad Security,REV-2602,,10380
+2026-02-28,JE-50354,4000,Subscription Revenue,Subscription revenue,Juniper Travel,REV-2602,,9830
+2026-02-28,JE-50355,4000,Subscription Revenue,Subscription revenue,Kestrel Labs,REV-2602,,9560
+2026-02-28,JE-50356,4000,Subscription Revenue,Subscription revenue,Lumen Education,REV-2602,,9290
+2026-02-28,JE-50357,4000,Subscription Revenue,Subscription revenue,Meridian Legal,REV-2602,,8740
+2026-02-28,JE-50358,4000,Subscription Revenue,Subscription revenue,Nimbus Games,REV-2602,,8190
+2026-02-28,JE-50359,4000,Subscription Revenue,Subscription revenue,Orchid Wellness,REV-2602,,7650
+2026-02-28,JE-50360,4000,Subscription Revenue,Subscription revenue,Pinecrest Realty,REV-2602,,7100
+2026-02-28,JE-50361,4000,Subscription Revenue,Subscription revenue,Quarry Analytics,REV-2602,,6550
+2026-02-28,JE-50362,4000,Subscription Revenue,Subscription revenue,Redwood Capital,REV-2602,,6010
+2026-02-28,JE-50363,4000,Subscription Revenue,Subscription revenue,Sable Fashion,REV-2602,,5460
+2026-02-28,JE-50364,4000,Subscription Revenue,Subscription revenue,Tidewater Ports,REV-2602,,4920
+2026-02-28,JE-50365,4000,Subscription Revenue,Subscription revenue,Yonder Studio,REV-2602,,2950
+2026-02-28,JE-50366,4000,Subscription Revenue,Subscription revenue,Zephyr Robotics,REV-2602,,3210
+2026-02-28,JE-50367,4000,Subscription Revenue,Subscription revenue,Umbra Insurance,REV-2602,,6000
+2026-02-28,JE-50368,4000,Subscription Revenue,Subscription revenue,Vector Telecom,REV-2602,,5500
+2026-02-28,JE-50369,4000,Subscription Revenue,Subscription revenue,Willow Banking,REV-2602,,7350
+2026-02-28,JE-50370,4100,Professional Services Revenue,Implementation fees,Various,SVC-2602,,1746
+2026-02-28,JE-50371,5000,Hosting - AWS,AWS compute & storage,Amazon Web Services,AWS-2602,20550,
+2026-02-28,JE-50372,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2602,4200,
+2026-02-28,JE-50373,5100,Customer Support Payroll,Support team payroll (fully loaded),Gusto Payroll,PR-2602,15003,
+2026-02-28,JE-50374,5200,Third-Party Software (COGS),"Zendesk, Twilio",Various SaaS,SW-2602,2929,
+2026-02-28,JE-50375,6000,Sales & Marketing Payroll,S&M team payroll (fully loaded),Gusto Payroll,PR-2602,37665,
+2026-02-28,JE-50376,6010,Sales Commissions,Commissions on new bookings,Sales team,COM-2602,1788,
+2026-02-28,JE-50377,6100,Paid Advertising,Google & LinkedIn Ads,Google Ads / LinkedIn,ADS-2602,12650,
+2026-02-28,JE-50378,6200,Marketing Tools & Events,"HubSpot, events",HubSpot,MKT-2602,3249,
+2026-02-28,JE-50379,6500,Engineering Payroll,Engineering payroll (fully loaded),Gusto Payroll,PR-2602,77358,
+2026-02-28,JE-50380,6510,Dev Tools & Software,"GitHub, JetBrains, Datadog",Various SaaS,DEV-2602,4331,
+2026-02-28,JE-50381,7000,G&A Payroll,G&A payroll (fully loaded),Gusto Payroll,PR-2602,19612,
+2026-02-28,JE-50382,7200,Professional Fees,Accounting & legal,Baker & Lowe LLP,PF-2602,2612,
+2026-02-28,JE-50383,7300,Insurance & Other,Insurance amortization,Hiscox,INS-2602,1200,
+2026-02-28,JE-50384,8000,Depreciation & Amortization,Monthly depreciation,-,DEP-2602,4000,
+2026-02-28,JE-50385,8100,Interest Expense,Term loan interest,SVB Term Loan,INT-8,600,
+2026-02-28,JE-50386,8200,Income Tax Expense,Income tax provision (paid monthly),IRS,TAX-8,3746,
+2026-03-01,JE-50387,7100,Rent & Office,Office rent,Regus,RENT-2603,4500,
+2026-03-31,JE-50388,4000,Subscription Revenue,Subscription revenue,Acme Logistics,REV-2603,,19770
+2026-03-31,JE-50389,4000,Subscription Revenue,Subscription revenue,Bluepeak Retail,REV-2603,,16240
+2026-03-31,JE-50390,4000,Subscription Revenue,Subscription revenue,Cobalt Health,REV-2603,,15250
+2026-03-31,JE-50391,4000,Subscription Revenue,Subscription revenue,Driftwood Media,REV-2603,,13550
+2026-03-31,JE-50392,4000,Subscription Revenue,Subscription revenue,Ember Foods,REV-2603,,12990
+2026-03-31,JE-50393,4000,Subscription Revenue,Subscription revenue,Fathom Labs,REV-2603,,12420
+2026-03-31,JE-50394,4000,Subscription Revenue,Subscription revenue,Gridline Energy,REV-2603,,11860
+2026-03-31,JE-50395,4000,Subscription Revenue,Subscription revenue,Harbor Freight Co,REV-2603,,11300
+2026-03-31,JE-50396,4000,Subscription Revenue,Subscription revenue,Ironclad Security,REV-2603,,10730
+2026-03-31,JE-50397,4000,Subscription Revenue,Subscription revenue,Juniper Travel,REV-2603,,10170
+2026-03-31,JE-50398,4000,Subscription Revenue,Subscription revenue,Kestrel Labs,REV-2603,,9880
+2026-03-31,JE-50399,4000,Subscription Revenue,Subscription revenue,Lumen Education,REV-2603,,9600
+2026-03-31,JE-50400,4000,Subscription Revenue,Subscription revenue,Meridian Legal,REV-2603,,9040
+2026-03-31,JE-50401,4000,Subscription Revenue,Subscription revenue,Nimbus Games,REV-2603,,8470
+2026-03-31,JE-50402,4000,Subscription Revenue,Subscription revenue,Orchid Wellness,REV-2603,,7910
+2026-03-31,JE-50403,4000,Subscription Revenue,Subscription revenue,Pinecrest Realty,REV-2603,,7340
+2026-03-31,JE-50404,4000,Subscription Revenue,Subscription revenue,Quarry Analytics,REV-2603,,6780
+2026-03-31,JE-50405,4000,Subscription Revenue,Subscription revenue,Redwood Capital,REV-2603,,6210
+2026-03-31,JE-50406,4000,Subscription Revenue,Subscription revenue,Sable Fashion,REV-2603,,5650
+2026-03-31,JE-50407,4000,Subscription Revenue,Subscription revenue,Tidewater Ports,REV-2603,,5080
+2026-03-31,JE-50408,4000,Subscription Revenue,Subscription revenue,Yonder Studio,REV-2603,,3060
+2026-03-31,JE-50409,4000,Subscription Revenue,Subscription revenue,Zephyr Robotics,REV-2603,,3320
+2026-03-31,JE-50410,4000,Subscription Revenue,Subscription revenue,Umbra Insurance,REV-2603,,6000
+2026-03-31,JE-50411,4000,Subscription Revenue,Subscription revenue,Vector Telecom,REV-2603,,5780
+2026-03-31,JE-50412,4000,Subscription Revenue,Subscription revenue,Willow Banking,REV-2603,,7350
+2026-03-31,JE-50413,4100,Professional Services Revenue,Implementation fees,Various,SVC-2603,,1883
+2026-03-31,JE-50414,5000,Hosting - AWS,AWS compute & storage,Amazon Web Services,AWS-2603,21220,
+2026-03-31,JE-50415,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2603,4200,
+2026-03-31,JE-50416,5100,Customer Support Payroll,Support team payroll (fully loaded),Gusto Payroll,PR-2603,15184,
+2026-03-31,JE-50417,5200,Third-Party Software (COGS),"Zendesk, Twilio",Various SaaS,SW-2603,2988,
+2026-03-31,JE-50418,6000,Sales & Marketing Payroll,S&M team payroll (fully loaded),Gusto Payroll,PR-2603,38494,
+2026-03-31,JE-50419,6010,Sales Commissions,Commissions on new bookings,Sales team,COM-2603,1999,
+2026-03-31,JE-50420,6100,Paid Advertising,Google & LinkedIn Ads,Google Ads / LinkedIn,ADS-2603,13070,
+2026-03-31,JE-50421,6200,Marketing Tools & Events,"HubSpot, events",HubSpot,MKT-2603,3281,
+2026-03-31,JE-50422,6500,Engineering Payroll,Engineering payroll (fully loaded),Gusto Payroll,PR-2603,77823,
+2026-03-31,JE-50423,6510,Dev Tools & Software,"GitHub, JetBrains, Datadog",Various SaaS,DEV-2603,4375,
+2026-03-31,JE-50424,7000,G&A Payroll,G&A payroll (fully loaded),Gusto Payroll,PR-2603,19808,
+2026-03-31,JE-50425,7200,Professional Fees,Accounting & legal,Baker & Lowe LLP,PF-2603,3001,
+2026-03-31,JE-50426,7300,Insurance & Other,Insurance amortization,Hiscox,INS-2603,1200,
+2026-03-31,JE-50427,8000,Depreciation & Amortization,Monthly depreciation,-,DEP-2603,4000,
+2026-03-31,JE-50428,8100,Interest Expense,Term loan interest,SVB Term Loan,INT-9,587,
+2026-03-31,JE-50429,8200,Income Tax Expense,Income tax provision (paid monthly),IRS,TAX-9,4600,
+2026-04-01,JE-50430,7100,Rent & Office,Office rent,Regus,RENT-2604,4500,
+2026-04-30,JE-50431,4000,Subscription Revenue,Subscription revenue,Acme Logistics,REV-2604,,20440
+2026-04-30,JE-50432,4000,Subscription Revenue,Subscription revenue,Bluepeak Retail,REV-2604,,16790
+2026-04-30,JE-50433,4000,Subscription Revenue,Subscription revenue,Cobalt Health,REV-2604,,15770
+2026-04-30,JE-50434,4000,Subscription Revenue,Subscription revenue,Driftwood Media,REV-2604,,14010
+2026-04-30,JE-50435,4000,Subscription Revenue,Subscription revenue,Ember Foods,REV-2604,,13430
+2026-04-30,JE-50436,4000,Subscription Revenue,Subscription revenue,Fathom Labs,REV-2604,,12850
+2026-04-30,JE-50437,4000,Subscription Revenue,Subscription revenue,Gridline Energy,REV-2604,,12260
+2026-04-30,JE-50438,4000,Subscription Revenue,Subscription revenue,Harbor Freight Co,REV-2604,,11680
+2026-04-30,JE-50439,4000,Subscription Revenue,Subscription revenue,Ironclad Security,REV-2604,,11100
+2026-04-30,JE-50440,4000,Subscription Revenue,Subscription revenue,Juniper Travel,REV-2604,,10510
+2026-04-30,JE-50441,4000,Subscription Revenue,Subscription revenue,Kestrel Labs,REV-2604,,10220
+2026-04-30,JE-50442,4000,Subscription Revenue,Subscription revenue,Lumen Education,REV-2604,,9930
+2026-04-30,JE-50443,4000,Subscription Revenue,Subscription revenue,Meridian Legal,REV-2604,,9340
+2026-04-30,JE-50444,4000,Subscription Revenue,Subscription revenue,Nimbus Games,REV-2604,,8760
+2026-04-30,JE-50445,4000,Subscription Revenue,Subscription revenue,Orchid Wellness,REV-2604,,8180
+2026-04-30,JE-50446,4000,Subscription Revenue,Subscription revenue,Pinecrest Realty,REV-2604,,7590
+2026-04-30,JE-50447,4000,Subscription Revenue,Subscription revenue,Quarry Analytics,REV-2604,,7010
+2026-04-30,JE-50448,4000,Subscription Revenue,Subscription revenue,Redwood Capital,REV-2604,,6420
+2026-04-30,JE-50449,4000,Subscription Revenue,Subscription revenue,Sable Fashion,REV-2604,,5840
+2026-04-30,JE-50450,4000,Subscription Revenue,Subscription revenue,Tidewater Ports,REV-2604,,5260
+2026-04-30,JE-50451,4000,Subscription Revenue,Subscription revenue,Yonder Studio,REV-2604,,3160
+2026-04-30,JE-50452,4000,Subscription Revenue,Subscription revenue,Zephyr Robotics,REV-2604,,3430
+2026-04-30,JE-50453,4000,Subscription Revenue,Subscription revenue,Atlas Freight,REV-2604,,3500
+2026-04-30,JE-50454,4000,Subscription Revenue,Subscription revenue,Umbra Insurance,REV-2604,,6000
+2026-04-30,JE-50455,4000,Subscription Revenue,Subscription revenue,Vector Telecom,REV-2604,,5780
+2026-04-30,JE-50456,4000,Subscription Revenue,Subscription revenue,Willow Banking,REV-2604,,7350
+2026-04-30,JE-50457,4100,Professional Services Revenue,Implementation fees,Various,SVC-2604,,2020
+2026-04-30,JE-50458,5000,Hosting - AWS,AWS compute & storage,Amazon Web Services,AWS-2604,22190,
+2026-04-30,JE-50459,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2604,4200,
+2026-04-30,JE-50460,5100,Customer Support Payroll,Support team payroll (fully loaded),Gusto Payroll,PR-2604,15366,
+2026-04-30,JE-50461,5200,Third-Party Software (COGS),"Zendesk, Twilio",Various SaaS,SW-2604,3047,
+2026-04-30,JE-50462,6000,Sales & Marketing Payroll,S&M team payroll (fully loaded),Gusto Payroll,PR-2604,39339,
+2026-04-30,JE-50463,6010,Sales Commissions,Commissions on new bookings,Sales team,COM-2604,1510,
+2026-04-30,JE-50464,6100,Paid Advertising,Google & LinkedIn Ads,Google Ads / LinkedIn,ADS-2604,13670,
+2026-04-30,JE-50465,6200,Marketing Tools & Events,"HubSpot, events",HubSpot,MKT-2604,3314,
+2026-04-30,JE-50466,6500,Engineering Payroll,Engineering payroll (fully loaded),Gusto Payroll,PR-2604,78290,
+2026-04-30,JE-50467,6510,Dev Tools & Software,"GitHub, JetBrains, Datadog",Various SaaS,DEV-2604,4418,
+2026-04-30,JE-50468,7000,G&A Payroll,G&A payroll (fully loaded),Gusto Payroll,PR-2604,20007,
+2026-04-30,JE-50469,7200,Professional Fees,Accounting & legal,Baker & Lowe LLP,PF-2604,2190,
+2026-04-30,JE-50470,7300,Insurance & Other,Insurance amortization,Hiscox,INS-2604,1200,
+2026-04-30,JE-50471,8000,Depreciation & Amortization,Monthly depreciation,-,DEP-2604,4000,
+2026-04-30,JE-50472,8100,Interest Expense,Term loan interest,SVB Term Loan,INT-10,573,
+2026-04-30,JE-50473,8200,Income Tax Expense,Income tax provision (paid monthly),IRS,TAX-10,6471,
+2026-05-01,JE-50474,7100,Rent & Office,Office rent,Regus,RENT-2605,4500,
+2026-05-31,JE-50475,4000,Subscription Revenue,Subscription revenue,Acme Logistics,REV-2605,,21130
+2026-05-31,JE-50476,4000,Subscription Revenue,Subscription revenue,Bluepeak Retail,REV-2605,,17360
+2026-05-31,JE-50477,4000,Subscription Revenue,Subscription revenue,Cobalt Health,REV-2605,,16300
+2026-05-31,JE-50478,4000,Subscription Revenue,Subscription revenue,Driftwood Media,REV-2605,,14490
+2026-05-31,JE-50479,4000,Subscription Revenue,Subscription revenue,Ember Foods,REV-2605,,13890
+2026-05-31,JE-50480,4000,Subscription Revenue,Subscription revenue,Fathom Labs,REV-2605,,13280
+2026-05-31,JE-50481,4000,Subscription Revenue,Subscription revenue,Gridline Energy,REV-2605,,12680
+2026-05-31,JE-50482,4000,Subscription Revenue,Subscription revenue,Harbor Freight Co,REV-2605,,12080
+2026-05-31,JE-50483,4000,Subscription Revenue,Subscription revenue,Ironclad Security,REV-2605,,11470
+2026-05-31,JE-50484,4000,Subscription Revenue,Subscription revenue,Juniper Travel,REV-2605,,10870
+2026-05-31,JE-50485,4000,Subscription Revenue,Subscription revenue,Kestrel Labs,REV-2605,,10570
+2026-05-31,JE-50486,4000,Subscription Revenue,Subscription revenue,Lumen Education,REV-2605,,10260
+2026-05-31,JE-50487,4000,Subscription Revenue,Subscription revenue,Meridian Legal,REV-2605,,9660
+2026-05-31,JE-50488,4000,Subscription Revenue,Subscription revenue,Nimbus Games,REV-2605,,9060
+2026-05-31,JE-50489,4000,Subscription Revenue,Subscription revenue,Orchid Wellness,REV-2605,,8450
+2026-05-31,JE-50490,4000,Subscription Revenue,Subscription revenue,Pinecrest Realty,REV-2605,,7850
+2026-05-31,JE-50491,4000,Subscription Revenue,Subscription revenue,Quarry Analytics,REV-2605,,7250
+2026-05-31,JE-50492,4000,Subscription Revenue,Subscription revenue,Redwood Capital,REV-2605,,6640
+2026-05-31,JE-50493,4000,Subscription Revenue,Subscription revenue,Sable Fashion,REV-2605,,6040
+2026-05-31,JE-50494,4000,Subscription Revenue,Subscription revenue,Tidewater Ports,REV-2605,,5430
+2026-05-31,JE-50495,4000,Subscription Revenue,Subscription revenue,Yonder Studio,REV-2605,,3270
+2026-05-31,JE-50496,4000,Subscription Revenue,Subscription revenue,Zephyr Robotics,REV-2605,,3550
+2026-05-31,JE-50497,4000,Subscription Revenue,Subscription revenue,Atlas Freight,REV-2605,,3620
+2026-05-31,JE-50498,4000,Subscription Revenue,Subscription revenue,Umbra Insurance,REV-2605,,6000
+2026-05-31,JE-50499,4000,Subscription Revenue,Subscription revenue,Vector Telecom,REV-2605,,5780
+2026-05-31,JE-50500,4000,Subscription Revenue,Subscription revenue,Willow Banking,REV-2605,,7350
+2026-05-31,JE-50501,4100,Professional Services Revenue,Implementation fees,Various,SVC-2605,,2157
+2026-05-31,JE-50502,5000,Hosting - AWS,AWS compute & storage,Amazon Web Services,AWS-2605,22890,
+2026-05-31,JE-50503,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2605,4200,
+2026-05-31,JE-50504,5100,Customer Support Payroll,Support team payroll (fully loaded),Gusto Payroll,PR-2605,15550,
+2026-05-31,JE-50505,5200,Third-Party Software (COGS),"Zendesk, Twilio",Various SaaS,SW-2605,3108,
+2026-05-31,JE-50506,6000,Sales & Marketing Payroll,S&M team payroll (fully loaded),Gusto Payroll,PR-2605,40207,
+2026-05-31,JE-50507,6010,Sales Commissions,Commissions on new bookings,Sales team,COM-2605,1721,
+2026-05-31,JE-50508,6100,Paid Advertising,Google & LinkedIn Ads,Google Ads / LinkedIn,ADS-2605,14110,
+2026-05-31,JE-50509,6200,Marketing Tools & Events,"HubSpot, events",HubSpot,MKT-2605,3347,
+2026-05-31,JE-50510,6500,Engineering Payroll,Engineering payroll (fully loaded),Gusto Payroll,PR-2605,78759,
+2026-05-31,JE-50511,6510,Dev Tools & Software,"GitHub, JetBrains, Datadog",Various SaaS,DEV-2605,4463,
+2026-05-31,JE-50512,7000,G&A Payroll,G&A payroll (fully loaded),Gusto Payroll,PR-2605,20205,
+2026-05-31,JE-50513,7200,Professional Fees,Accounting & legal,Baker & Lowe LLP,PF-2605,2579,
+2026-05-31,JE-50514,7300,Insurance & Other,Insurance amortization,Hiscox,INS-2605,1200,
+2026-05-31,JE-50515,8000,Depreciation & Amortization,Monthly depreciation,-,DEP-2605,4000,
+2026-05-31,JE-50516,8100,Interest Expense,Term loan interest,SVB Term Loan,INT-11,560,
+2026-05-31,JE-50517,8200,Income Tax Expense,Income tax provision (paid monthly),IRS,TAX-11,7368,
+2026-06-01,JE-50518,7100,Rent & Office,Office rent,Regus,RENT-2606,4500,
+2026-06-30,JE-50519,4000,Subscription Revenue,Subscription revenue,Acme Logistics,REV-2606,,21850
+2026-06-30,JE-50520,4000,Subscription Revenue,Subscription revenue,Bluepeak Retail,REV-2606,,17950
+2026-06-30,JE-50521,4000,Subscription Revenue,Subscription revenue,Cobalt Health,REV-2606,,16860
+2026-06-30,JE-50522,4000,Subscription Revenue,Subscription revenue,Driftwood Media,REV-2606,,14980
+2026-06-30,JE-50523,4000,Subscription Revenue,Subscription revenue,Ember Foods,REV-2606,,14360
+2026-06-30,JE-50524,4000,Subscription Revenue,Subscription revenue,Fathom Labs,REV-2606,,13740
+2026-06-30,JE-50525,4000,Subscription Revenue,Subscription revenue,Gridline Energy,REV-2606,,13110
+2026-06-30,JE-50526,4000,Subscription Revenue,Subscription revenue,Harbor Freight Co,REV-2606,,12490
+2026-06-30,JE-50527,4000,Subscription Revenue,Subscription revenue,Ironclad Security,REV-2606,,11860
+2026-06-30,JE-50528,4000,Subscription Revenue,Subscription revenue,Juniper Travel,REV-2606,,11240
+2026-06-30,JE-50529,4000,Subscription Revenue,Subscription revenue,Kestrel Labs,REV-2606,,10930
+2026-06-30,JE-50530,4000,Subscription Revenue,Subscription revenue,Lumen Education,REV-2606,,10610
+2026-06-30,JE-50531,4000,Subscription Revenue,Subscription revenue,Meridian Legal,REV-2606,,9990
+2026-06-30,JE-50532,4000,Subscription Revenue,Subscription revenue,Nimbus Games,REV-2606,,9370
+2026-06-30,JE-50533,4000,Subscription Revenue,Subscription revenue,Orchid Wellness,REV-2606,,8740
+2026-06-30,JE-50534,4000,Subscription Revenue,Subscription revenue,Pinecrest Realty,REV-2606,,8120
+2026-06-30,JE-50535,4000,Subscription Revenue,Subscription revenue,Quarry Analytics,REV-2606,,7490
+2026-06-30,JE-50536,4000,Subscription Revenue,Subscription revenue,Redwood Capital,REV-2606,,6870
+2026-06-30,JE-50537,4000,Subscription Revenue,Subscription revenue,Sable Fashion,REV-2606,,6240
+2026-06-30,JE-50538,4000,Subscription Revenue,Subscription revenue,Tidewater Ports,REV-2606,,5620
+2026-06-30,JE-50539,4000,Subscription Revenue,Subscription revenue,Yonder Studio,REV-2606,,3380
+2026-06-30,JE-50540,4000,Subscription Revenue,Subscription revenue,Zephyr Robotics,REV-2606,,3670
+2026-06-30,JE-50541,4000,Subscription Revenue,Subscription revenue,Atlas Freight,REV-2606,,3740
+2026-06-30,JE-50542,4000,Subscription Revenue,Subscription revenue,Umbra Insurance,REV-2606,,6000
+2026-06-30,JE-50543,4000,Subscription Revenue,Subscription revenue,Vector Telecom,REV-2606,,5780
+2026-06-30,JE-50544,4000,Subscription Revenue,Subscription revenue,Willow Banking,REV-2606,,7350
+2026-06-30,JE-50545,4100,Professional Services Revenue,Implementation fees,Various,SVC-2606,,2294
+2026-06-30,JE-50546,5000,Hosting - AWS,AWS compute & storage,Amazon Web Services,AWS-2606,23610,
+2026-06-30,JE-50547,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2606,4200,
+2026-06-30,JE-50548,5100,Customer Support Payroll,Support team payroll (fully loaded),Gusto Payroll,PR-2606,15737,
+2026-06-30,JE-50549,5200,Third-Party Software (COGS),"Zendesk, Twilio",Various SaaS,SW-2606,3171,
+2026-06-30,JE-50550,6000,Sales & Marketing Payroll,S&M team payroll (fully loaded),Gusto Payroll,PR-2606,41091,
+2026-06-30,JE-50551,6010,Sales Commissions,Commissions on new bookings,Sales team,COM-2606,1932,
+2026-06-30,JE-50552,6100,Paid Advertising,Google & LinkedIn Ads,Google Ads / LinkedIn,ADS-2606,14550,
+2026-06-30,JE-50553,6200,Marketing Tools & Events,"HubSpot, events",HubSpot,MKT-2606,3380,
+2026-06-30,JE-50554,6500,Engineering Payroll,Engineering payroll (fully loaded),Gusto Payroll,PR-2606,79232,
+2026-06-30,JE-50555,6510,Dev Tools & Software,"GitHub, JetBrains, Datadog",Various SaaS,DEV-2606,4507,
+2026-06-30,JE-50556,7000,G&A Payroll,G&A payroll (fully loaded),Gusto Payroll,PR-2606,20409,
+2026-06-30,JE-50557,7200,Professional Fees,Accounting & legal,Baker & Lowe LLP,PF-2606,2968,
+2026-06-30,JE-50558,7300,Insurance & Other,Insurance amortization,Hiscox,INS-2606,1200,
+2026-06-30,JE-50559,8000,Depreciation & Amortization,Monthly depreciation,-,DEP-2606,4000,
+2026-06-30,JE-50560,8100,Interest Expense,Term loan interest,SVB Term Loan,INT-12,547,
+2026-06-30,JE-50561,8200,Income Tax Expense,Income tax provision (paid monthly),IRS,TAX-12,8316,
+2026-07-01,JE-50562,7100,Rent & Office,Office rent,Regus,RENT-2607,4500,
+2026-07-29,JE-50563,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2607,4200,
+2026-07-31,JE-50564,4000,Subscription Revenue,Subscription revenue,Acme Logistics,REV-2607,,22590
+2026-07-31,JE-50565,4000,Subscription Revenue,Subscription revenue,Bluepeak Retail,REV-2607,,18560
+2026-07-31,JE-50566,4000,Subscription Revenue,Subscription revenue,Cobalt Health,REV-2607,,17430
+2026-07-31,JE-50567,4000,Subscription Revenue,Subscription revenue,Driftwood Media,REV-2607,,15490
+2026-07-31,JE-50568,4000,Subscription Revenue,Subscription revenue,Ember Foods,REV-2607,,14850
+2026-07-31,JE-50569,4000,Subscription Revenue,Subscription revenue,Fathom Labs,REV-2607,,14200
+2026-07-31,JE-50570,4000,Subscription Revenue,Subscription revenue,Gridline Energy,REV-2607,,13560
+2026-07-31,JE-50571,4000,Subscription Revenue,Subscription revenue,Harbor Freight Co,REV-2607,,12910
+2026-07-31,JE-50572,4000,Subscription Revenue,Subscription revenue,Ironclad Security,REV-2607,,12270
+2026-07-31,JE-50573,4000,Subscription Revenue,Subscription revenue,Juniper Travel,REV-2607,,11620
+2026-07-31,JE-50574,4000,Subscription Revenue,Subscription revenue,Kestrel Labs,REV-2607,,11300
+2026-07-31,JE-50575,4000,Subscription Revenue,Subscription revenue,Lumen Education,REV-2607,,10970
+2026-07-31,JE-50576,4000,Subscription Revenue,Subscription revenue,Meridian Legal,REV-2607,,10330
+2026-07-31,JE-50577,4000,Subscription Revenue,Subscription revenue,Nimbus Games,REV-2607,,9680
+2026-07-31,JE-50578,4000,Subscription Revenue,Subscription revenue,Orchid Wellness,REV-2607,,9040
+2026-07-31,JE-50579,4000,Subscription Revenue,Subscription revenue,Pinecrest Realty,REV-2607,,8390
+2026-07-31,JE-50580,4000,Subscription Revenue,Subscription revenue,Quarry Analytics,REV-2607,,7750
+2026-07-31,JE-50581,4000,Subscription Revenue,Subscription revenue,Redwood Capital,REV-2607,,7100
+2026-07-31,JE-50582,4000,Subscription Revenue,Subscription revenue,Sable Fashion,REV-2607,,6460
+2026-07-31,JE-50583,4000,Subscription Revenue,Subscription revenue,Tidewater Ports,REV-2607,,5810
+2026-07-31,JE-50584,4000,Subscription Revenue,Subscription revenue,Yonder Studio,REV-2607,,3490
+2026-07-31,JE-50585,4000,Subscription Revenue,Subscription revenue,Zephyr Robotics,REV-2607,,3790
+2026-07-31,JE-50586,4000,Subscription Revenue,Subscription revenue,Atlas Freight,REV-2607,,3870
+2026-07-31,JE-50587,4000,Subscription Revenue,Subscription revenue,Solara Systems,REV-2607,,14000
+2026-07-31,JE-50588,4000,Subscription Revenue,Subscription revenue,Vantage Health,REV-2607,,13000
+2026-07-31,JE-50589,4000,Subscription Revenue,Subscription revenue,Umbra Insurance,REV-2607,,6000
+2026-07-31,JE-50590,4000,Subscription Revenue,Subscription revenue,Vector Telecom,REV-2607,,5780
+2026-07-31,JE-50591,4000,Subscription Revenue,Subscription revenue,Willow Banking,REV-2607,,7350
+2026-07-31,JE-50592,4000,Subscription Revenue,Subscription revenue,Northwind Corp,REV-2607,,18000
+2026-07-31,JE-50593,4100,Professional Services Revenue,Implementation fees,Various,SVC-2607,,2400
+2026-07-31,JE-50594,5000,Hosting - AWS,AWS compute & storage,Amazon Web Services,AWS-2607,24390,
+2026-07-31,JE-50595,5000,Hosting - AWS,AWS Enterprise Support plan,Amazon Web Services,AWS-SUP-2607,4200,
+2026-07-31,JE-50596,5010,Hosting - GCP,GCP environment (parallel run during migration),Google Cloud,GCP-2607,4800,
+2026-07-31,JE-50597,5050,Cloud Migration Services,"AWS->GCP migration project, fixed fee",CloudMigrate Partners LLC,4521,8000,
+2026-07-31,JE-50598,5100,Customer Support Payroll,Support team payroll (fully loaded),Gusto Payroll,PR-2607,15924,
+2026-07-31,JE-50599,5200,Third-Party Software (COGS),"Zendesk, Twilio",Various SaaS,SW-2607,3234,
+2026-07-31,JE-50600,6000,Sales & Marketing Payroll,S&M team payroll (fully loaded),Gusto Payroll,PR-2607,41994,
+2026-07-31,JE-50601,6010,Sales Commissions,Commissions on new bookings,Sales team,COM-2607,9000,
+2026-07-31,JE-50602,6100,Paid Advertising,Google & LinkedIn Ads,Google Ads / LinkedIn,ADS-2607,17490,
+2026-07-31,JE-50603,6200,Marketing Tools & Events,"HubSpot, events",HubSpot,MKT-2607,3414,
+2026-07-31,JE-50604,6500,Engineering Payroll,Engineering payroll (fully loaded),Gusto Payroll,PR-2607,113768,
+2026-07-31,JE-50605,6510,Dev Tools & Software,"GitHub, JetBrains, Datadog",Various SaaS,DEV-2607,4552,
+2026-07-31,JE-50606,7000,G&A Payroll,G&A payroll (fully loaded),Gusto Payroll,PR-2607,20613,
+2026-07-31,JE-50607,7010,Payroll Tax Adjustments,"Q2 state unemployment tax catch-up - ESTIMATED, notice pending",State Dept. of Revenue,SUTA-Q2-EST,6000,
+2026-07-31,JE-50608,7200,Professional Fees,Accounting & legal,Baker & Lowe LLP,PF-2607,2157,
+2026-07-31,JE-50609,7300,Insurance & Other,Insurance amortization,Hiscox,INS-2607,1200,
+2026-07-31,JE-50610,8000,Depreciation & Amortization,Monthly depreciation,-,DEP-2607,4000,
+2026-07-31,JE-50611,8100,Interest Expense,Term loan interest,SVB Term Loan,INT-13,533,
+2026-07-31,JE-50612,8200,Income Tax Expense,Income tax provision (paid monthly),IRS,TAX-13,5044,
