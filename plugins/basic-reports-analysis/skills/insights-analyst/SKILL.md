@@ -1,6 +1,6 @@
 ---
 name: insights-analyst
-description: Step 4 of the basic reports analysis — the only step done by the model. Turns the metrics and evidence pack into classified drivers (recurring / variable / one-time / temporary / timing / error) with evidence, line explanations, cash explanations, risks with actions and a 3-5 bullet executive summary, written to 04_insights.json for the QA gate. Use when the orchestrator reaches insights or QA sent the insights back for fixing.
+description: Step 4 of the basic reports analysis — the only step done by the model. Turns the metrics and evidence pack into classified drivers (recurring / variable / one-time / temporary / timing / error) with evidence, line explanations, cash explanations, risks with actions, follow-ups of last month's actions and a 3-5 bullet executive summary, applying the CFO-approved learned rules, written to 04_insights.json for the QA gate. Use when the orchestrator reaches insights or QA sent the insights back for fixing.
 ---
 
 # Insights Analyst — explain, classify, cite
@@ -13,8 +13,25 @@ moved, **what kind** of movement it is, and **what to do** — and to prove each
 1. `02_working/<period>/02_metrics.json` — material lines (`pl_table[].material`), accounts, cash, AR/AP.
 2. `02_working/<period>/03_gl_drill.json` — counterparties, GL references, duplicates, new hires, notes.
 3. `02_working/<period>/01_intake_checks.json` — every WARN must be addressed.
-4. `00_context/known_events.md` and `company_profile.md` — what management already told us.
-5. If QA failed: `05_qa_report.md` — fix exactly what it lists, nothing else.
+4. `00_context/known_events.md` and `company_profile.md` — what management already told us
+   (including events the CFO flagged for this period at last month's sign-off).
+5. `00_context/learned_rules.json` (if present) — classifications the CFO approved after earlier runs.
+6. `03_gl_drill.json` → `prior_actions` — what last month's report committed to.
+7. If QA failed: `05_qa_report.md` — fix exactly what it lists, nothing else.
+
+## Apply what the CFO taught us (closed loop)
+
+- **Learned rules first.** Before you classify a driver, check whether an active rule matches its
+  account (and counterparty, if the rule names one). If it does, use the rule's class and cite it in
+  `evidence` (e.g. `"learned rule R1"`). QA check Q8 fails any driver that silently ignores a rule.
+- **Data beats rules.** If this month's evidence clearly contradicts a rule (e.g. the "temporary"
+  GCP cost continues after the stated end date), keep the class the evidence supports and add
+  `"rule_override": {"rule": "R1", "reason": "..."}` to the driver. QA turns it into a warning for the
+  CFO to confirm at sign-off — never override a rule without a reason.
+- **Follow up every prior action.** For each item in `prior_actions` write one `followups` entry with
+  the same `ref`, a status (`done` / `in_progress` / `open` / `dropped`) and evidence from this month's
+  data (a reversing journal, a payment in the bank statement, the aging). If you cannot find evidence,
+  the status is `open` — never `done` by assumption. Open items that still matter go to `actions` again.
 
 ## Classify every driver (this is where the money is)
 
@@ -39,13 +56,15 @@ Traps the QA step will catch — avoid them:
 {
  "period": "YYYY-MM",
  "drivers": [{"id": "D1", "line": "revenue|cogs|sm|rnd|ga", "account": "4000", "amount": 45000,
-              "classification": "recurring", "explanation": "...", "evidence": ["GL JE-…", "known_events #1"]}],
+              "classification": "recurring", "explanation": "...", "evidence": ["GL JE-…", "known_events #1"],
+              "rule_override": {"rule": "R1", "reason": "only if evidence contradicts a learned rule"}}],
  "line_explanations": {"revenue": "...", "cogs": "...", "gross_profit": "...", "sm": "...", "rnd": "...",
                         "ga": "...", "opex": "...", "ebitda": "...", "net_income": "..."},
  "cash_explanations": {"cfo": "...", "runway": "...", "ar": "..."},
  "risks": [{"title": "...", "text": "...", "action": "..."}],
  "exec_summary": ["3-5 bullets, <= 60 words each"],
- "actions": [{"action": "...", "owner": "...", "driver_id": "D5"}]
+ "actions": [{"action": "...", "owner": "...", "driver_id": "D5"}],
+ "followups": [{"ref": "2026-07#A1", "action": "...", "status": "done|in_progress|open|dropped", "evidence": "..."}]
 }
 ```
 
@@ -56,7 +75,7 @@ Rules:
   for a material line.
 - **Every $ and % you write must exist in 02_metrics / 03_gl_drill / your drivers.** Copy numbers,
   do not round them differently and do not compute new ones (QA check Q5). Do not quote the
-  normalised EBITDA before QA computes it — write it after the first QA run, from `05_qa_report.json`.
+  normalised or corrected EBITDA before QA computes it — write them after the first QA run, from `05_qa_report.json`.
 - Use `known_events.md` as evidence, but verify the amount against the GL. If they disagree, say so.
 - Exec summary: what happened, why, what is underlying, what to do. Numbers first, no adjectives.
 - No "confidence %" — evidence references instead.

@@ -9,7 +9,7 @@ Reads 02_metrics.json; writes 02_working/<period>/03_gl_drill.json and prints a 
 import json, os, sys
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fin_io import Workspace, args, num, dump, MONTHS
+from fin_io import prior_actions, Workspace, args, num, dump, MONTHS
 
 ws_dir, period = args()
 W = Workspace(ws_dir, period)
@@ -72,7 +72,8 @@ notes = [dict(month=r["Pay Month"], department=r["Department"], amount=num(r["Fu
 out = dict(period=period, accounts=drill, payroll=pay, payroll_notes=notes,
            customers=dict(new_logos=M["customers"]["new_logos"], churned=M["customers"]["churned"],
                           expansion=M["customers"]["expansion"], contraction=M["customers"]["contraction"]),
-           ar_overdue=M["ar_ap"]["overdue_customers"])
+           ar_overdue=M["ar_ap"]["overdue_customers"],
+           prior_period=prior_actions(W.ws, period)[0], prior_actions=prior_actions(W.ws, period)[1])
 dump(out, os.path.join(W.work, "03_gl_drill.json"))
 
 print(f"GL drill for {period} vs {prev} (accounts in material lines, |delta| >= {max(1000, mat_abs * 0.2):,.0f})")
@@ -92,4 +93,8 @@ for n in notes:
     print(f"   NOTE {n['month']} {n['department']} {n['amount']:,.0f}: {n['note']}")
 print(f"\nCustomers: new {[(c['customer'], c['revenue']) for c in out['customers']['new_logos']]}, churned {out['customers']['churned']}, expansion {out['customers']['expansion']:,.0f}")
 print(f"AR overdue: {out['ar_overdue']}")
+if out["prior_actions"]:
+    print(f"\nActions from {out['prior_period']} to follow up ({len(out['prior_actions'])}):")
+    for a in out["prior_actions"]:
+        print(f"   {a['ref']}: {a['action'][:90]}")
 print(f"\nFull evidence -> 02_working/{period}/03_gl_drill.json")

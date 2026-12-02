@@ -40,8 +40,9 @@ and tolerances from `thresholds.json`. It writes `02_working/<period>/01_intake_
 
 - **Exit code 2 (BLOCKED):** stop the workflow. Show each failing check with its detail and say
   exactly which file must be fixed. Do not try to "work around" bad data.
-- **Exit code 0 with warnings:** continue. Every WARN must later appear in the insights as a risk or
-  action — the QA step enforces this (Q6).
+- **Exit code 0 with warnings:** show every WARN in one line and ask the CFO whether to continue
+  (orchestrator Gate A). Every WARN must later appear in the insights as a risk or action — QA enforces
+  this (Q6). A WARN that was an action last month and is still there shows up again in follow-ups (Q9).
 - Never edit files in `01_inputs/`. Never change a tolerance to make a check pass.
 
 ## Why the CFO cares

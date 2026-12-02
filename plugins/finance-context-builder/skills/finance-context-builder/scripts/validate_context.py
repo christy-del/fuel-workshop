@@ -95,6 +95,30 @@ def main(ws, period):
     for key in ("gross_margin_pct", "ebitda_margin_pct", "opex_pct_rev", "dso_days", "current_ratio", "debt_to_equity", "runway_months"):
         if key not in bm:
             errs.append(f"thresholds.benchmarks.{key} missing")
+    # closed loop: CFO-approved learned rules (optional file)
+    lr_p = os.path.join(ctx, "learned_rules.json")
+    if os.path.exists(lr_p):
+        try:
+            lr = json.load(open(lr_p))
+        except json.JSONDecodeError as ex:
+            errs.append(f"learned_rules.json is not valid JSON: {ex}")
+            lr = {"rules": []}
+        known_accts = set(dm.get("pl_mapping", {})) | set(dm.get("bs_mapping", {}))
+        ids = set()
+        for r in lr.get("rules", []):
+            rid = r.get("id", "?")
+            if rid in ids:
+                errs.append(f"learned_rules: duplicate id {rid}")
+            ids.add(rid)
+            if r.get("classification") not in NORM_CLASSES:
+                errs.append(f"learned_rules {rid}: classification '{r.get('classification')}' invalid")
+            acct = str(r.get("scope", {}).get("account", ""))
+            if not acct:
+                errs.append(f"learned_rules {rid}: scope.account missing")
+            elif acct not in known_accts:
+                warns.append(f"learned_rules {rid}: account {acct} is not in data_map (renamed or retired?)")
+            if not r.get("source") or not r.get("approved_at"):
+                errs.append(f"learned_rules {rid}: source and approved_at are required (CFO approval trail)")
     log = open(os.path.join(ctx, "context_log.md")).read()
     if period not in log and period.replace("-", "") not in log:
         warns.append(f"context_log.md has no entry mentioning {period}")

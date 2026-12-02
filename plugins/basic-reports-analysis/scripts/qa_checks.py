@@ -4,11 +4,13 @@
 Usage: python3 qa_checks.py <company_folder> <YYYY-MM>
 Reads 01_intake_checks.json, 02_metrics.json, 03_gl_drill.json, 04_insights.json, 00_context/*
 Writes 02_working/<period>/05_qa_report.json and .md ; exit 0 = PASS, 3 = FAIL (fix insights and re-run).
-Also computes normalised EBITDA from the drivers' classes (the model never computes it).
+Also computes the EBITDA bridge (reported -> corrected for books errors -> normalised) from the
+drivers' classes; the model never computes it. Q8/Q9 close the loop: approved learned rules and
+last period's actions must be honoured.
 """
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fin_io import Workspace, args, dump
+from fin_io import Workspace, args, dump, learned_rules, rule_matches
 
 ws_dir, period = args()
 W = Workspace(ws_dir, period)
@@ -89,18 +91,31 @@ for ref, amt in dup_refs:
         issues.append(f"duplicate posting ref {ref} ({amt:,.0f}) is not recorded as an 'error' driver")
 add("Q4", "Classifications consistent with evidence (new hires, recurring history, duplicates)", not issues, "; ".join(issues) or "ok")
 
-# Normalisation (script-computed)
-ex = [d for d in drivers if d["classification"] in pol["exclude"] and d["line"] in ("cogs", "sm", "rnd", "ga")]
-ex_rev = [d for d in drivers if d["classification"] in pol["exclude"] and d["line"] == "revenue"]
-adj = sum(d["amount"] for d in ex) - sum(d["amount"] for d in ex_rev)
-rev = M["kpis"]["revenue"] - sum(d["amount"] for d in ex_rev)
+# EBITDA bridge (script-computed): reported -> corrected (books errors) -> normalised (non-run-rate)
+def _items(sel):
+    return [d for d in drivers if sel(d) and d["line"] in ("cogs", "sm", "rnd", "ga", "revenue")]
+def _adj(items):   # a cost driver added back raises EBITDA; a revenue driver removed lowers it
+    return sum(-d["amount"] if d["line"] == "revenue" else d["amount"] for d in items)
+ex_classes = set(pol["exclude"])
+corr = _items(lambda d: d["classification"] == "error" and "error" in ex_classes)
+nrm = _items(lambda d: d["classification"] in ex_classes and d["classification"] != "error")
+rev_adj = sum(d["amount"] for d in corr + nrm if d["line"] == "revenue")
 ebitda = M["kpis"]["ebitda"]
-norm = dict(reported_ebitda=ebitda, reported_margin_pct=M["kpis"]["ebitda_margin_pct"], adjustments=adj,
-            items=[dict(id=d["id"], account=d["account"], amount=d["amount"], classification=d["classification"],
-                        explanation=d["explanation"]) for d in ex + ex_rev],
-            normalized_ebitda=ebitda + adj, normalized_margin_pct=round((ebitda + adj) / rev * 100, 2),
+corr_adj, norm_adj = _adj(corr), _adj(nrm)
+rev_corr = M["kpis"]["revenue"] - sum(d["amount"] for d in corr if d["line"] == "revenue")
+rev = M["kpis"]["revenue"] - rev_adj
+item = lambda d: dict(id=d["id"], account=d["account"], amount=d["amount"], classification=d["classification"],
+                      explanation=d["explanation"])
+norm = dict(reported_ebitda=ebitda, reported_margin_pct=M["kpis"]["ebitda_margin_pct"],
+            corrections=[item(d) for d in corr], corrections_total=corr_adj,
+            corrected_ebitda=ebitda + corr_adj, corrected_margin_pct=round((ebitda + corr_adj) / rev_corr * 100, 2),
+            normalizations=[item(d) for d in nrm], normalizations_total=norm_adj,
+            adjustments=corr_adj + norm_adj, items=[item(d) for d in corr + nrm],
+            normalized_ebitda=ebitda + corr_adj + norm_adj,
+            normalized_margin_pct=round((ebitda + corr_adj + norm_adj) / rev * 100, 2),
             prev_margin_pct=M["kpis"]["ebitda_margin_prev_pct"],
-            policy=f"excluded classes: {', '.join(pol['exclude'])}; kept: {', '.join(pol['include'])}")
+            policy=f"corrections: books errors; normalised out: {', '.join(c for c in pol['exclude'] if c != 'error')}; kept: {', '.join(pol['include'])}")
+adj = norm["adjustments"]
 
 
 # Q5 numeric grounding of narrative
@@ -162,12 +177,48 @@ long_ = [k + 1 for k, b in enumerate(es) if len(b.split()) > 60]
 add("Q7", "Executive summary: 3-5 bullets, <= 60 words each", 3 <= len(es) <= 5 and not long_,
     f"{len(es)} bullets" + (f"; too long: {long_}" if long_ else ""), level="warn")
 
+# Q8 learned rules (closed loop): approved CFO rules must be honoured, or explicitly overridden
+rules = learned_rules(W.ctx)
+viol, overrides, applied = [], [], []
+for r in rules:
+    for d in drivers:
+        if not rule_matches(r, d):
+            continue
+        applied.append(f"{r['id']}->{d['id']}")
+        if d["classification"] != r["classification"]:
+            ov = d.get("rule_override") or {}
+            if ov.get("rule") == r["id"] and ov.get("reason"):
+                overrides.append(f"{d['id']} overrides {r['id']} ({r['classification']} -> {d['classification']}): {ov['reason']}")
+            else:
+                viol.append(f"{d['id']}: classified {d['classification']} but rule {r['id']} says {r['classification']} ({r.get('note', '')})")
+if viol:
+    add("Q8", "Classifications follow the CFO-approved learned rules", False, "; ".join(viol))
+elif overrides:
+    add("Q8", "Classifications follow the CFO-approved learned rules", False,
+        "override needs CFO confirmation at sign-off: " + "; ".join(overrides), level="warn")
+else:
+    add("Q8", "Classifications follow the CFO-approved learned rules", True,
+        f"{len(rules)} active rules, applied: {', '.join(applied) or 'none matched this period'}")
+
+# Q9 follow-ups (closed loop): every action from last period has a status and evidence
+prior = D.get("prior_actions", [])
+fu = {f.get("ref"): f for f in N.get("followups", [])}
+missing = [a["ref"] for a in prior if a["ref"] not in fu]
+weak = [r for r, f in fu.items() if f.get("status") not in ("done", "in_progress", "open", "dropped")
+        or (f.get("status") in ("done", "dropped") and not f.get("evidence"))]
+add("Q9", "Every action from last period has a status (done / in progress / open / dropped) and evidence", not (missing or weak),
+    (f"no follow-up for: {missing}. " if missing else "") + (f"status or evidence missing: {weak}" if weak else "")
+    or (f"{len(prior)} prior actions followed up" if prior else f"no prior period run found ({D.get('prior_period', 'n/a')})"))
+
 fails = [c for c in checks if c["status"] == "fail"]
-res = dict(period=period, status="PASS" if not fails else "FAIL", checks=checks, normalization=norm)
+res = dict(period=period, status="PASS" if not fails else "FAIL", checks=checks, normalization=norm,
+           learned_rules_applied=applied, rule_overrides=overrides)
 dump(res, os.path.join(W.work, "05_qa_report.json"))
 md = [f"# QA report — {period}: **{res['status']}**", "", "| # | Check | Status | Detail |", "|---|---|---|---|"]
 md += [f"| {c['id']} | {c['check']} | {c['status'].upper()} | {c['detail']} |" for c in checks]
-md += ["", f"Normalised EBITDA (script): reported {ebitda:,.0f} + adjustments {adj:,.0f} = **{ebitda + adj:,.0f} ({norm['normalized_margin_pct']}%)**"]
+md += ["", f"EBITDA bridge (script): reported {ebitda:,.0f} ({norm['reported_margin_pct']}%)"
+         f" + books corrections {norm['corrections_total']:,.0f} = corrected {norm['corrected_ebitda']:,.0f} ({norm['corrected_margin_pct']}%)"
+         f" + normalisations {norm['normalizations_total']:,.0f} = **normalised {norm['normalized_ebitda']:,.0f} ({norm['normalized_margin_pct']}%)**"]
 open(os.path.join(W.work, "05_qa_report.md"), "w").write("\n".join(md) + "\n")
 print("\n".join(md))
 sys.exit(0 if not fails else 3)

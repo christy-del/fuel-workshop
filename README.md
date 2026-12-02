@@ -8,7 +8,7 @@ Kit for a 30-minute hands-on workshop: build a monthly financial analysis on Cla
 | Folder | What |
 |---|---|
 | `plugins/finance-context-builder` | Skill that scans a company folder, pre-fills the context and asks the CFO 5–7 questions → `00_context/` |
-| `plugins/basic-reports-analysis` | 6 skills: orchestrator → intake → statements analysis → insights → QA → report |
+| `plugins/basic-reports-analysis` | 7 skills: orchestrator → intake → statements analysis → insights → QA → report → feedback-learner (closed loop) |
 | `workspace-template/Brightwave` | Fictional SaaS company with 14 months of raw data (QuickBooks P&L / BS / CF exports, GL, AR/AP aging, payroll, bank statements) |
 
 ## Install (Claude desktop app → Cowork)
@@ -33,13 +33,32 @@ Build the finance context for Brightwave for 2026-07.      (answer the questions
 Run the basic reports analysis for Brightwave, 2026-07.
 ```
 
+At the end the orchestrator asks you, as the CFO, to sign off and give feedback on each driver. Your
+feedback becomes proposals; the ones you approve are written into `00_context/` and the next month's
+run follows them.
+
+## Closed loop
+
+```
+report → CFO sign-off + feedback (06_cfo_feedback.json)
+       → feedback-learner proposals (07_lessons.md) → CFO approves each one
+       → 00_context: learned_rules.json · known_events.md · data_map.json · improvement_backlog.md · context_log.md
+       → next run: insights apply the rules, QA enforces them (Q8), every last-month action is followed up (Q9)
+       → 02_working/run_history.json shows the trend: fewer CFO corrections, QA loops and warnings
+```
+
+The model does not learn; the system does — through written, CFO-approved memory. Agents never
+loosen a threshold, delete a rule or change code by themselves, and a learned rule never overrides the data.
+
 ## Folder contract
 
 ```
 <Company>/
-  00_context/            context: company profile, data map, thresholds, known events, change log
+  00_context/            context: company profile, data map, thresholds, known events, change log,
+                         learned rules + improvement backlog (written only after CFO approval)
   01_inputs/<YYYY-MM>/   raw data for the month (read-only)
-  02_working/<YYYY-MM>/  every step's output = audit trail
+  02_working/<YYYY-MM>/  every step's output = audit trail, incl. CFO feedback and lessons
+  02_working/run_history.json   one row per run: corrections, QA loops, warnings, rules
   03_outputs/<YYYY-MM>/  final HTML report
 ```
 
@@ -51,5 +70,13 @@ Run the basic reports analysis for Brightwave, 2026-07.
 4. **Separate QA gate** — explanations are checked against the numbers before the report is built.
 5. **Fixed template** — stable layout and formulas; only numbers and checked explanations change.
 6. **Everything leaves a trail** — `02_working/` shows which step produced which number.
+7. **Human at two points** — the CFO confirms intake warnings and signs off the report with feedback.
+8. **Closed loop** — approved feedback becomes context and rules; QA enforces them next month.
+
+## Anatomy of a skill (agent)
+
+Trigger (frontmatter `description`) · role and limits · inputs (which files, from which step) ·
+steps + scripts (everything computable is a script) · output contract (exact file and schema in
+`02_working/`) · checks and gates (when to stop, when to send work back, when to ask the CFO).
 
 All data is fictional. MIT licence. Made by Christy (Fuel Finance).

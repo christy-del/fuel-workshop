@@ -32,9 +32,16 @@ Before the first fix, copy the failing draft and report into `02_working/<period
 | Q5 | Every $ and % in the narrative exists in the computed data | hallucinated or re-rounded numbers |
 | Q6 | Every intake WARN, risk and error has an action | issues that silently disappear |
 | Q7 | Executive summary 3–5 bullets, ≤ 60 words | walls of text |
+| Q8 | Classifications follow the CFO-approved learned rules (`00_context/learned_rules.json`); an explicit `rule_override` with a reason becomes a WARN for the CFO | the same mistake repeated next month |
+| Q9 | Every action from last month (`prior_actions`) has a follow-up with status and evidence | actions that silently disappear between months |
 
-The script also computes **normalised EBITDA** from the drivers whose class is in the context's
-`normalization_policy.exclude` list. The model never computes it.
+The script also computes the **EBITDA bridge in two steps** — the model never computes it:
+1. **Reported → corrected:** add back drivers of class `error` (books mistakes). Until a correcting
+   entry is booked, reported EBITDA itself is wrong; this is not "normalisation".
+2. **Corrected → normalised:** remove the other classes in the context's `normalization_policy.exclude`
+   (default `one_time`, `temporary`). Recurring, variable and timing items stay in.
+Reconciling items found only by intake (e.g. an unbooked bank fee below materiality) stay in the
+intake warnings with an action; they are not in the bridge.
 
 ## Your own review (after the script passes)
 

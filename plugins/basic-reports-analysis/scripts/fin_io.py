@@ -140,3 +140,55 @@ def args():
     if len(sys.argv) < 3:
         sys.exit("usage: <script> <company_folder> <YYYY-MM>")
     return sys.argv[1], sys.argv[2]
+
+
+# ---------- closed loop (learned rules, prior actions, feedback)
+def prev_period(period):
+    y, m = map(int, period.split("-"))
+    y, m = (y - 1, 12) if m == 1 else (y, m - 1)
+    return f"{y:04d}-{m:02d}"
+
+
+def load_json(path, default=None):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def learned_rules(ctx_dir):
+    """Active rules approved by the CFO (00_context/learned_rules.json). Missing file = no rules."""
+    data = load_json(os.path.join(ctx_dir, "learned_rules.json"), {"rules": []})
+    return [r for r in data.get("rules", []) if r.get("status", "active") == "active"]
+
+
+def rule_matches(rule, driver):
+    """A rule matches a driver when the account matches and, if the rule names a counterparty,
+    that counterparty appears in the driver's explanation or evidence."""
+    sc = rule.get("scope", {})
+    if sc.get("account") and str(sc["account"]) != str(driver.get("account")):
+        return False
+    cp = (sc.get("counterparty") or "").lower()
+    if cp:
+        blob = (driver.get("explanation", "") + " " + " ".join(driver.get("evidence", []))).lower()
+        return cp in blob
+    return bool(sc.get("account"))
+
+
+def prior_actions(ws, period):
+    """Actions the previous period's run committed to, each with a stable ref '<period>#A<n>'."""
+    pp = prev_period(period)
+    ins = load_json(os.path.join(ws, "02_working", pp, "04_insights.json"))
+    if not ins:
+        return pp, []
+    out = []
+    for i, a in enumerate(ins.get("actions", []), 1):
+        out.append(dict(ref=f"{pp}#A{i}", action=a.get("action", ""), owner=a.get("owner", ""),
+                        driver_id=a.get("driver_id", "")))
+    # actions still open in the previous period's own follow-ups carry forward
+    for f in ins.get("followups", []):
+        if f.get("status") in ("open", "in_progress"):
+            out.append(dict(ref=f["ref"], action=f.get("action", ""), owner=f.get("owner", ""), driver_id="",
+                            carried_from=f["ref"].split("#")[0]))
+    return pp, out

@@ -33,7 +33,9 @@ python3 <plugin root>/scripts/gl_drill.py        "<company folder>" <YYYY-MM>   
 
 `03_gl_drill.json` is the **evidence pack**: for every account inside a material line it lists
 counterparty movements, the biggest current-month GL lines with references, duplicate references,
-payroll headcount and new hires by department, payroll notes, new/churned customers and overdue AR.
+payroll headcount and new hires by department, payroll notes, new/churned customers, overdue AR, and
+`prior_actions` — every action last month's report committed to (ref `<period>#A<n>`), plus open
+follow-ups carried forward, so insights must report their status this month.
 
 ## Built-in self-checks (the script prints them)
 

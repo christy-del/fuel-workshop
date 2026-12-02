@@ -37,6 +37,9 @@ do not wait for a reply unless something is ambiguous (several companies, severa
 
 If `00_context/` already has files, this is an **update**: read them, and in Step 4 ask only about
 what changed (new accounts from the scan, events of the new period). Never rebuild from scratch.
+Read `learned_rules.json` and `improvement_backlog.md` too: they hold what the CFO approved after
+earlier runs (written by **feedback-learner**). Never edit or drop a learned rule here — if a scan shows
+a rule's account was renamed or retired, list it as a question for the CFO.
 
 ## Step 2 — Scan (script, not judgement)
 
@@ -79,7 +82,9 @@ determine. Number the questions so the CFO can answer "1: yes, 2: 10% and $5K…
 7. **Normalisation & runway** — which classes to exclude from normalised EBITDA (default: one_time,
    temporary, error) and runway basis (trailing 3/6/12 months; use 12 if revenue is lumpy).
 
-Skip a question if the answer is already in a file. Do not ask anything else. If the user answers
+Skip a question if the answer is already in a file. Do not ask anything else.
+**Fast path:** if the user says the answers are in a document (e.g. a company brief in the folder),
+read it, fill every answer you can from it with the source noted, and ask only what is still open. If the user answers
 only partly, write what you have, list the gaps in `context_log.md` as OPEN, and continue.
 
 ## Step 5 — Write the context files
@@ -93,6 +98,10 @@ Write exactly these files to `00_context/` (templates in `references/context_tem
 | `thresholds.json` | archetype, materiality, benchmarks (CFO targets override defaults), normalisation policy, runway basis | metrics, QA |
 | `known_events.md` | what management already knows about the period: event, amount, account, class, source | insights, QA |
 | `context_log.md` | dated entries: created/updated, what changed, who confirmed, OPEN items | humans |
+
+Two more files appear later and are written **only** by feedback-learner after CFO approval — never by
+you: `learned_rules.json` (classification rules learned from CFO feedback, read by insights and QA)
+and `improvement_backlog.md` (candidates for new checks, for the skill owner).
 
 Rules:
 - File-name **patterns**, not exact names (e.g. `AR_aging_*.csv`), so next month works unchanged.

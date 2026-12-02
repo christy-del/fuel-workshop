@@ -10,7 +10,7 @@ Refuses to build if intake is blocked or QA has not passed (unless --draft).
 import html, json, os, sys
 from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fin_io import Workspace, short
+from fin_io import Workspace, short, load_json, learned_rules
 
 ws_dir, period = sys.argv[1], sys.argv[2]
 DRAFT = "--draft" in sys.argv
@@ -25,6 +25,8 @@ if Q["status"] != "PASS" and not DRAFT:
 e = html.escape
 meta, K, C, A, R, CU = M["meta"], M["kpis"], M["cash"], M["ar_ap"], M["ratios"], M["customers"]
 NORM = Q["normalization"]
+FB = load_json(os.path.join(W.work, "06_cfo_feedback.json"))   # present after CFO sign-off
+RULES = learned_rules(W.ctx)
 months, labels = meta["months"], meta["month_labels"]
 cur = period
 
@@ -116,6 +118,12 @@ r40 = K.get("rule_of_40")
 n_warn = I["summary"]["warnings"]
 open_items = [c for c in I["checks"] if c["status"] != "pass"]
 
+SO_MAP = {"approved": ("#2BBC62", "APPROVED"), "approved_with_changes": ("#864DFE", "APPROVED*"), "rejected": ("#EC4862", "REJECTED")}
+if FB:
+    so_col, so_txt = SO_MAP.get(FB.get("signoff"), ("#864DFE", "IN REVIEW"))
+    so_sub = f"{e(FB.get('reviewer', 'CFO'))} · {e(FB.get('reviewed_at', ''))} · {sum(1 for d in FB.get('drivers', []) if d.get('verdict') != 'correct')} drivers corrected, {len(FB.get('missed', []))} missed items logged"
+else:
+    so_col, so_txt, so_sub = "#864DFE", "PENDING", "awaiting CFO review — feedback feeds next month's run"
 trust = f"""
 <section class="trust">
   <div class="t-item"><div class="t-h">Inputs (intake)</div><div class="t-v" style="color:{'#2BBC62' if not I['blocked'] else '#EC4862'}">{'OK' if not I['blocked'] else 'BLOCKED'}</div>
@@ -124,8 +132,10 @@ trust = f"""
     <div class="t-s">{sum(c['status'] == 'pass' for c in Q['checks'])}/{len(Q['checks'])} checks · every number traced to source</div></div>
   <div class="t-item"><div class="t-h">Intake warnings to act on</div><div class="t-v" style="color:{'#864DFE' if open_items else '#2BBC62'}">{len(open_items)}</div>
     <div class="t-s">{'; '.join(e(c['check'].split('(')[0].strip()) for c in open_items) or 'none'}</div></div>
-  <div class="t-item"><div class="t-h">Context</div><div class="t-v" style="font-size:15px">{e(meta['archetype'].upper())} · materiality {meta['materiality']['mom_pct']}% &amp; ${meta['materiality']['mom_abs']:,}</div>
-    <div class="t-s">thresholds &amp; mapping from 00_context — not from the model</div></div>
+  <div class="t-item"><div class="t-h">CFO sign-off</div><div class="t-v" style="color:{so_col}">{so_txt}</div>
+    <div class="t-s">{so_sub}</div></div>
+  <div class="t-item"><div class="t-h">Context &amp; learned rules</div><div class="t-v" style="font-size:15px">{e(meta['archetype'].upper())} · materiality {meta['materiality']['mom_pct']}% &amp; ${meta['materiality']['mom_abs']:,}</div>
+    <div class="t-s">{len(RULES)} CFO-approved rules · {len(Q.get('learned_rules_applied', []))} applied this period · thresholds from 00_context, not the model</div></div>
 </section>"""
 
 kpi = f"""
@@ -188,11 +198,17 @@ drv_rows = "".join(
 drivers = ('<table><thead><tr><th>#</th><th>Line</th><th>Acct</th><th class="num">Amount</th><th>Class</th><th>Driver</th><th>Evidence</th></tr></thead><tbody>'
            + drv_rows + "</tbody></table>")
 
-norm_rows = f'<tr><td>Reported EBITDA</td><td class="num">{money(NORM["reported_ebitda"])}</td><td class="num">{pc(NORM["reported_margin_pct"])}</td><td></td></tr>' + "".join(
-    f'<tr><td>+ {e(i["explanation"])}</td><td class="num">{money(i["amount"])}</td><td></td><td>{chip(i["classification"].replace("_", "-"), CLS[i["classification"]])}</td></tr>'
-    for i in NORM["items"]) + f'<tr class="total-row"><td>Normalised EBITDA</td><td class="num">{money(NORM["normalized_ebitda"])}</td><td class="num">{pc(NORM["normalized_margin_pct"])}</td><td></td></tr>'
+def _brow(i, sign):
+    amt = -i["amount"] if i.get("account") and any(x["id"] == i["id"] and x["line"] == "revenue" for x in N["drivers"]) else i["amount"]
+    return (f'<tr><td>{sign} {e(i["explanation"])}</td><td class="num">{money(amt)}</td><td></td>'
+            f'<td>{chip(i["classification"].replace("_", "-"), CLS[i["classification"]])}</td></tr>')
+norm_rows = (f'<tr><td>Reported EBITDA</td><td class="num">{money(NORM["reported_ebitda"])}</td><td class="num">{pc(NORM["reported_margin_pct"])}</td><td></td></tr>'
+             + "".join(_brow(i, "+ correct:") for i in NORM.get("corrections", []))
+             + f'<tr class="total-row"><td>Corrected EBITDA (books errors fixed)</td><td class="num">{money(NORM.get("corrected_ebitda", NORM["reported_ebitda"]))}</td><td class="num">{pc(NORM.get("corrected_margin_pct", NORM["reported_margin_pct"]))}</td><td></td></tr>'
+             + "".join(_brow(i, "+ normalise:") for i in NORM.get("normalizations", NORM["items"]))
+             + f'<tr class="total-row"><td>Normalised EBITDA</td><td class="num">{money(NORM["normalized_ebitda"])}</td><td class="num">{pc(NORM["normalized_margin_pct"])}</td><td></td></tr>')
 norm = f'<table><thead><tr><th>Bridge</th><th class="num">$</th><th class="num">Margin</th><th>Class</th></tr></thead><tbody>{norm_rows}</tbody></table>' \
-       f'<p class="note wide">Recurring and volume-driven items stay in (e.g. the new engineers, commissions). Policy comes from 00_context/thresholds.json.</p>'
+       f'<p class="note wide">Step 1 fixes the books (errors need a correcting entry — reported EBITDA itself is wrong until then). Step 2 removes non-run-rate items. Reconciling items found only by intake (e.g. bank vs books below materiality) are listed under intake warnings with an action, not in the bridge. Recurring and volume-driven items stay in (e.g. new hires, commissions). Policy comes from 00_context/thresholds.json.</p>'
 
 vert = "".join(f'<tr><td class="line-name">{e(v["name"])}</td><td class="num">{pc(v["pct_of_revenue"])}</td><td class="num muted">{pc(v["prev_pct_of_revenue"])}</td>'
                f'<td>{bchip(v["band"])}</td><td class="muted">{e(v["range"])}</td></tr>' for v in M["vertical"])
@@ -257,13 +273,21 @@ cust = (f'<div class="metric-note-row"><div class="m-label">Customers</div><div 
 risks = "".join(f'<tr><td class="line-name">{e(r["title"])}</td><td class="cause">{e(r["text"])}</td><td class="cause"><b>{e(r["action"])}</b></td></tr>' for r in N.get("risks", []))
 risks = f'<table><thead><tr><th>Risk / issue</th><th>What we see</th><th>Action</th></tr></thead><tbody>{risks}</tbody></table>'
 
+FU_COL = {"done": "#2BBC62", "in_progress": "#11B3E7", "open": "#864DFE", "dropped": "#9AA09A"}
+fu_rows = "".join(f'<tr><td class="note">{e(f.get("ref", ""))}</td><td class="cause">{e(f.get("action", ""))}</td>'
+                  f'<td>{chip(f.get("status", "?").replace("_", " "), FU_COL.get(f.get("status"), "#EC4862"))}</td><td class="note wide">{e(f.get("evidence", ""))}</td></tr>'
+                  for f in N.get("followups", []))
+followups = (f'<table><thead><tr><th>Ref</th><th>Action from last month</th><th>Status</th><th>Evidence</th></tr></thead><tbody>{fu_rows}</tbody></table>'
+             if fu_rows else f'<p class="note wide">No actions to follow up: no run found for {e(D.get("prior_period", "the previous period"))}. From next month this section tracks every action committed here.</p>')
+
 ST = {"pass": ("#2BBC62", "PASS"), "warn": ("#864DFE", "WARN"), "fail": ("#EC4862", "FAIL")}
 ichk = "".join(f'<tr><td>{c["id"]}</td><td>{e(c["check"])}</td><td>{chip(ST[c["status"]][1], ST[c["status"]][0])}</td><td class="note wide">{e(c["detail"])}</td></tr>' for c in I["checks"])
 qchk = "".join(f'<tr><td>{c["id"]}</td><td>{e(c["check"])}</td><td>{chip(ST[c["status"]][1], ST[c["status"]][0])}</td><td class="note wide">{e(c["detail"])}</td></tr>' for c in Q["checks"])
 steps = [("1. Intake — completeness & integrity", "01_intake_checks.json", "script"), ("2. Statements analysis — P&L, CF, ratios", "02_metrics.json", "script"),
          ("3. Evidence pack — GL / payroll / customers", "03_gl_drill.json", "script"), ("4. Insights — root causes, risks, summary", "04_insights.json", "model"),
-         ("5. QA — explanations vs numbers", "05_qa_report.json", "script + gate"), ("6. Report — fixed template", os.path.basename(W.out) + " html", "script")]
-step_rows = "".join(f'<tr><td>{e(s)}</td><td class="note">{e(f)}</td><td>{chip(w, "#11B3E7" if w == "script" else "#864DFE" if w == "model" else "#2BBC62")}</td></tr>' for s, f, w in steps)
+         ("5. QA — explanations vs numbers", "05_qa_report.json", "script + gate"), ("6. Report — fixed template", os.path.basename(W.out) + " html", "script"),
+         ("7. CFO sign-off & feedback", "06_cfo_feedback.json", "CFO"), ("8. Lessons — proposals, CFO-approved rules", "07_lessons.json → 00_context", "model + CFO")]
+step_rows = "".join(f'<tr><td>{e(s)}</td><td class="note">{e(f)}</td><td>{chip(w, "#11B3E7" if w == "script" else "#864DFE" if w.startswith("model") else "#15171A" if w == "CFO" else "#2BBC62")}</td></tr>' for s, f, w in steps)
 loops = os.path.isdir(os.path.join(W.work, "_qa_loop"))
 checked = (f'<h3 class="sub-title">Workflow steps</h3><table><thead><tr><th>Step</th><th>Output</th><th>Who computes</th></tr></thead><tbody>{step_rows}</tbody></table>'
            + (f'<p class="note wide">QA rejected the first draft of the explanations; the corrected version is shown. Draft and rejection kept in 02_working/{period}/_qa_loop/.</p>' if loops else "")
@@ -277,7 +301,7 @@ doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{e(m
 {'<div class="demo-banner">DRAFT — QA has not passed</div>' if DRAFT and Q['status'] != 'PASS' else ''}
 <div class="wrap">
 <div class="masthead"><div><h1>Financial Analysis — Monthly Report</h1><p class="sub">{e(meta['company'])} · {e(meta['archetype'].upper())} · Period: {meta['period_label']} · {e(meta['currency'])}</p></div>
-<div class="meta">Generated <b>{date.today().isoformat()}</b><br>Data: {labels[0]} – {labels[-1]} ({len(months)} months)<br>Status: <b>{'Final' if Q['status'] == 'PASS' else 'Draft'}</b></div></div>
+<div class="meta">Generated <b>{date.today().isoformat()}</b><br>Data: {labels[0]} – {labels[-1]} ({len(months)} months)<br>Status: <b>{('Approved by CFO' if FB and FB.get('signoff', '').startswith('approved') else 'Awaiting CFO sign-off') if Q['status'] == 'PASS' else 'Draft'}</b></div></div>
 {trust}{kpi}{summary}
 <section class="section-card"><h2 class="block-title">P&amp;L decomposition</h2>
 <h3 class="sub-title">P&amp;L — {len(months)} months</h3>{pl_hist}
@@ -292,6 +316,7 @@ doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{e(m
 <h3 class="sub-title">Receivables &amp; payables</h3>{arap}</section>
 <section class="section-card"><h2 class="block-title">Customers</h2>{cust}</section>
 <section class="section-card"><h2 class="block-title">Balance sheet ratios</h2>{ratios}</section>
+<section class="section-card"><h2 class="block-title">Follow-ups from last month</h2>{followups}</section>
 <section class="section-card"><h2 class="block-title">Risks &amp; actions</h2>{risks}</section>
 <section class="section-card"><h2 class="block-title">How this report was checked</h2>{checked}</section>
 <footer>basic-reports-analysis workflow · numbers by script, explanations by model, checked by QA · {e(meta['company'])}</footer>

@@ -13,6 +13,7 @@ description: Step 6 of the basic reports analysis. Renders the board-ready HTML 
 | Formulas (Rule of 40, DSO, normalisation) | drivers, explanations, risks, summary (QA-checked) |
 | Colours and bands (from context benchmarks) | which lines are material |
 | "How this report was checked" section | intake / QA results |
+| Follow-ups section, sign-off strip | last month's actions and their status, CFO sign-off, rules applied |
 
 Because the layout never changes, two months can be compared side by side and a reader learns
 where to look. The model does not design the report each time.
@@ -29,18 +30,20 @@ draft is stamped DRAFT on every page.
 
 ## Sections (fixed)
 
-1. Trust strip — intake result, QA result, open intake warnings, context used
+1. Trust strip — intake result, QA result, open intake warnings, CFO sign-off, learned rules applied
 2. Key metrics & financial health — P&L, cash, balance-sheet cards; Rule of 40; normalised EBITDA
 3. Executive summary
 4. P&L decomposition — 14-month table, what moved and why, drivers with class and evidence,
-   normalised EBITDA bridge, vertical analysis vs benchmarks, operating leverage, charts
+   EBITDA bridge (reported → corrected → normalised), vertical analysis vs benchmarks, operating leverage, charts
 5. Cash flow — cash trend, EBITDA vs OCF, OCF bridge (ties to CF statement), runway, AR/AP
 6. Customers — new / churn / expansion bridge, concentration
 7. Balance sheet ratios
-8. Risks & actions
-9. How this report was checked — workflow steps (script vs model), intake checks, QA checks
+8. Follow-ups from last month — every prior action with status and evidence
+9. Risks & actions
+10. How this report was checked — workflow steps (script / model / CFO), intake checks, QA checks
 
 ## After building
 
 Open the HTML once and check: the trust strip is green or explains why not; no section is empty;
-the executive summary matches the drivers table. Then give the user the file path.
+the executive summary matches the drivers table. Then give the user the file path. After the CFO signs off (orchestrator Gate B), build once more so the
+trust strip shows the sign-off instead of PENDING.
