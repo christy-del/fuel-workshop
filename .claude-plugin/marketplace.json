@@ -4,8 +4,8 @@
     "name": "Christy - Fuel Finance"
   },
   "metadata": {
-    "description": "Workshop kit: build accurate finance automations on Claude. Two plugins: finance-context-builder and basic-reports-analysis.",
-    "version": "1.3.0"
+    "description": "Workshop kit: build accurate finance automations on Claude. Plugins: finance-context-builder, basic-reports-analysis, cash-flow-forecast-playground, finance-inbox-automation, fuel-skill-builder.",
+    "version": "1.4.0"
   },
   "plugins": [
     {
@@ -19,6 +19,24 @@
       "source": "./plugins/basic-reports-analysis",
       "description": "Monthly P&L / cash-flow / balance-sheet analysis as a closed loop: intake integrity checks, script-computed metrics, model-written insights under CFO-approved learned rules, a QA gate, a fixed-template HTML report, CFO sign-off and lessons that feed the next run.",
       "version": "1.3.0"
+    },
+    {
+      "name": "cash-flow-forecast-playground",
+      "source": "./plugins/cash-flow-forecast-playground",
+      "description": "Builds a single-file HTML cash-flow playground (P&L, Software, Payroll, Active MRR, Cash Inflow, Cash Flow tabs) from historical P&L, payroll, software and customer roster, with direct-method cash timing from billing frequency and days-to-pay. Runs data-quality checks before building.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finance-inbox-automation",
+      "source": "./plugins/finance-inbox-automation",
+      "description": "Google Sheets + Apps Script + Claude kit that reads a finance inbox, logs each document, checks it against open invoices / vendors / ledger and files the email by result. AR remittances walkthrough plus demo sets and answer keys for AP invoices, supplier statements, customer POs, collections replies and payouts.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "fuel-skill-builder",
+      "source": "./plugins/fuel-skill-builder",
+      "description": "Builds a new financial agent skill section by section through an interview, or validates an existing SKILL.md against the Fuel Finance quality checklist.",
+      "version": "1.0.0"
     }
   ]
 }

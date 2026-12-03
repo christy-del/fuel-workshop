@@ -1,0 +1,16 @@
+Name as it appears on payments,Customer ID,Note
+Bluestem Holdings LLC,C003,Parent company pays on behalf of Bluestem Energy Services
+HPL,C001,Abbreviation used on Harbor Point bank remittances
+Ironwood Construction,C004,Name without 'Co.'
+Pinecrest Health,C006,Short name
+OAKLINE UTIL,C008,Bank-truncated name on ACH advices
+harborpoint.example,C001,"Email domain: catches emails signed by a person, not the company"
+cedarridge.example,C002,"Email domain: catches emails signed by a person, not the company"
+bluestemenergy.example,C003,"Email domain: catches emails signed by a person, not the company"
+ironwoodbuild.example,C004,"Email domain: catches emails signed by a person, not the company"
+summitvalleyfoods.example,C005,"Email domain: catches emails signed by a person, not the company"
+pinecresthealth.example,C006,"Email domain: catches emails signed by a person, not the company"
+redfieldmarine.example,C007,"Email domain: catches emails signed by a person, not the company"
+oaklineutilities.example,C008,"Email domain: catches emails signed by a person, not the company"
+granitepeak.example,C009,"Email domain: catches emails signed by a person, not the company"
+lakeshorepack.example,C010,"Email domain: catches emails signed by a person, not the company"

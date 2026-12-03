@@ -1,0 +1,18 @@
+From: PayStream <no-reply@paystream.example>
+To: ar@northwindsupplies.example
+Subject: Your payout of $17,887.93 is on its way
+Date: Tue, 06 Oct 2026 06:30:00 -0400
+Message-ID: <po01.202610060630@paystream.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+PAYOUT SUMMARY
+
+Payout ID: PS-20261006-4721
+Arrival date: Oct 08, 2026
+Charges (42): $18,422.17
+Processing fees: -$534.24
+Refunds: $0.00
+Net payout: $17,887.93
+Destination: Bank account ending 4471

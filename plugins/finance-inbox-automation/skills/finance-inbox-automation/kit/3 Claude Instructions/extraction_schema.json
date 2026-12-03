@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "properties": {
+    "is_remittance": {
+      "type": "boolean"
+    },
+    "why_not_remittance": {
+      "type": "string"
+    },
+    "payer_name": {
+      "type": "string"
+    },
+    "payer_email": {
+      "type": "string"
+    },
+    "payment_date": {
+      "type": "string"
+    },
+    "payment_method": {
+      "type": "string"
+    },
+    "payment_reference": {
+      "type": "string"
+    },
+    "payment_total": {
+      "type": "number"
+    },
+    "all_details_readable": {
+      "type": "boolean"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string"
+          },
+          "reference_type": {
+            "type": "string",
+            "enum": [
+              "invoice",
+              "credit_memo",
+              "po",
+              "unknown"
+            ]
+          },
+          "gross_amount": {
+            "type": "number"
+          },
+          "deduction_amount": {
+            "type": "number"
+          },
+          "deduction_reason": {
+            "type": "string"
+          },
+          "amount_paid": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "reference",
+          "reference_type",
+          "gross_amount",
+          "deduction_amount",
+          "deduction_reason",
+          "amount_paid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "is_remittance",
+    "why_not_remittance",
+    "payer_name",
+    "payer_email",
+    "payment_date",
+    "payment_method",
+    "payment_reference",
+    "payment_total",
+    "all_details_readable",
+    "lines",
+    "notes"
+  ],
+  "additionalProperties": false
+}

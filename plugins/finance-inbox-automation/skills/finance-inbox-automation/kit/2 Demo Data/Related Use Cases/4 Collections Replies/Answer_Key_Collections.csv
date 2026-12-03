@@ -1,0 +1,5 @@
+email_id,customer,expected_category,next_action
+CL01,Redfield Marine Services,Promise to pay,Promised date 2026-10-16.
+CL02,Granite Peak Mining,Dispute,"Quality dispute: route to sales/ops, pause dunning on this invoice."
+CL03,Pinecrest Health Systems,Invoice copy requested,Resend the PDF; usually means it never reached their AP inbox.
+CL04,Cedar Ridge Manufacturing,Says already paid,Check the remittance log: matches R02. Close the reminder.

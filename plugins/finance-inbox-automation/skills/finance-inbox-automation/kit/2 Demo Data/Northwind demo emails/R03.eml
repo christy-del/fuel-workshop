@@ -1,0 +1,18 @@
+From: Priya Raman <priya.raman@ironwoodbuild.example>
+To: ar@northwindsupplies.example
+Subject: Payment for INV-10006
+Date: Mon, 05 Oct 2026 14:03:00 -0400
+Message-ID: <r03.202610051403@ironwoodbuild.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Northwind team,
+
+We paid invoice INV-10006 today by ACH.
+Amount: $34,322.77
+ACH trace: 091000019384721
+
+Thanks,
+Priya
+Ironwood Construction

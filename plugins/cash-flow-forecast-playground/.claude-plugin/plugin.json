@@ -1,0 +1,7 @@
+{
+  "name": "cash-flow-forecast-playground",
+  "version": "1.0.0",
+  "description": "Builds a single-file HTML cash-flow playground (P&L, Software, Payroll, Active MRR, Cash Inflow, Cash Flow tabs) from historical P&L, payroll, software and customer roster, with direct-method cash timing from billing frequency and days-to-pay. Runs data-quality checks before building.",
+  "author": { "name": "The Finance Engineer" },
+  "keywords": ["finance", "cash flow", "forecast", "saas", "fp&a"]
+}

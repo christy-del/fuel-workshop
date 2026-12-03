@@ -1,0 +1,7 @@
+{
+  "name": "fuel-skill-builder",
+  "version": "1.0.0",
+  "description": "Builds a new financial agent skill section by section through an interview, or validates an existing SKILL.md against the Fuel Finance quality checklist.",
+  "author": { "name": "Fuel Finance" },
+  "keywords": ["finance", "skills", "agents", "validation"]
+}

@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind Analytics — Cash Flow Playground</title>
+<style>
+:root{
+  --bg:#ffffff; --bg-sidebar:#fbfbfa; --bg-subtle:#f7f6f3; --bg-actual:rgba(55,53,47,0.035);
+  --hover:rgba(55,53,47,0.06); --border:rgba(55,53,47,0.09); --border-strong:rgba(55,53,47,0.16);
+  --text:#37352f; --text-muted:rgba(55,53,47,0.65); --text-faint:rgba(55,53,47,0.45);
+  --pos:#187a5b; --neg:#c4554d;
+  --edit-bg:#eef5fc; --edit-line:#4a86c7;
+  --tag-gray-bg:#e3e2e0;--tag-gray-tx:#32302c; --tag-brown-bg:#eee0da;--tag-brown-tx:#64473a;
+  --tag-orange-bg:#fadec9;--tag-orange-tx:#663e13; --tag-yellow-bg:#fdecc8;--tag-yellow-tx:#402c1b;
+  --tag-green-bg:#dbeddb;--tag-green-tx:#1c3829; --tag-blue-bg:#d3e5ef;--tag-blue-tx:#183347;
+  --tag-purple-bg:#e8deee;--tag-purple-tx:#412454; --tag-pink-bg:#f5e0e9;--tag-pink-tx:#4c2237;
+  --tag-red-bg:#ffe2dd;--tag-red-tx:#5d1715;
+  --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --font-serif:'Lyon-Text',Georgia,'Times New Roman',ui-serif,serif;
+  --font-mono:'iA Writer Mono','SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace;
+  --r-pill:3px; --r:4px; --r-md:6px; --r-lg:8px;
+  --shadow-card:0 1px 2px rgba(15,15,15,0.04); --shadow-pop:0 4px 12px rgba(15,15,15,0.12);
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1240px;margin:0 auto;padding:36px 26px 90px;}
+.head{display:flex;align-items:flex-start;gap:14px;}
+.logo{width:40px;height:40px;border-radius:var(--r-md);background:#37352f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 auto;}
+.title{font-size:26px;font-weight:600;letter-spacing:-0.02em;margin:0;}
+.subtitle{color:var(--text-muted);margin-top:2px;font-size:13.5px;}
+.vtag{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:var(--r-pill);background:var(--bg-subtle);color:var(--text-muted);font-size:12px;vertical-align:middle;}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 20px;}
+.card{background:var(--bg);border:1px solid var(--border-strong);border-radius:var(--r-lg);padding:15px 17px;box-shadow:var(--shadow-card);}
+.card__label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:500;color:var(--text-muted);}
+.card__value{margin-top:6px;font-family:var(--font-mono);font-size:24px;font-weight:600;letter-spacing:-0.01em;}
+.card__value.is-pos{color:var(--pos);} .card__value.is-neg{color:var(--neg);}
+.card__sub{font-size:11.5px;color:var(--text-faint);margin-top:3px;}
+.glyph{color:var(--text-faint);}
+.tabbar{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:18px;overflow-x:auto;}
+.tab{padding:8px 12px;font-size:14px;font-weight:500;color:var(--text-muted);border:0;background:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;}
+.tab:hover{background:var(--hover);} .tab.is-active{color:var(--text);border-bottom-color:var(--text);}
+.callouts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:18px;}
+.callout{display:flex;gap:10px;padding:12px 14px;border-radius:var(--r-md);background:var(--bg-subtle);border:1px solid var(--border);font-size:13px;line-height:1.5;}
+.callout__icon{flex:0 0 auto;font-size:15px;} .callout b{font-weight:600;}
+.callout code{font-family:var(--font-mono);font-size:12px;}
+.callout--warn{background:var(--tag-yellow-bg);border-color:transparent;color:var(--tag-yellow-tx);}
+.callout--danger{background:var(--tag-red-bg);border-color:transparent;color:var(--tag-red-tx);}
+.callout--success{background:var(--tag-green-bg);border-color:transparent;color:var(--tag-green-tx);}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap;}
+.btns{display:flex;gap:8px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font-size:13.5px;color:var(--text-muted);background:var(--bg);border:1px solid var(--border-strong);border-radius:var(--r-md);cursor:pointer;}
+.btn:hover{background:var(--hover);color:var(--text);}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--text-muted);align-items:center;flex-wrap:wrap;}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
+.swatch{width:20px;height:13px;border-radius:3px;display:inline-block;border:1px solid var(--border);}
+.sw-actual{background:var(--bg-actual);} .sw-plan{background:#fff;box-shadow:inset 0 -1px 0 var(--border-strong);} .sw-formula{background:var(--bg-subtle);}
+.tablewrap{border:1px solid var(--border);border-radius:var(--r-lg);overflow-x:auto;}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px;}
+table.t th,table.t td{border-bottom:1px solid var(--border);padding:6px 11px;white-space:nowrap;}
+table.t th{text-align:left;font-size:12px;font-weight:500;color:var(--text-muted);background:var(--bg);position:sticky;top:0;z-index:1;}
+table.t th.m,table.t td.m{text-align:right;}
+table.t th.boundary,table.t td.boundary{border-left:2px solid var(--border-strong);}
+.rowlabel{font-weight:500;} .rowlabel .mut{color:var(--text-faint);font-weight:400;}
+.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;}
+.num.is-pos{color:var(--pos);} .num.is-neg{color:var(--neg);}
+.cell--actual{background:var(--bg-actual);color:var(--text-muted);}
+.cell--plan{background:#fff;}
+.cell--edit{cursor:text;background:var(--edit-bg);box-shadow:inset 0 0 0 1px var(--edit-line);}
+.cell--edit:hover{background:#e2eefb;}
+.cell--edit:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 2px var(--edit-line);}
+tr.row--formula td{background:var(--bg-subtle);font-weight:600;}
+tr.row--input td.rowlabel .mut{color:var(--tag-blue-tx);}
+.tag{display:inline-block;padding:1px 7px;border-radius:var(--r-pill);font-size:12px;line-height:1.4;white-space:nowrap;}
+.tag--blue{background:var(--tag-blue-bg);color:var(--tag-blue-tx);} .tag--green{background:var(--tag-green-bg);color:var(--tag-green-tx);}
+.tag--pink{background:var(--tag-pink-bg);color:var(--tag-pink-tx);} .tag--orange{background:var(--tag-orange-bg);color:var(--tag-orange-tx);}
+.tag--purple{background:var(--tag-purple-bg);color:var(--tag-purple-tx);} .tag--gray{background:var(--tag-gray-bg);color:var(--tag-gray-tx);}
+.tag--yellow{background:var(--tag-yellow-bg);color:var(--tag-yellow-tx);} .tag--red{background:var(--tag-red-bg);color:var(--tag-red-tx);}
+.toggle{cursor:pointer;user-select:none;} .off{opacity:0.4;} .off .tag{filter:grayscale(1);}
+.dtp{font-family:var(--font-mono);cursor:text;background:var(--edit-bg);box-shadow:inset 0 0 0 1px var(--edit-line);padding:0 5px;border-radius:3px;}
+.dtp:focus{outline:none;box-shadow:inset 0 0 0 2px var(--edit-line);}
+.hint{font-size:12.5px;color:var(--text-muted);margin:0 0 12px;}
+.section-h{font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;margin:26px 0 10px;}
+.scnrow{display:flex;align-items:center;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--border);}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 auto;}
+.sw-edit{background:var(--edit-bg);box-shadow:inset 0 0 0 1px var(--edit-line);}
+.addform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px;padding:12px 14px;background:var(--bg-sidebar);border:1px dashed var(--border-strong);border-radius:var(--r-md);font-size:13px;}
+.addform b{font-weight:600;margin-right:2px;}
+.addform input,.addform select{font-family:var(--font-sans);font-size:13px;padding:4px 7px;border:1px solid var(--border-strong);border-radius:var(--r);background:#fff;color:var(--text);}
+.addform input{width:110px;} .addform input.w70{width:70px;} .addform input.w90{width:90px;}
+.del{cursor:pointer;color:var(--text-faint);margin-left:6px;font-weight:600;}
+.del:hover{color:var(--neg);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="logo">◑</div>
+    <div>
+      <h1 class="title">Northwind Analytics — Cash Flow Playground<span class="vtag">v1.0 · dry run</span></h1>
+      <div class="subtitle" id="subtitle"></div>
+    </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="callouts">
+    <div class="callout callout--warn"><span class="callout__icon">📝</span>
+      <div><b>Assumptions.</b> Opening AR &amp; deferred = 0 (no pre-window billings). <code>avg_days_to_pay</code> from history/terms. 4% raise from Jul; Marketing spend ramps in plan.</div></div>
+    <div class="callout callout--danger"><span class="callout__icon">⚠️</span>
+      <div><b>Cash ≠ net income.</b> Mar +$480k (Acme's annual prepay lands at 50-day lag); Sep +$500k equity raise; Apr −$30k capex. All captured — direct/indirect tie to $0.</div></div>
+    <div class="callout callout--success"><span class="callout__icon">✅</span>
+      <div><b>All 6 data-quality checks pass.</b> P&amp;L consistency, MRR cascade, cash reconciliation, roll-forwards, roster/payroll/software mapping.</div></div>
+  </div>
+  <div class="toolbar">
+    <div class="btns">
+      <button class="btn" id="save">＋ Save scenario</button>
+      <button class="btn" id="export">⭳ Export JSON</button>
+      <button class="btn" id="reset">↺ Reset to baseline</button>
+    </div>
+    <div class="legend">
+      <span><i class="swatch sw-actual"></i> Actual · locked</span>
+      <span><i class="swatch sw-plan"></i> Plan · derived</span>
+      <span><i class="swatch sw-edit"></i> Editable · click to type</span>
+      <span><i class="swatch sw-formula"></i> Computed</span>
+    </div>
+  </div>
+  <div class="tabbar" id="tabbar"></div>
+  <div id="content"></div>
+</div>
+<script>
+const RAW={"company":{"name":"Northwind Analytics","model":"B2B SaaS (subscription)","currency":"USD","stage":"Seed","team":15},"monthsActual":["jan","feb","mar","apr","may","jun"],"monthsPlan":["jul","aug","sep","oct","nov","dec"],"monthLabels":{"jan":"Jan","feb":"Feb","mar":"Mar","apr":"Apr","may":"May","jun":"Jun","jul":"Jul","aug":"Aug","sep":"Sep","oct":"Oct","nov":"Nov","dec":"Dec"},"openingCash":700000,"empTax":0.12,"raisePct":0.04,"raiseMonth":"jul","procFee":0.025,"dep":2500,"gaOther":12000,"salesOther":2000,"subs":0,"marketingOther":{"jan":20000,"feb":20000,"mar":20000,"apr":20000,"may":20000,"jun":20000,"jul":30000,"aug":30000,"sep":30000,"oct":30000,"nov":30000,"dec":30000},"capex":{"jan":0,"feb":0,"mar":0,"apr":30000,"may":0,"jun":0,"jul":0,"aug":0,"sep":0,"oct":0,"nov":0,"dec":0},"financing":{"jan":0,"feb":0,"mar":0,"apr":0,"may":0,"jun":0,"jul":0,"aug":0,"sep":500000,"oct":0,"nov":0,"dec":0},"startingMRR":60000,"roster":[{"id":"initech","name":"Initech","tier":"Growth","freq":"monthly","amt":18000,"start":"pre","firstBill":"jan","end":null,"dtp":20,"dtpSrc":"history","changes":[],"monthlyEq":18000,"lag":1},{"id":"umbrella","name":"Umbrella","tier":"Growth","freq":"monthly","amt":12000,"start":"pre","firstBill":"jan","end":null,"dtp":30,"dtpSrc":"history","changes":[{"m":"oct","amt":9000}],"monthlyEq":12000,"lag":1},{"id":"hooli","name":"Hooli","tier":"Scale","freq":"monthly","amt":22000,"start":"pre","firstBill":"jan","end":null,"dtp":40,"dtpSrc":"history","changes":[{"m":"may","amt":28000}],"monthlyEq":22000,"lag":1},{"id":"soylent","name":"Soylent","tier":"Starter","freq":"monthly","amt":8000,"start":"pre","firstBill":"jan","end":"aug","dtp":25,"dtpSrc":"history","changes":[],"monthlyEq":8000,"lag":1},{"id":"acme","name":"Acme Corp","tier":"Enterprise","freq":"annual","amt":360000,"start":"jan","firstBill":"jan","end":null,"dtp":50,"dtpSrc":"terms Net45","changes":[],"monthlyEq":30000,"lag":2},{"id":"globex","name":"Globex","tier":"Enterprise","freq":"quarterly","amt":60000,"start":"feb","firstBill":"feb","end":null,"dtp":30,"dtpSrc":"history","changes":[],"monthlyEq":20000,"lag":1},{"id":"stark","name":"Stark Ind.","tier":"Enterprise","freq":"quarterly","amt":45000,"start":"apr","firstBill":"apr","end":null,"dtp":50,"dtpSrc":"terms Net45","changes":[],"monthlyEq":15000,"lag":2},{"id":"wayne","name":"Wayne Ent.","tier":"Enterprise","freq":"annual","amt":180000,"start":"jul","firstBill":"jul","end":null,"dtp":60,"dtpSrc":"terms Net60","changes":[],"monthlyEq":15000,"lag":2},{"id":"novabyte","name":"NovaByte","tier":"Growth","freq":"monthly","amt":16000,"start":"sep","firstBill":"sep","end":null,"dtp":30,"dtpSrc":"blended DSO","changes":[],"monthlyEq":16000,"lag":1}],"payroll":[{"id":"ceo","pos":"CEO","dept":"G&A","plLine":"G&A","type":"employee","base":16000,"start":"pre","end":null},{"id":"cto","pos":"CTO","dept":"R&D","plLine":"R&D","type":"employee","base":15000,"start":"pre","end":null},{"id":"vps","pos":"VP Sales","dept":"Sales","plLine":"Sales","type":"employee","base":12000,"start":"pre","end":null},{"id":"eng1","pos":"Engineer I","dept":"R&D","plLine":"R&D","type":"employee","base":11000,"start":"pre","end":null},{"id":"eng2","pos":"Engineer II","dept":"R&D","plLine":"R&D","type":"employee","base":10000,"start":"pre","end":null},{"id":"eng3","pos":"Engineer III","dept":"R&D","plLine":"R&D","type":"employee","base":10000,"start":"aug","end":null},{"id":"pm","pos":"Product Manager","dept":"R&D","plLine":"R&D","type":"employee","base":11000,"start":"pre","end":null},{"id":"del","pos":"Delivery Lead","dept":"Delivery","plLine":"COGS","type":"employee","base":10000,"start":"pre","end":null},{"id":"sup1","pos":"Support Eng I","dept":"Delivery","plLine":"COGS","type":"employee","base":7000,"start":"pre","end":null},{"id":"sup2","pos":"Support Eng II","dept":"Delivery","plLine":"COGS","type":"employee","base":7000,"start":"sep","end":null},{"id":"ae","pos":"Account Exec","dept":"Sales","plLine":"Sales","type":"employee","base":9000,"start":"pre","end":null},{"id":"sdr","pos":"SDR","dept":"Outbound","plLine":"Outbound","type":"employee","base":6000,"start":"pre","end":null},{"id":"mkt","pos":"Marketing Mgr","dept":"Marketing","plLine":"Marketing","type":"employee","base":9000,"start":"pre","end":null},{"id":"fpa","pos":"FP&A","dept":"Finance","plLine":"G&A","type":"contractor","base":6000,"start":"pre","end":null},{"id":"rec","pos":"Recruiter","dept":"People","plLine":"G&A","type":"contractor","base":5000,"start":"jul","end":null}],"software":[{"id":"aws","name":"AWS","cat":"Product & COGS","plLine":"COGS","monthly":6000,"status":"must-have"},{"id":"datadog","name":"Datadog","cat":"R&D","plLine":"R&D","monthly":1200,"status":"must-have"},{"id":"github","name":"GitHub","cat":"R&D","plLine":"R&D","monthly":800,"status":"must-have"},{"id":"figma","name":"Figma","cat":"Product","plLine":"R&D","monthly":500,"status":"nice-to-have"},{"id":"hubspot","name":"HubSpot","cat":"Sales","plLine":"Sales","monthly":2500,"status":"must-have"},{"id":"apollo","name":"Apollo","cat":"Outbound","plLine":"Outbound","monthly":900,"status":"must-have"},{"id":"mktsuite","name":"Marketing Suite","cat":"Marketing","plLine":"Marketing","monthly":1500,"status":"must-have"},{"id":"qbo","name":"QuickBooks","cat":"Finance","plLine":"G&A","monthly":400,"status":"must-have"},{"id":"notion","name":"Notion","cat":"Ops","plLine":"G&A","monthly":350,"status":"must-have"},{"id":"slack","name":"Slack","cat":"Ops","plLine":"G&A","monthly":500,"status":"low-usage"},{"id":"gusto","name":"Gusto","cat":"Finance","plLine":"G&A","monthly":400,"status":"must-have"}]};
+
+const M=RAW.monthsActual.concat(RAW.monthsPlan), LABELS=RAW.monthLabels;
+const ACT=RAW.monthsActual, PLN=RAW.monthsPlan, LAST_ACT=ACT[ACT.length-1];
+const inPlan=m=>PLN.includes(m), mi=m=>M.indexOf(m);
+const PER={monthly:1,quarterly:3,annual:12};
+const CATTAG={COGS:'blue',Sales:'green',Marketing:'pink',Outbound:'orange','R&D':'purple','G&A':'gray'};
+
+const clone=(typeof structuredClone==='function')?structuredClone:(v=>JSON.parse(JSON.stringify(v)));
+function freshState(){
+  const S=clone(RAW);
+  S.roster.forEach(e=>{e.planActive=true;e.recogPlan=null;e.dtpPlan=null;});
+  S.software.forEach(s=>{s.planActive=true;});
+  S.payroll.forEach(p=>{p.planActive=true;p.basePlan=null;});
+  S.plOverride={};                                   // per-line, per-plan-month P&L overrides
+  S.assump={empTax:RAW.empTax, raisePct:RAW.raisePct}; // editable payroll assumptions (plan-only)
+  return S;
+}
+let STATE=freshState();
+
+let _uid=0; const uid=p=>p+'_'+(++_uid);
+const PLLINES=['COGS','Sales','Marketing','Outbound','R&D','G&A'];
+const planOpts=()=>PLN.map(m=>`<option value="${m}">${LABELS[m]}</option>`).join('');
+const lineOpts=()=>PLLINES.map(l=>`<option value="${l}">${l}</option>`).join('');
+function bindDel(){document.querySelectorAll('#content [data-del]').forEach(el=>el.addEventListener('click',ev=>{
+  ev.stopPropagation(); STATE[el.dataset.arr]=STATE[el.dataset.arr].filter(x=>x.id!==el.dataset.del); recompute();}));}
+
+const eEq=e=>Math.floor(e.amt/PER[e.freq]);
+const baseLag=e=>Math.round(e.dtp/30);
+const planLag=e=>Math.round((e.dtpPlan??e.dtp)/30);
+const lagFor=(e,m)=>inPlan(m)?planLag(e):baseLag(e);
+function activeE(e,m){const s=e.start==='pre'?0:mi(e.start),en=e.end==null?M.length-1:mi(e.end);
+  if(mi(m)<s||mi(m)>en)return false; if(inPlan(m)&&!e.planActive)return false; return true;}
+function amountFor(e,m){let a=e.amt;(e.changes||[]).forEach(c=>{if(mi(m)>=mi(c.m))a=c.amt;});
+  if(inPlan(m)&&e.amtPlan!=null)a=e.amtPlan; return a;}
+function recognized(e,m){if(!activeE(e,m))return 0;return e.freq==='monthly'?amountFor(e,m):eEq(e);}
+function billed(e,m){if(!activeE(e,m))return 0; if(e.freq==='monthly')return amountFor(e,m);
+  const step=PER[e.freq]; return((mi(m)-mi(e.firstBill))%step===0&&mi(m)>=mi(e.firstBill))?e.amt:0;}
+function payActive(p,m){const s=p.start==='pre'?0:mi(p.start),en=p.end==null?M.length-1:mi(p.end);
+  if(mi(m)<s||mi(m)>en)return false; if(inPlan(m)&&!p.planActive)return false; return true;}
+function loaded(p,m){if(!payActive(p,m))return 0;
+  let g=(inPlan(m)&&p.basePlan!=null)?p.basePlan:p.base;
+  if(p.type==='employee'&&!(inPlan(m)&&p.basePlan!=null)&&mi(m)>=mi(RAW.raiseMonth))g=Math.round(g*(1+RAW.raisePct));
+  return p.type==='employee'?Math.round(g*(1+RAW.empTax)):g;}
+function payByLine(S,m){const d={};S.payroll.forEach(p=>{d[p.plLine]=(d[p.plLine]||0)+loadedS(S,p,m);});return d;}
+function softwareActiveS(S,s,m){const st=(s.start&&s.start!=='pre')?mi(s.start):0; if(mi(m)<st)return false; if(inPlan(m)&&!s.planActive)return false; return true;}
+function swByLine(S,m){const d={};S.software.forEach(s=>{if(softwareActiveS(S,s,m))d[s.plLine]=(d[s.plLine]||0)+s.monthly;});return d;}
+// state-scoped variants (so BASELINE compute uses its own arrays)
+function loadedS(S,p,m){if(!payActiveS(S,p,m))return 0;
+  const tax=(inPlan(m)&&S.assump)?S.assump.empTax:RAW.empTax;   // assumption edits are plan-only
+  const rp =(inPlan(m)&&S.assump)?S.assump.raisePct:RAW.raisePct;
+  let g=(inPlan(m)&&p.basePlan!=null)?p.basePlan:p.base;
+  if(p.type==='employee'&&!(inPlan(m)&&p.basePlan!=null)&&mi(m)>=mi(RAW.raiseMonth))g=Math.round(g*(1+rp));
+  return p.type==='employee'?Math.round(g*(1+tax)):g;}
+function payActiveS(S,p,m){const s=p.start==='pre'?0:mi(p.start),en=p.end==null?M.length-1:mi(p.end);
+  if(mi(m)<s||mi(m)>en)return false; if(inPlan(m)&&!p.planActive)return false; return true;}
+
+function computePL(S){
+  const K=['revenue','cogsLabor','cogsOther','cogs','grossProfit','salesPS','salesOther','mktPS','mktOther',
+           'outb','rnd','gaPS','gaOther','opex','ebitda','dep','netIncome'];
+  const R={}; K.forEach(k=>R[k]={});
+  const ov=(k,m,base)=>{const o=S.plOverride&&S.plOverride[k];return(inPlan(m)&&o&&o[m]!=null)?o[m]:base;};
+  M.forEach(m=>{
+    const rev=S.roster.reduce((a,e)=>a+recognizedS(S,e,m),0);
+    const pay=payByLine(S,m), sw=swByLine(S,m), proc=Math.round(rev*RAW.procFee);
+    const cogsLabor=ov('cogsLabor',m,pay['COGS']||0);
+    const cogsOther=ov('cogsOther',m,(sw['COGS']||0)+proc+RAW.subs);
+    const salesPS =ov('salesPS',m,(pay['Sales']||0)+(sw['Sales']||0));
+    const salesO  =ov('salesOther',m,RAW.salesOther);
+    const mktPS   =ov('mktPS',m,(pay['Marketing']||0)+(sw['Marketing']||0));
+    const mktO    =ov('mktOther',m,RAW.marketingOther[m]);
+    const outb    =ov('outb',m,(pay['Outbound']||0)+(sw['Outbound']||0));
+    const rnd     =ov('rnd',m,(pay['R&D']||0)+(sw['R&D']||0));
+    const gaPS    =ov('gaPS',m,(pay['G&A']||0)+(sw['G&A']||0));
+    const gaO     =ov('gaOther',m,RAW.gaOther);
+    const dep     =ov('dep',m,RAW.dep);
+    const cogs=cogsLabor+cogsOther, gp=rev-cogs;
+    const opex=salesPS+salesO+mktPS+mktO+outb+rnd+gaPS+gaO;
+    const ebitda=gp-opex, ni=ebitda-dep;
+    const vals={revenue:rev,cogsLabor,cogsOther,cogs,grossProfit:gp,salesPS,salesOther:salesO,mktPS,mktOther:mktO,
+      outb,rnd,gaPS,gaOther:gaO,opex,ebitda,dep,netIncome:ni};
+    K.forEach(k=>R[k][m]=vals[k]);
+  });
+  return R;
+}
+// state-scoped recognized/other (BASELINE uses RAW-equal S; STATE uses edits)
+function recognizedS(S,e,m){if(!activeES(S,e,m))return 0;
+  if(inPlan(m)&&e.recogPlan!=null)return e.recogPlan;                 // plan MRR override (all freqs)
+  return e.freq==='monthly'?amountForS(S,e,m):eEq(e);}
+function activeES(S,e,m){const s=e.start==='pre'?0:mi(e.start),en=e.end==null?M.length-1:mi(e.end);
+  if(mi(m)<s||mi(m)>en)return false; if(inPlan(m)&&!e.planActive)return false; return true;}
+function amountForS(S,e,m){let a=e.amt;(e.changes||[]).forEach(c=>{if(mi(m)>=mi(c.m))a=c.amt;});return a;}
+function billedS(S,e,m){if(!activeES(S,e,m))return 0;
+  if(e.freq==='monthly')return recognizedS(S,e,m);
+  const step=PER[e.freq], isBill=((mi(m)-mi(e.firstBill))%step===0&&mi(m)>=mi(e.firstBill));
+  if(!isBill)return 0;
+  return (inPlan(m)&&e.recogPlan!=null)? e.recogPlan*step : e.amt;}   // billed = plan monthly-eq × period
+function computeMRR(S){
+  const start=S.roster.filter(e=>e.start==='pre').reduce((a,e)=>a+recognizedS(S,e,M[0]),0);
+  const R={total:{},prev:{},newbiz:{},upsell:{},downsell:{},churn:{}};
+  M.forEach((m,i)=>{const pm=i>0?M[i-1]:null;
+    let total=0,nb=0,up=0,dn=0,ch=0;
+    S.roster.forEach(e=>{
+      total+=recognizedS(S,e,m);
+      if(e.start!=='pre'&&e.start===m)nb+=recognizedS(S,e,m);
+      if(pm&&activeES(S,e,pm)&&!activeES(S,e,m))ch-=recognizedS(S,e,pm);
+      if(pm&&activeES(S,e,pm)&&activeES(S,e,m)&&e.freq==='monthly'){const d=recognizedS(S,e,m)-recognizedS(S,e,pm);if(d>0)up+=d;else if(d<0)dn+=d;}
+    });
+    R.total[m]=total;R.prev[m]=i===0?start:R.total[pm];R.newbiz[m]=nb;R.upsell[m]=up;R.downsell[m]=dn;R.churn[m]=ch;
+  });
+  return R;
+}
+function computeCash(S,PL){
+  const per={},defE={},arE={};
+  S.roster.forEach(e=>{per[e.id]={};defE[e.id]={};arE[e.id]={};let d=0,a=0;
+    M.forEach((m,i)=>{const rec=recognizedS(S,e,m),bil=billedS(S,e,m);d+=bil-rec;defE[e.id][m]=d;
+      const src=i-lagFor(e,m); const cash=src>=0?billedS(S,e,M[src]):0; a+=bil-cash;arE[e.id][m]=a;per[e.id][m]=cash;});
+  });
+  const R={collected:{},opOut:{},capex:{},fin:{},ncf:{},end:{},deferred:{},ar:{},billings:{}};
+  let prev=RAW.openingCash;
+  M.forEach(m=>{const coll=S.roster.reduce((x,e)=>x+per[e.id][m],0);
+    const opout=PL.cogs[m]+PL.opex[m], cap=RAW.capex[m]||0, fin=RAW.financing[m]||0;
+    const ncf=coll-opout-cap+fin; prev+=ncf;
+    R.collected[m]=coll;R.opOut[m]=opout;R.capex[m]=cap;R.fin[m]=fin;R.ncf[m]=ncf;R.end[m]=prev;
+    R.deferred[m]=S.roster.reduce((x,e)=>x+defE[e.id][m],0);R.ar[m]=S.roster.reduce((x,e)=>x+arE[e.id][m],0);
+    R.billings[m]=S.roster.reduce((x,e)=>x+billedS(S,e,m),0);});
+  R._per=per;R._def=defE;R._ar=arE;
+  return R;
+}
+function computeAll(S){const PL=computePL(S),MRR=computeMRR(S),CASH=computeCash(S,PL);return{PL,MRR,CASH};}
+
+const BASE=computeAll(freshState());
+let CUR=computeAll(STATE);
+let SCN=[];
+
+// ---------- formatting ----------
+function fmt(n){n=Math.round(n);const a=Math.abs(n),s=n<0?'-':'';
+  if(a>=1e6)return s+'$'+(a/1e6).toFixed(1)+'M'; if(a>=1e3)return s+'$'+(a/1e3).toFixed(1)+'k'; return s+'$'+a;}
+function parseNum(t){t=(''+t).replace(/[$,\s]/g,'');let x=parseFloat(t.replace(/[km]/i,''))||0;
+  if(/m/i.test(t))x*=1e6; else if(/k/i.test(t))x*=1e3; return Math.round(x);}
+const cls=n=>n>0?'is-pos':(n<0?'is-neg':'');
+const be=PL=>{const m=M.find(x=>PL.ebitda[x]>=0);return m?LABELS[m]:'—';};
+
+// ---------- header ----------
+function renderHeader(){
+  document.getElementById('subtitle').innerHTML=
+    `${RAW.company.model} · ${RAW.company.currency} · ${LABELS[ACT[0]]}–${LABELS[LAST_ACT]} actual · ${LABELS[PLN[0]]}–${LABELS[PLN.at(-1)]} plan`;
+  const PL=CUR.PL,CASH=CUR.CASH;
+  const ytd=ACT.reduce((a,m)=>a+PL.netIncome[m],0);
+  const eoy=CASH.end[PLN.at(-1)], minc=Math.min(...M.map(m=>CASH.end[m]));
+  const minm=M.find(m=>CASH.end[m]===minc);
+  const cards=[
+    ['YTD net income',fmt(ytd),cls(ytd),'↕',`${LABELS[ACT[0]]}–${LABELS[LAST_ACT]}`],
+    ['EOY cash',fmt(eoy),cls(eoy),'↗',`min ${fmt(minc)} in ${LABELS[minm]}`],
+    ['Break-even (EBITDA)',be(PL),'','✓','first month EBITDA ≥ 0'],
+    [`${LABELS[PLN.at(-1)]} EBITDA`,fmt(PL.ebitda[PLN.at(-1)]),cls(PL.ebitda[PLN.at(-1)]),'↗','last forecast month'],
+  ];
+  document.getElementById('kpis').innerHTML=cards.map(c=>
+    `<div class="card"><div class="card__label">${c[0]}<span class="glyph">${c[3]}</span></div>
+     <div class="card__value ${c[2]}">${c[1]}</div><div class="card__sub">${c[4]}</div></div>`).join('');
+}
+
+// ---------- table helpers ----------
+function headRow(first){return `<tr><th>${first}</th>${M.map(m=>`<th class="m${m===PLN[0]?' boundary':''}">${LABELS[m]}</th>`).join('')}</tr>`;}
+function numCell(m,v,extra=''){const st=inPlan(m)?'cell--plan':'cell--actual';const b=m===PLN[0]?' boundary':'';
+  return `<td class="m num ${st} ${cls(v)}${b} ${extra}">${fmt(v)}</td>`;}
+
+// ---------- P&L ----------
+function renderPL(){
+  const PL=CUR.PL;
+  // kind: r=revenue (derived, edit via MRR) · e=expense (editable plan override, shown negative) · f=formula
+  const rows=[
+    ['Revenue','r',null,'revenue'],
+    ['COGS — direct labor','e',['blue','COGS'],'cogsLabor'],
+    ['COGS — software + fees','e',['blue','COGS'],'cogsOther'],
+    ['Gross Profit','f',null,'grossProfit'],
+    ['Sales — payroll + software','e',['green','Sales'],'salesPS'],
+    ['Sales — other','e',['green','Sales'],'salesOther'],
+    ['Marketing — payroll + software','e',['pink','Marketing'],'mktPS'],
+    ['Marketing — spend (other)','e',['pink','Marketing'],'mktOther'],
+    ['Outbound — payroll + software','e',['orange','Outbound'],'outb'],
+    ['R&D — payroll + software','e',['purple','R&D'],'rnd'],
+    ['G&A — payroll + software','e',['gray','G&A'],'gaPS'],
+    ['G&A — overhead (other)','e',['gray','G&A'],'gaOther'],
+    ['EBITDA','f',null,'ebitda'],
+    ['Depreciation','e',null,'dep'],
+    ['Net Income','f',null,'netIncome'],
+    ['Cash Balance','f',null,'cash'],
+  ];
+  let html=`<div class="hint">In plan months every <b>expense</b> row is click-to-edit — a manual override on the value derived from the Payroll / Software / MRR tabs. Expenses always display negative; type any sign, it's read as a cost. Revenue is driven by Active MRR. Actual months are locked; formula rows (Gross Profit, EBITDA, Net Income, Cash) are computed.</div>`;
+  html+='<div class="tablewrap"><table class="t">'+headRow('Aa  Line item');
+  rows.forEach(r=>{
+    const [label,kind,tag,key]=r;
+    const cls_=kind==='f'?'row--formula':'';
+    let tds='';
+    M.forEach(m=>{
+      const raw=(key==='cash')?CUR.CASH.end[m]:PL[key][m];
+      const disp=(kind==='e')?-raw:raw;           // expenses shown negative
+      if(kind==='e'&&inPlan(m)){
+        tds+=`<td class="m num cell--plan cell--edit ${cls(disp)}${m===PLN[0]?' boundary':''}" contenteditable="true" data-plk="${key}" data-m="${m}">${fmt(disp)}</td>`;
+      } else if(kind==='f'){
+        tds+=`<td class="m num ${cls(disp)}${m===PLN[0]?' boundary':''}">${fmt(disp)}</td>`;
+      } else { tds+=numCell(m,disp); }
+    });
+    const tg=tag?` <span class="tag tag--${tag[0]}">${tag[1]}</span>`:'';
+    html+=`<tr class="${cls_}"><td class="rowlabel">${label}${tg}</td>${tds}</tr>`;
+  });
+  html+='</table></div>';
+  document.getElementById('content').innerHTML=html;
+  document.querySelectorAll('#content [contenteditable][data-plk]').forEach(td=>{
+    td.addEventListener('blur',()=>{const k=td.dataset.plk,m=td.dataset.m;
+      (STATE.plOverride[k]=STATE.plOverride[k]||{})[m]=Math.abs(parseNum(td.textContent)); recompute();});
+    td.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();td.blur();}});
+  });
+}
+
+// ---------- Software ----------
+function renderSoftware(){
+  let html=`<div class="hint">Click a row to toggle a subscription <b>off in the plan months</b> (history stays intact). Grouped by <code>plLine</code> — the mapping the P&L reconciles against.</div>`;
+  html+='<div class="tablewrap"><table class="t"><tr><th>Software</th><th>Category</th><th>P&L line</th><th>Status</th>'
+      +M.map(m=>`<th class="m${m===PLN[0]?' boundary':''}">${LABELS[m]}</th>`).join('')+'</tr>';
+  STATE.software.forEach((s,ix)=>{
+    const tg=CATTAG[s.plLine];
+    let tds='';M.forEach(m=>{const on=softwareActiveS(STATE,s,m);tds+=numCell(m,on?-s.monthly:0);});
+    const del=s._added?` <span class="del" data-del="${s.id}" data-arr="software">×</span>`:'';
+    html+=`<tr class="toggle ${s.planActive?'':'off'}" data-sw="${ix}">
+      <td class="rowlabel">${s.name}${del}</td><td><span class="tag tag--${tg}">${s.cat}</span></td>
+      <td>${s.plLine}</td><td><span class="mut" style="font-size:12px;color:var(--text-faint)">${s.status}</span></td>${tds}</tr>`;
+  });
+  html+='</table></div>';
+  html+=`<div class="addform"><b>Add subscription:</b>
+    <input data-f="name" placeholder="Tool name">
+    <input data-f="cat" placeholder="Category">
+    <select data-f="plLine">${lineOpts()}</select>
+    <input class="w90" data-f="monthly" placeholder="$ / mo">
+    <select data-f="start">${planOpts()}</select>
+    <button class="btn" id="addSw">＋ Add</button></div>
+    <div class="hint">New subscriptions start in the chosen plan month (actual months unaffected) and roll into the P&L by <code>plLine</code>.</div>`;
+  document.getElementById('content').innerHTML=html;
+  document.querySelectorAll('#content [data-sw]').forEach(tr=>tr.addEventListener('click',()=>{
+    const s=STATE.software[+tr.dataset.sw];s.planActive=!s.planActive;recompute();}));
+  document.getElementById('addSw').onclick=()=>{const g=f=>document.querySelector(`#content [data-f="${f}"]`).value;
+    const name=g('name').trim(), monthly=parseNum(g('monthly'));
+    if(!name||!monthly){alert('Enter a tool name and monthly cost.');return;}
+    STATE.software.push({id:uid('sw'),name,cat:g('cat')||g('plLine'),plLine:g('plLine'),monthly,status:'added',start:g('start'),planActive:true,_added:true});
+    recompute();};
+  bindDel();
+}
+
+// ---------- Payroll ----------
+function renderPayroll(){
+  let html=`<div class="hint">Base salary in plan months is click-to-edit; click the name to toggle a role <b>off in the plan</b>. Employees carry a ${Math.round(RAW.empTax*100)}% employer-tax load; a ${Math.round(RAW.raisePct*100)}% raise applies from ${LABELS[RAW.raiseMonth]}. Cost is shown loaded.</div>`;
+  html+='<div class="tablewrap"><table class="t"><tr><th>Position</th><th>P&L line</th><th>Type</th>'
+      +M.map(m=>`<th class="m${m===PLN[0]?' boundary':''}">${LABELS[m]}</th>`).join('')+'</tr>';
+  STATE.payroll.forEach((p,ix)=>{
+    const tg=CATTAG[p.plLine];
+    let tds='';M.forEach(m=>{const v=loadedS(STATE,p,m);
+      if(inPlan(m)&&payActiveS(STATE,p,m)){
+        tds+=`<td class="m num cell--plan cell--edit is-neg${m===PLN[0]?' boundary':''}" contenteditable="true" data-pay="${ix}" data-m="${m}">${fmt(v)}</td>`;
+      } else tds+=numCell(m,v?-v:0);});
+    const del=p._added?` <span class="del" data-del="${p.id}" data-arr="payroll">×</span>`:'';
+    html+=`<tr class="${p.planActive?'':'off'}"><td class="rowlabel toggle" data-ptog="${ix}">${p.pos} <span class="tag tag--${tg}">${p.plLine}</span>${del}</td>
+      <td>${p.dept}</td><td style="font-size:12px;color:var(--text-faint)">${p.type}</td>${tds}</tr>`;
+  });
+  html+='</table></div>';
+  html+=`<div class="addform"><b>Add role / hire:</b>
+    <input data-f="pos" placeholder="Position">
+    <input data-f="dept" placeholder="Dept">
+    <select data-f="type"><option value="employee">employee</option><option value="contractor">contractor</option></select>
+    <select data-f="plLine">${lineOpts()}</select>
+    <input class="w90" data-f="base" placeholder="Base $/mo">
+    <select data-f="start">${planOpts()}</select>
+    <button class="btn" id="addPay">＋ Add</button></div>
+    <div class="hint">New hires start in the chosen plan month only — actual months stay locked. Cost is loaded (employer tax added for employees).</div>`;
+  html+=`<div class="addform"><b>Payroll assumptions (plan):</b>
+    Employer tax <span class="dtp" contenteditable="true" data-assump="empTax">${Math.round(STATE.assump.empTax*100)}</span>%
+    &nbsp;·&nbsp; Raise <span class="dtp" contenteditable="true" data-assump="raisePct">${Math.round(STATE.assump.raisePct*100)}</span>% from ${LABELS[RAW.raiseMonth]}</div>`;
+  document.getElementById('content').innerHTML=html;
+  document.querySelectorAll('#content [data-ptog]').forEach(el=>el.addEventListener('click',()=>{
+    const p=STATE.payroll[+el.dataset.ptog];p.planActive=!p.planActive;recompute();}));
+  document.querySelectorAll('#content [contenteditable][data-pay]').forEach(td=>{
+    td.addEventListener('blur',()=>{STATE.payroll[+td.dataset.pay].basePlan=Math.round(parseNum(td.textContent)/(STATE.payroll[+td.dataset.pay].type==='employee'?(1+RAW.empTax):1));recompute();});
+    td.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();td.blur();}});
+  });
+  document.getElementById('addPay').onclick=()=>{const g=f=>document.querySelector(`#content [data-f="${f}"]`).value;
+    const pos=g('pos').trim(), base=parseNum(g('base'));
+    if(!pos||!base){alert('Enter a position and base salary.');return;}
+    STATE.payroll.push({id:uid('pay'),pos,dept:g('dept')||'—',type:g('type'),plLine:g('plLine'),base,start:g('start'),end:null,planActive:true,basePlan:null,_added:true});
+    recompute();};
+  document.querySelectorAll('#content [data-assump]').forEach(el=>{
+    el.addEventListener('blur',()=>{STATE.assump[el.dataset.assump]=Math.max(0,parseNum(el.textContent))/100;recompute();});
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur();}});});
+  bindDel();
+}
+
+// ---------- Active MRR ----------
+function renderMRR(){
+  const R=CUR.MRR;
+  let html=`<div class="hint">Toggle a client to simulate churn in the plan; edit <b>any</b> client's amount in a plan cell to model a price change (for quarterly/annual clients you edit the monthly-equivalent; billings scale by the period). Cascade: <code>total = prev + newbiz + upsell + downsell + churn</code> (churn/downsell negative).</div>`;
+  html+='<div class="tablewrap"><table class="t"><tr><th>Client</th><th>Tier</th><th>Billing</th>'
+      +M.map(m=>`<th class="m${m===PLN[0]?' boundary':''}">${LABELS[m]}</th>`).join('')+'</tr>';
+  STATE.roster.forEach((e,ix)=>{
+    let tds='';M.forEach(m=>{const v=recognizedS(STATE,e,m);
+      if(inPlan(m)&&activeES(STATE,e,m)){
+        tds+=`<td class="m num cell--plan cell--edit ${cls(v)}${m===PLN[0]?' boundary':''}" contenteditable="true" data-cli="${ix}" data-m="${m}">${fmt(v)}</td>`;
+      } else tds+=numCell(m,v);});
+    const del=e._added?` <span class="del" data-del="${e.id}" data-arr="roster">×</span>`:'';
+    html+=`<tr class="${e.planActive?'':'off'}"><td class="rowlabel toggle" data-ctog="${ix}">${e.name}${del}</td>
+      <td><span class="tag tag--blue">${e.tier}</span></td><td style="font-size:12px;color:var(--text-faint)">${e.freq}</td>${tds}</tr>`;
+  });
+  // cascade rows — label spans the 3 leading columns (Client/Tier/Billing)
+  const casc=[['Previously signed','prev'],['+ New business','newbiz'],['+ Upsell','upsell'],['+ Downsell','downsell'],['+ Churn','churn'],['= Total MRR','total']];
+  casc.forEach(c=>{let tds='';M.forEach(m=>{const v=R[c[1]][m];tds+=`<td class="m num ${cls(v)}${m===PLN[0]?' boundary':''}">${fmt(v)}</td>`;});
+    html+=`<tr class="row--formula"><td class="rowlabel" colspan="3">${c[0]}</td>${tds}</tr>`;});
+  html+='</table></div>';
+  html+=`<div class="addform"><b>Add client / new revenue:</b>
+    <input data-f="name" placeholder="Client name">
+    <select data-f="tier"><option>Enterprise</option><option>Scale</option><option>Growth</option><option>Starter</option></select>
+    <select data-f="freq"><option value="monthly">monthly</option><option value="quarterly">quarterly</option><option value="annual">annual</option></select>
+    <input class="w90" data-f="amt" placeholder="$ / period">
+    <select data-f="start">${planOpts()}</select>
+    <input class="w70" data-f="dtp" placeholder="days-pay" value="45">
+    <button class="btn" id="addCli">＋ Add</button></div>
+    <div class="hint">New revenue starts in the chosen plan month (newbiz). Its <b>billing structure drives cash inflow</b>: monthly bills each month; quarterly/annual bills the full amount at signing then every period, collected after days-to-pay. See the Cash Inflow tab.</div>`;
+  document.getElementById('content').innerHTML=html;
+  document.querySelectorAll('#content [data-ctog]').forEach(el=>el.addEventListener('click',()=>{
+    STATE.roster[+el.dataset.ctog].planActive=!STATE.roster[+el.dataset.ctog].planActive;recompute();}));
+  document.querySelectorAll('#content [contenteditable][data-cli]').forEach(td=>{
+    td.addEventListener('blur',()=>{STATE.roster[+td.dataset.cli].recogPlan=Math.abs(parseNum(td.textContent));recompute();});
+    td.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();td.blur();}});
+  });
+  document.getElementById('addCli').onclick=()=>{const g=f=>document.querySelector(`#content [data-f="${f}"]`).value;
+    const name=g('name').trim(), amt=parseNum(g('amt')), dtp=Math.max(0,parseNum(g('dtp')));
+    if(!name||!amt){alert('Enter a client name and amount.');return;}
+    const start=g('start');
+    STATE.roster.push({id:uid('cli'),name,tier:g('tier'),freq:g('freq'),amt,firstBill:start,start,end:null,
+      dtp,dtpSrc:'blended assumption',changes:[],planActive:true,amtPlan:null,dtpPlan:null,_added:true});
+    recompute();};
+  bindDel();
+}
+
+// ---------- Cash Inflow ----------
+function renderCashInflow(){
+  const C=CUR.CASH;
+  let html=`<div class="hint">This is where <b>cash timing</b> lives. Edit a client's <b>avg days-to-pay</b> (plan) and watch collections and AR re-time. Collections = billings shifted by <code>round(days/30)</code> months. Billed ≠ recognized for quarterly/annual clients.</div>`;
+  html+='<div class="tablewrap"><table class="t"><tr><th>Client</th><th>Freq</th><th>Days-to-pay</th><th>Lag</th>'
+      +M.map(m=>`<th class="m${m===PLN[0]?' boundary':''}">${LABELS[m]}</th>`).join('')+'</tr>';
+  // per-client: billed row + collected row + AR row
+  STATE.roster.forEach((e,ix)=>{
+    const lag=planLag(e), dtp=e.dtpPlan??e.dtp;
+    let bil='',col='',ar='';
+    M.forEach(m=>{bil+=`<td class="m num ${inPlan(m)?'cell--plan':'cell--actual'}${m===PLN[0]?' boundary':''}">${fmt(billedS(STATE,e,m))}</td>`;
+      col+=`<td class="m num ${inPlan(m)?'cell--plan':'cell--actual'}${m===PLN[0]?' boundary':''}">${fmt(C._per[e.id][m])}</td>`;
+      ar+=`<td class="m num ${cls(C._ar[e.id][m])}${m===PLN[0]?' boundary':''}" style="color:var(--text-faint)">${fmt(C._ar[e.id][m])}</td>`;});
+    html+=`<tr><td class="rowlabel" rowspan="3">${e.name}<br><span class="mut" style="font-size:11px;color:var(--text-faint)">${e.dtpSrc}</span></td>
+      <td rowspan="3" style="font-size:12px;color:var(--text-faint)">${e.freq}</td>
+      <td rowspan="3"><span class="dtp" contenteditable="true" data-dtp="${ix}">${dtp}</span>d</td><td rowspan="3" class="num">${lag}mo</td>${bil}</tr>`;
+    html+=`<tr>${col}</tr>`;
+    html+=`<tr>${ar}</tr>`;
+  });
+  // totals
+  let tc='',tar='';M.forEach(m=>{tc+=`<td class="m num ${cls(C.collected[m])}${m===PLN[0]?' boundary':''}">${fmt(C.collected[m])}</td>`;
+    tar+=`<td class="m num${m===PLN[0]?' boundary':''}">${fmt(C.ar[m])}</td>`;});
+  html+=`<tr class="row--formula"><td class="rowlabel" colspan="4">Total cash collected</td>${tc}</tr>`;
+  html+=`<tr class="row--formula"><td class="rowlabel" colspan="4">Total AR balance</td>${tar}</tr>`;
+  html+='</table></div><div class="hint">Rows per client: <b>billed</b> (invoice issued) · <b>collected</b> (cash in) · <span style="color:var(--text-faint)">AR balance (faint)</span>.</div>';
+  document.getElementById('content').innerHTML=html;
+  document.querySelectorAll('#content [data-dtp]').forEach(el=>{
+    el.addEventListener('blur',()=>{STATE.roster[+el.dataset.dtp].dtpPlan=Math.max(0,parseNum(el.textContent));recompute();});
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur();}});
+  });
+}
+
+// ---------- Cash Flow ----------
+function renderCashFlow(){
+  const C=CUR.CASH,PL=CUR.PL;
+  const rows=[['Cash collected from customers',m=>C.collected[m],1],['Operating cash out (COGS + OPEX)',m=>-C.opOut[m],0],
+    ['Capex',m=>-C.capex[m],0],['Financing (equity / debt)',m=>C.fin[m],1],['Net cash flow',m=>C.ncf[m],'f'],['Cash balance (end)',m=>C.end[m],'f']];
+  let html=`<div class="hint">Direct method: cash follows collections and payments, not recognized revenue. Cross-checks to the indirect method (NI + dep + Δdeferred − ΔAR − capex + financing) to the dollar.</div>`;
+  html+='<div class="tablewrap"><table class="t">'+headRow('Cash flow');
+  rows.forEach(r=>{let tds='';M.forEach(m=>{const v=r[1](m);
+    if(r[2]==='f')tds+=`<td class="m num ${cls(v)}${m===PLN[0]?' boundary':''}">${fmt(v)}</td>`;else tds+=numCell(m,v);});
+    html+=`<tr class="${r[2]==='f'?'row--formula':''}"><td class="rowlabel">${r[0]}</td>${tds}</tr>`;});
+  html+='</table></div>';
+  html+='<div class="section-h">Baseline vs current — monthly net income</div><div id="chart"></div>';
+  html+='<div class="section-h">Saved scenarios</div><div id="scnlist"></div>';
+  document.getElementById('content').innerHTML=html;
+  renderChart(); renderScnList();
+}
+function renderChart(){
+  const W=1180,H=220,pad=30, series=[['Baseline',BASE.PL,'rgba(55,53,47,0.35)'],['Current',CUR.PL,'#187a5b']];
+  SCN.forEach((s,i)=>series.push([s.name,{netIncome:s.ni},['#c4554d','#412454','#663e13'][i%3]]));
+  const all=series.flatMap(s=>M.map(m=>s[1].netIncome[m]));
+  const mn=Math.min(0,...all),mx=Math.max(0,...all),rng=(mx-mn)||1;
+  const x=i=>pad+i*((W-2*pad)/(M.length-1)), y=v=>H-pad-((v-mn)/rng)*(H-2*pad);
+  let svg=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;font-family:var(--font-sans)">`;
+  svg+=`<line x1="${pad}" y1="${y(0)}" x2="${W-pad}" y2="${y(0)}" stroke="var(--border-strong)"/>`;
+  M.forEach((m,i)=>{svg+=`<text x="${x(i)}" y="${H-8}" font-size="11" fill="var(--text-faint)" text-anchor="middle">${LABELS[m]}</text>`;
+    if(m===PLN[0])svg+=`<line x1="${x(i)}" y1="${pad-10}" x2="${x(i)}" y2="${H-pad}" stroke="var(--border)" stroke-dasharray="3 3"/>`;});
+  series.forEach(s=>{const d=M.map((m,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(s[1].netIncome[m]).toFixed(1)}`).join(' ');
+    svg+=`<path d="${d}" fill="none" stroke="${s[2]}" stroke-width="2"/>`;});
+  svg+='</svg>';
+  const leg=series.map(s=>`<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:12px;color:var(--text-muted)"><i class="dot" style="background:${s[2]}"></i>${s[0]}</span>`).join('');
+  document.getElementById('chart').innerHTML=svg+'<div style="margin-top:6px">'+leg+'</div>';
+}
+function renderScnList(){
+  const el=document.getElementById('scnlist');if(!el)return;
+  if(!SCN.length){el.innerHTML='<div class="hint">No saved scenarios yet. Make edits, then <b>Save scenario</b> to compare against baseline.</div>';return;}
+  el.innerHTML=SCN.map((s,i)=>`<div class="scnrow"><i class="dot" style="background:${['#c4554d','#412454','#663e13'][i%3]}"></i>
+    <b>${s.name}</b> · EOY cash ${fmt(s.eoy)} · break-even ${s.be} · ${LABELS[PLN.at(-1)]} EBITDA ${fmt(s.dece)}</div>`).join('');
+}
+
+// ---------- recompute + tabs ----------
+function recompute(){CUR=computeAll(STATE);renderHeader();render(TAB);}
+const TABS=[['pl','P&L Playground',renderPL],['sw','Software',renderSoftware],['pay','Payroll',renderPayroll],
+  ['mrr','Active MRR',renderMRR],['ci','Cash Inflow',renderCashInflow],['cf','Cash Flow',renderCashFlow]];
+let TAB='pl';
+function render(t){TAB=t;TABS.find(x=>x[0]===t)[2]();
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('is-active',b.dataset.t===t));}
+function renderTabs(){document.getElementById('tabbar').innerHTML=
+  TABS.map(t=>`<button class="tab" data-t="${t[0]}">${t[1]}</button>`).join('');
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>render(b.dataset.t)));}
+
+// ---------- actions ----------
+function saveScenario(){const name=prompt('Scenario name:','Scenario '+(SCN.length+1));if(!name)return;
+  SCN.push({name,ni:{...CUR.PL.netIncome},eoy:CUR.CASH.end[PLN.at(-1)],be:be(CUR.PL),dece:CUR.PL.ebitda[PLN.at(-1)]});
+  if(TAB==='cf')render('cf');else alert('Saved. See the chart on the Cash Flow tab.');}
+function resetAll(){STATE=freshState();SCN=[];CUR=computeAll(STATE);renderHeader();render(TAB);}
+function exportJSON(){const out={company:RAW.company,months:{actual:ACT,plan:PLN},state:STATE,computed:CUR,scenarios:SCN};
+  const blob=new Blob([JSON.stringify(out,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='northwind_snapshot.json';a.click();}
+
+document.getElementById('save').onclick=saveScenario;
+document.getElementById('export').onclick=exportJSON;
+document.getElementById('reset').onclick=resetAll;
+renderTabs();renderHeader();render('pl');
+
+</script>
+</body>
+</html>

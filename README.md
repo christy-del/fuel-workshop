@@ -9,6 +9,9 @@ Kit for a 30-minute hands-on workshop: build a monthly financial analysis on Cla
 |---|---|
 | `plugins/finance-context-builder` | Skill that scans a company folder, pre-fills the context and asks the CFO 5–7 questions → `00_context/` |
 | `plugins/basic-reports-analysis` | 7 skills: orchestrator → intake → statements analysis → insights → QA → report → feedback-learner (closed loop) |
+| `plugins/cash-flow-forecast-playground` | Skill that builds an interactive single-file HTML cash-flow model (P&L, payroll, software, MRR, cash inflow) with direct-method collection timing; sample output in `examples/` |
+| `plugins/finance-inbox-automation` | Google Sheets + Apps Script + Claude kit that reads a finance inbox (AR remittances, plus AP invoices, statements, POs, collections, payouts), with demo emails and answer keys |
+| `plugins/fuel-skill-builder` | Skill that builds a new finance agent skill through an interview, or validates an existing SKILL.md |
 | `workspace-template/Brightwave` | Fictional SaaS company with 14 months of raw data (QuickBooks P&L / BS / CF exports, GL, AR/AP aging, payroll, bank statements) |
 
 ## Install (Claude desktop app → Cowork)
@@ -25,6 +28,7 @@ Kit for a 30-minute hands-on workshop: build a monthly financial analysis on Cla
 
 Claude Code users: `/plugin marketplace add christy-del/fuel-workshop`, then
 `/plugin install finance-context-builder@fuel-workshop` and `/plugin install basic-reports-analysis@fuel-workshop`.
+Optional extras: `/plugin install cash-flow-forecast-playground@fuel-workshop`, `/plugin install finance-inbox-automation@fuel-workshop`, `/plugin install fuel-skill-builder@fuel-workshop`.
 
 ## Run
 

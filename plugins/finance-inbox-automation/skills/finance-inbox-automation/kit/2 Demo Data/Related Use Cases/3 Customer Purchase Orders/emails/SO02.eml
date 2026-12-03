@@ -1,0 +1,17 @@
+From: Tom Becker <tbecker@summitvalleyfoods.example>
+To: orders@northwindsupplies.example
+Subject: Order for next week
+Date: Wed, 07 Oct 2026 15:05:00 -0400
+Message-ID: <so02.202610071505@summitvalleyfoods.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi team,
+
+Please ship to our Dayton plant by 10/16:
+- 40 cases food-grade gloves (NW-4410)
+- 10 rolls stretch film (NW-2210)
+PO to follow - use SVF-7790 for now.
+
+Thanks, Tom

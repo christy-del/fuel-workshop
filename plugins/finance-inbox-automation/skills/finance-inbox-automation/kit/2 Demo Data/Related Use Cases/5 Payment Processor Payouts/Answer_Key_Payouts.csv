@@ -1,0 +1,3 @@
+email_id,gross,fees,net,why
+PO01,18422.17,534.24,17887.93,"Log gross, fees and net separately so fees post to expense, not netted off revenue."
+PO02,9310.55,270.01,9040.54,"Log gross, fees and net separately so fees post to expense, not netted off revenue."

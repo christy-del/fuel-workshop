@@ -1,0 +1,7 @@
+{
+  "name": "finance-inbox-automation",
+  "version": "1.0.0",
+  "description": "Google Sheets + Apps Script + Claude kit that reads a finance inbox, logs each document, checks it against open invoices / vendors / ledger and files the email by result. AR remittances walkthrough plus demo sets and answer keys for AP invoices, supplier statements, customer POs, collections replies and payouts.",
+  "author": { "name": "Anneli Nel - Fuel Finance (The Finance Engineer)" },
+  "keywords": ["finance", "accounts receivable", "email", "automation", "apps script"]
+}

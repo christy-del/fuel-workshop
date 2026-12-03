@@ -1,0 +1,4 @@
+email_id,customer,po,total,expected_status,why
+SO01,Harbor Point Logistics,HPL-PO-8841,2541.0,Logged,Standard PDF PO.
+SO02,Summit Valley Foods,SVF-7790 (provisional),,Logged - amount pending,"Order in the email body, no prices: log quantities, mark the amount as pending - totals are a floor until priced."
+SO03,Ironwood Construction Co.,IWC-6120,2685.0,Logged - RUSH,Required-by date is 2 days after PO date: flag as rush.

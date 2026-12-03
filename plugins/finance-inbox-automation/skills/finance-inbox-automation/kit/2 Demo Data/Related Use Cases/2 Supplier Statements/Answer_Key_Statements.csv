@@ -1,0 +1,6 @@
+email_id,item,expected_status,amount,why
+ST01,BP-6755,Missing from our books,2980.0,"On the vendor statement, not in our AP ledger: request a copy, it may be stuck in someone's inbox."
+ST01,BP-6610 / Payment 0912,Agreed,0,Invoice and payment both on both sides.
+ST01,BP-6702,Agreed (open both sides),4211.4,
+ST02,PF-10870,Timing difference,2350.0,"We paid 10/01, after their 09/30 statement date. Not a real difference."
+ST02,PF-10902 / PF-10915,Agreed (open both sides),3525.0,

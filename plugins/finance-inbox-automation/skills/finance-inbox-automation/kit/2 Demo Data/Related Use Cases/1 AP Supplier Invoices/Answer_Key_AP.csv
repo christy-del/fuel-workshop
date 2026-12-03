@@ -1,0 +1,6 @@
+email_id,scenario,expected_status,invoice_no,total,why
+AP01,"Clean invoice, matches PO qty and price",Ready to approve,A-77812,8988.75,PO-55120 40 x 212.50 + tax
+AP02,Same invoice sent again as a reminder,Duplicate,A-77812,8988.75,Vendor + invoice no. + amount already logged (AP01). Never pay twice.
+AP03,Price on invoice (104.00) is higher than PO (96.00),Needs review,KS-4471,2749.5,Price variance 8.00/case x 25 = 200.00 before tax.
+AP04,No PO quoted (service invoice),Needs review,MF-2290,2400.53,Route to the budget owner for approval; no PO to match.
+AP05,Bank-detail change request from a look-alike domain,FRAUD CHECK,PF-10931,,"Sender domain prairiefreight-billing.example is not the vendor's domain on file (prairiefreight.example), urgency + new bank. Never change bank details from email; call the vendor on the number already on file."

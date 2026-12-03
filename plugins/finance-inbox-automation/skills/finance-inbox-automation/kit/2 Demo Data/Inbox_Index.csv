@@ -1,0 +1,37 @@
+use_case,file,from,subject,date,attachments
+AR remittances,AR Remittances/emails/R01.eml,Dana Whitfield <ap@harborpoint.example>,Remittance advice - ACH-558120,"Mon, 05 Oct 2026 09:12:00 -0400",R01_HarborPoint_Remittance.pdf
+AR remittances,AR Remittances/emails/R02.eml,Accounts Payable <ap@cedarridge.example>,Payment notification - Cedar Ridge Manufacturing,"Mon, 05 Oct 2026 10:40:00 -0400",R02_CedarRidge_Payment.pdf
+AR remittances,AR Remittances/emails/R03.eml,Priya Raman <priya.raman@ironwoodbuild.example>,Payment for INV-10006,"Mon, 05 Oct 2026 14:03:00 -0400",
+AR remittances,AR Remittances/emails/R04.eml,Marcus Lee <payables@bluestemenergy.example>,Remittance PMT-77310,"Tue, 06 Oct 2026 08:55:00 -0400",R04_Bluestem_Remittance.pdf
+AR remittances,AR Remittances/emails/R05.eml,Tom Becker <tbecker@summitvalleyfoods.example>,Remittance - SVF-PAY-4410,"Wed, 07 Oct 2026 11:20:00 -0400",R05_SummitValley_Remittance.pdf
+AR remittances,AR Remittances/emails/R06.eml,Elena Ortiz <eortiz@redfieldmarine.example>,Check 48817 remittance,"Tue, 06 Oct 2026 15:02:00 -0400",R06_Redfield_Remittance.pdf
+AR remittances,AR Remittances/emails/R07.eml,Dana Whitfield <ap@harborpoint.example>,Remittance advice - ACH-559004,"Wed, 07 Oct 2026 09:05:00 -0400",R07_HarborPoint_Remittance.pdf
+AR remittances,AR Remittances/emails/R08.eml,Priya Raman <priya.raman@ironwoodbuild.example>,EFT IWC-EFT-3392,"Wed, 07 Oct 2026 13:47:00 -0400",R08_Ironwood_Remittance.pdf
+AR remittances,AR Remittances/emails/R09.eml,Sam Kowalski <skowalski@granitepeak.example>,Remittance GPM-ACH-1180,"Thu, 08 Oct 2026 10:30:00 -0400",R09_GranitePeak_Remittance.pdf
+AR remittances,AR Remittances/emails/R10.eml,Jordan Price <jordan.price@northwindsupplies.example>,FW: Payment notification - Cedar Ridge Manufacturing,"Tue, 06 Oct 2026 08:15:00 -0400",R02_CedarRidge_Payment.pdf
+AR remittances,AR Remittances/emails/R11.eml,Treasury <treasury@bluestemholdings.example>,Wire BH-WIRE-0915 - remittance,"Thu, 08 Oct 2026 16:10:00 -0400",R11_BluestemHoldings_Remittance.pdf
+AR remittances,AR Remittances/emails/R12.eml,Payables Team <payables@oaklineutilities.example>,Oakline Utilities - payment advice OAK-0098812,"Tue, 06 Oct 2026 07:30:00 -0400",R12_Oakline_Remittance.pdf
+AR remittances,AR Remittances/emails/R13.eml,Rita Novak <rnovak@lakeshorepack.example>,check stub,"Thu, 08 Oct 2026 09:02:00 -0400",R13_Lakeshore_CheckStub_scan.pdf
+AR remittances,AR Remittances/emails/R14.eml,AP Department <apdept@pinecresthealth.example>,Payment Detail 0000738812,"Thu, 08 Oct 2026 12:00:00 -0400",R14_Pinecrest_PaymentDetail.xlsx
+AR remittances,AR Remittances/emails/R15.eml,Commercial Banking Alerts <alerts@firstcommercebank.example>,ACH Credit Received - Remittance Information,"Wed, 07 Oct 2026 06:01:00 -0400",
+AR remittances,AR Remittances/emails/R16.eml,Payables Team <payables@oaklineutilities.example>,Oakline Utilities - payment advice OAK-0099140,"Thu, 08 Oct 2026 07:30:00 -0400",R16_Oakline_Remittance.pdf
+AR remittances,AR Remittances/emails/R17.eml,Tom Becker <tbecker@summitvalleyfoods.example>,Statement request,"Thu, 08 Oct 2026 14:45:00 -0400",
+AR remittances,AR Remittances/emails/R18.eml,Sam Kowalski <skowalski@granitepeak.example>,payment,"Fri, 09 Oct 2026 08:40:00 -0400",
+AR remittances,AR Remittances/emails/R19.eml,AP Department <apdept@pinecresthealth.example>,Payment Detail 0000741203 - instalment 1,"Fri, 09 Oct 2026 12:00:00 -0400",R19_Pinecrest_Remittance.pdf
+AR remittances,AR Remittances/emails/R20.eml,Coastal Grain AP <ap@coastalgrain.example>,Remittance CG-30017 - Northwind Logistics,"Fri, 09 Oct 2026 15:30:00 -0400",R20_CoastalGrain_Remittance.pdf
+AP supplier invoices,Related Use Cases/1 AP Supplier Invoices/emails/AP01.eml,Billing <billing@alliedsteel.example>,Invoice A-77812,"Mon, 05 Oct 2026 08:02:00 -0400",AP01_AlliedSteel_INV-A-77812.pdf
+AP supplier invoices,Related Use Cases/1 AP Supplier Invoices/emails/AP02.eml,Billing <billing@alliedsteel.example>,Invoice A-77812 - REMINDER,"Fri, 09 Oct 2026 08:02:00 -0400",AP01_AlliedSteel_INV-A-77812.pdf
+AP supplier invoices,Related Use Cases/1 AP Supplier Invoices/emails/AP03.eml,Keystone Safety AR <ar@keystonesafety.example>,Keystone Safety invoice KS-4471,"Tue, 06 Oct 2026 10:15:00 -0400",AP03_Keystone_KS-4471.pdf
+AP supplier invoices,Related Use Cases/1 AP Supplier Invoices/emails/AP04.eml,Metro Office & Facility <invoices@metrofacility.example>,Invoice MF-2290,"Tue, 06 Oct 2026 14:30:00 -0400",AP04_MetroFacility_MF-2290.pdf
+AP supplier invoices,Related Use Cases/1 AP Supplier Invoices/emails/AP05.eml,Prairie Freight Lines <accounts@prairiefreight-billing.example>,URGENT: updated bank details for payment,"Wed, 07 Oct 2026 17:48:00 -0400",
+Supplier statements,Related Use Cases/2 Supplier Statements/emails/ST01.eml,Brightline Credit Dept <credit@brightlinepack.example>,Statement of account - September 2026,"Mon, 05 Oct 2026 09:00:00 -0400",ST01_Brightline_Statement.pdf
+Supplier statements,Related Use Cases/2 Supplier Statements/emails/ST02.eml,Prairie Freight Lines <accounts@prairiefreight.example>,Prairie Freight - account statement,"Tue, 06 Oct 2026 09:00:00 -0400",ST02_PrairieFreight_Statement.pdf
+Customer purchase orders,Related Use Cases/3 Customer Purchase Orders/emails/SO01.eml,Dana Whitfield <purchasing@harborpoint.example>,PO HPL-PO-8841,"Tue, 06 Oct 2026 09:30:00 -0400",SO01_HarborPoint_PO.pdf
+Customer purchase orders,Related Use Cases/3 Customer Purchase Orders/emails/SO02.eml,Tom Becker <tbecker@summitvalleyfoods.example>,Order for next week,"Wed, 07 Oct 2026 15:05:00 -0400",
+Customer purchase orders,Related Use Cases/3 Customer Purchase Orders/emails/SO03.eml,Priya Raman <priya.raman@ironwoodbuild.example>,RUSH PO IWC-6120,"Thu, 08 Oct 2026 07:12:00 -0400",SO03_Ironwood_PO.pdf
+Collections replies,Related Use Cases/4 Collections Replies/emails/CL01.eml,Elena Ortiz <eortiz@redfieldmarine.example>,RE: Past due reminder - INV-10024,"Fri, 09 Oct 2026 10:00:00 -0400",
+Collections replies,Related Use Cases/4 Collections Replies/emails/CL02.eml,Sam Kowalski <skowalski@granitepeak.example>,RE: Past due reminder,"Fri, 09 Oct 2026 10:00:00 -0400",
+Collections replies,Related Use Cases/4 Collections Replies/emails/CL03.eml,AP Department <apdept@pinecresthealth.example>,RE: Past due reminder - account statement,"Fri, 09 Oct 2026 10:00:00 -0400",
+Collections replies,Related Use Cases/4 Collections Replies/emails/CL04.eml,Accounts Payable <ap@cedarridge.example>,RE: Past due reminder,"Fri, 09 Oct 2026 10:00:00 -0400",
+Payment processor payouts,Related Use Cases/5 Payment Processor Payouts/emails/PO01.eml,PayStream <no-reply@paystream.example>,"Your payout of $17,887.93 is on its way","Tue, 06 Oct 2026 06:30:00 -0400",
+Payment processor payouts,Related Use Cases/5 Payment Processor Payouts/emails/PO02.eml,PayStream <no-reply@paystream.example>,"Your payout of $9,040.54 is on its way","Thu, 08 Oct 2026 06:30:00 -0400",
