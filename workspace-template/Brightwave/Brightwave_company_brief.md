@@ -24,6 +24,11 @@
 5. **Sales commissions** = 20% of new MRR, paid the month after booking.
 6. We bought **4 MacBooks** for the new hires ($10K, capitalised).
 
+## Accounting policies
+- **Revenue recognition:** subscription revenue is recognised evenly over the service period. Annual and quarterly prepayments go to **deferred revenue** and are released monthly (Northwind: $54K invoice → $18K revenue in July, $36K deferred).
+- **Capitalisation:** equipment of **$2,500 or more per item** is capitalised and depreciated straight-line over **3 years**; anything smaller is expensed.
+- **Accruals:** commissions are accrued in the month the deal is booked; known liabilities (e.g. the SUTA catch-up) are accrued at a best estimate and trued up when the final amount is known.
+
 ## How the CFO wants the analysis done
 - **Materiality:** flag a P&L line only if it moved **≥ 10% MoM AND ≥ $5,000**.
 - **Benchmarks:** use standard SaaS ranges. Our own targets: gross margin **≥ 75%**, EBITDA margin **≥ 15%**, DSO **≤ 35 days**.

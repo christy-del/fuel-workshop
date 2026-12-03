@@ -73,7 +73,11 @@ Wait for the answer. No warnings → continue without asking. Any blocking FAIL 
 
 **Gate B — after step 6: CFO sign-off and feedback.** Show the report path, the QA result (and loops),
 the EBITDA bridge in one line, and then the drivers as a numbered table (id, line, amount, class,
-one-line explanation). Ask in **one message**:
+one-line explanation). Tell the CFO there are two ways to answer: fill in the **CFO review** form at
+the bottom of the HTML report (it produces `06_cfo_feedback.json` to download or copy), or answer in
+the chat. If they paste JSON, validate it against the shape below and write it to
+`02_working/<period>/06_cfo_feedback.json`; if they say the file is saved, read it from there. If they
+prefer the chat, ask in **one message**:
 1. Sign-off: approved / approved with changes / rejected?
 2. For each driver: ✓ correct, or a new class, or "wrong" — with a short reason. A correct driver
    can be marked "make it a rule" to fix it for next month.

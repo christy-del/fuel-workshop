@@ -1,6 +1,6 @@
 {
   "name": "basic-reports-analysis",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Monthly financial analysis workflow as a closed loop: intake (completeness + integrity) -> statements analysis (script) -> evidence pack incl. last month's actions -> insights under CFO-approved learned rules (the only model step) -> QA gate (explanations vs numbers, rules, follow-ups) -> fixed-template HTML report -> CFO sign-off and feedback -> lessons approved into 00_context for next month. Requires 00_context built by finance-context-builder.",
   "author": {
     "name": "Christy - Fuel Finance"

@@ -68,8 +68,10 @@ Show a compact summary of what you found (files by role, months covered, account
 table grouped by category, headcount), then ask **in one message** only what you could not
 determine. Number the questions so the CFO can answer "1: yes, 2: 10% and $5K…". Default set:
 
-1. **Business model & revenue streams** — confirm the archetype you detected (saas / services /
-   ecommerce / marketplace / other) and billing patterns (monthly, annual prepay, quarterly…).
+1. **Business model, revenue streams & accounting policies** — confirm the archetype you detected
+   (saas / services / ecommerce / marketplace / other), billing patterns (monthly, annual prepay,
+   quarterly…), how prepaid revenue is recognised, the capitalisation threshold and what is accrued.
+   Write the policies into `company_profile.md` under `## Accounting policies`.
 2. **Account mapping** — confirm the table; ask explicitly about every low-confidence account.
 3. **Materiality** — "Flag a line when it moves ≥ X% MoM AND ≥ $Y" (propose 10% and $5,000 or
    ~1.5% of monthly revenue, whichever is larger).

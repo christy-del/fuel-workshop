@@ -294,6 +294,55 @@ checked = (f'<h3 class="sub-title">Workflow steps</h3><table><thead><tr><th>Step
            + f'<h3 class="sub-title">Intake checks</h3><table><thead><tr><th>#</th><th>Check</th><th>Status</th><th>Detail</th></tr></thead><tbody>{ichk}</tbody></table>'
            f'<h3 class="sub-title">QA checks</h3><table><thead><tr><th>#</th><th>Check</th><th>Status</th><th>Detail</th></tr></thead><tbody>{qchk}</tbody></table>')
 
+
+# ------------------------------------------------------------------ CFO review form (closed loop)
+CLASS_OPTS = ["recurring", "variable", "one_time", "temporary", "timing", "error"]
+def _opts(sel=""):
+    return "".join(f'<option value="{c}"{" selected" if c == sel else ""}>{c.replace("_", "-")}</option>' for c in CLASS_OPTS)
+rv_rows = "".join(
+    f'<tr data-id="{e(d["id"])}"><td>{e(d["id"])}</td><td class="cause">{e(d["explanation"][:140])}</td>'
+    f'<td class="num">{money(d["amount"])}</td><td>{chip(d["classification"].replace("_", "-"), CLS[d["classification"]])}</td>'
+    f'<td><select class="fb-verdict"><option value="correct">correct</option><option value="reclassify">reclassify</option><option value="wrong">wrong</option></select></td>'
+    f'<td><select class="fb-class"><option value="">—</option>{_opts()}</select></td>'
+    f'<td style="text-align:center"><input type="checkbox" class="fb-rule"></td>'
+    f'<td><input type="text" class="fb-comment" placeholder="why (optional)" style="width:100%"></td></tr>'
+    for d in N["drivers"])
+review = f"""
+<div class="fb-wrap">
+<p class="note wide">Your review closes the loop: corrections become proposals for <b>00_context</b>, and nothing is written there until you approve each one. Fill this in, then <b>download the file into 02_working/{period}/</b> (or copy it and paste it into the chat). You can also simply answer the questions in the chat instead.</p>
+<div class="fb-row"><label>Sign-off <select id="fb-signoff"><option value="approved">approved</option><option value="approved_with_changes">approved with changes</option><option value="rejected">rejected</option></select></label>
+<label>Reviewer <input type="text" id="fb-reviewer" value="CFO"></label></div>
+<table class="fb-table"><thead><tr><th>#</th><th>Driver</th><th class="num">Amount</th><th>Class now</th><th>Verdict</th><th>New class</th><th>Make it a rule</th><th>Comment</th></tr></thead><tbody>{rv_rows}</tbody></table>
+<div class="fb-grid">
+<label>Anything material the report missed? <span class="muted">one per line: what | account | amount</span><textarea id="fb-missed" rows="3"></textarea></label>
+<label>Known events for next month? <span class="muted">one per line: event | amount | account | class</span><textarea id="fb-events" rows="3"></textarea></label>
+<label>Accounts on the wrong line? <span class="muted">one per line: account | correct line (revenue, cogs, sm, rnd, ga)</span><textarea id="fb-mapping" rows="2"></textarea></label>
+<label>Other comments<textarea id="fb-comments" rows="2"></textarea></label>
+</div>
+<div class="fb-actions"><button type="button" onclick="fbDownload()">Download 06_cfo_feedback.json</button><button type="button" onclick="fbCopy()">Copy to clipboard</button><span id="fb-status" class="muted"></span></div>
+</div>"""
+FB_JS = """<script>
+function fbLines(id){return document.getElementById(id).value.split('\\n').map(function(l){return l.trim()}).filter(Boolean).map(function(l){return l.split('|').map(function(x){return x.trim()})})}
+function fbNum(x){var n=parseFloat(String(x||'').replace(/[$,]/g,''));return isNaN(n)?x||'':n}
+function fbNextPeriod(p){var y=+p.slice(0,4),m=+p.slice(5,7)+1;if(m>12){m=1;y++}return y+'-'+(m<10?'0':'')+m}
+function fbBuild(){
+ var drivers=[];document.querySelectorAll('.fb-table tbody tr').forEach(function(r){
+  var v=r.querySelector('.fb-verdict').value,c=r.querySelector('.fb-class').value,o={id:r.dataset.id,verdict:v};
+  if(v==='reclassify'&&c)o.new_classification=c;
+  if(r.querySelector('.fb-rule').checked)o.make_rule=true;
+  var cm=r.querySelector('.fb-comment').value.trim();if(cm)o.comment=cm;drivers.push(o)});
+ var fb={period:'__PERIOD__',reviewer:document.getElementById('fb-reviewer').value||'CFO',reviewed_at:new Date().toISOString().slice(0,10),
+  signoff:document.getElementById('fb-signoff').value,drivers:drivers,
+  missed:fbLines('fb-missed').map(function(a){return {what:a[0],account:a[1]||'',amount:fbNum(a[2])}}),
+  known_events:fbLines('fb-events').map(function(a){return {period:fbNextPeriod('__PERIOD__'),event:a[0],amount:a[1]||'',account:a[2]||'',class:a[3]||''}}),
+  account_mapping:fbLines('fb-mapping').map(function(a){return {account:a[0],category:a[1]||''}}),
+  comments:document.getElementById('fb-comments').value.trim()?[document.getElementById('fb-comments').value.trim()]:[]};
+ return JSON.stringify(fb,null,1)}
+function fbDownload(){var b=new Blob([fbBuild()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='06_cfo_feedback.json';a.click();
+ document.getElementById('fb-status').textContent='Saved. Move it into 02_working/__PERIOD__/ and tell the chat “feedback is ready”.'}
+function fbCopy(){navigator.clipboard.writeText(fbBuild()).then(function(){document.getElementById('fb-status').textContent='Copied. Paste it into the chat.'})}
+</script>""".replace("__PERIOD__", period)
+
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "report_style.css")).read()
 doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{e(meta['company'])} — Financial analysis {meta['period_label']}</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -318,9 +367,10 @@ doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{e(m
 <section class="section-card"><h2 class="block-title">Balance sheet ratios</h2>{ratios}</section>
 <section class="section-card"><h2 class="block-title">Follow-ups from last month</h2>{followups}</section>
 <section class="section-card"><h2 class="block-title">Risks &amp; actions</h2>{risks}</section>
+<section class="section-card cfo-review"><h2 class="block-title">CFO review — your feedback for next month</h2>{review}</section>
 <section class="section-card"><h2 class="block-title">How this report was checked</h2>{checked}</section>
 <footer>basic-reports-analysis workflow · numbers by script, explanations by model, checked by QA · {e(meta['company'])}</footer>
-</div></body></html>"""
+</div>{FB_JS}</body></html>"""
 name = f"{meta['company'].split(',')[0].split()[0]}_Analysis_{period}{'_DRAFT' if DRAFT and Q['status'] != 'PASS' else ''}.html"
 p = os.path.join(W.out, name)
 open(p, "w").write(doc)
