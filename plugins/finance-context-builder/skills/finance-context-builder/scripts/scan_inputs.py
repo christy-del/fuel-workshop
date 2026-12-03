@@ -181,9 +181,13 @@ def main(ws_dir, period):
     if "financial_statements" in res["roles"]:
         for k in ("pl", "bs", "cf"):
             res["roles"].setdefault(f"{k}_statement", res["roles"]["financial_statements"])
-    for need in ("pl_statement", "bs_statement", "cf_statement", "gl_detail", "revenue_by_customer", "ar_aging", "ap_aging", "payroll", "bank_statement"):
+    for need in ("pl_statement", "bs_statement", "cf_statement", "gl_detail"):
         if need not in res["roles"]:
-            res["questions_for_cfo"].append(f"No file recognised as {need}. Where is it (or is it not available)?")
+            res["questions_for_cfo"].append(f"REQUIRED: no file recognised as {need}. Where is it? The analysis cannot run without it.")
+    for need in ("revenue_by_customer", "ar_aging", "ap_aging", "payroll", "bank_statement"):
+        if need not in res["roles"]:
+            res["questions_for_cfo"].append(f"Optional: no file recognised as {need}. Is it somewhere else, or not available? "
+                                            f"(If not available, the checks that need it are skipped and the report says so.)")
     for r, fs in res["roles"].items():
         if r == "unknown" or r.startswith("unknown") or r == "unsupported_format":
             res["questions_for_cfo"].append(f"Could not recognise: {fs}. What are they?")

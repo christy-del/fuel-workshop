@@ -141,7 +141,8 @@ def grounded(val, is_pct, unit):
             if abs(k - c) <= tol + 1e-9:
                 return True
     return False
-tok = re.compile(r"(\$\s?-?[\d,]+(?:\.\d+)?(?:\s?[KM](?![A-Za-z]))?|-?[\d,]+(?:\.\d+)?\s?%|-?\d+(?:\.\d+)?\s?pp)")
+tok = re.compile(r"(\$\s?-?[\d,]+(?:\.\d+)?(?:\s?[KM](?![A-Za-z]))?|-?[\d,]+(?:\.\d+)?\s?%|-?\d+(?:\.\d+)?\s?pp"
+                 r"|(?<![\w.$-])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\d%]))")   # bare amounts like 31,720 are checked too
 ungrounded = []
 texts = list(N.get("exec_summary", [])) + list(le.values()) + [r.get("text", "") for r in N.get("risks", [])] + \
         list(N.get("cash_explanations", {}).values())
@@ -155,7 +156,7 @@ for t in texts:
             continue
         if not grounded(v, is_pct, unit):
             ungrounded.append(m.strip())
-add("Q5", "Every $ / % in the narrative traces to computed data", not ungrounded,
+add("Q5", "Every number in the narrative traces to computed data", not ungrounded,
     ("not found in metrics/drill/drivers: " + ", ".join(sorted(set(ungrounded)))) if ungrounded else "all numbers grounded")
 
 # Q6 intake warnings and risks addressed

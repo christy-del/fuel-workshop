@@ -19,6 +19,13 @@ moved, **what kind** of movement it is, and **what to do** — and to prove each
 6. `03_gl_drill.json` → `prior_actions` — what last month's report committed to.
 7. If QA failed: `05_qa_report.md` — fix exactly what it lists, nothing else.
 
+## When optional files were not provided
+
+Intake checks with status SKIP mean a file was missing (customers, aging, payroll or bank). Do not
+fill the gap with guesses: no customer names without revenue by customer, no overdue detail without
+AR aging, no "new hires" without the payroll register (say "payroll grew by X" instead). Add one line to
+`cash_explanations` or a risk noting what could not be checked and which file would close the gap.
+
 ## Apply what the CFO taught us (closed loop)
 
 - **Learned rules first.** Before you classify a driver, check whether an active rule matches its

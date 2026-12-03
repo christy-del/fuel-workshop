@@ -163,8 +163,12 @@ cash_block["ocf_to_ebitda_band"] = band("ocf_to_ebitda", cash_block["ocf_to_ebit
 
 # ------------------------------------------------------------------ AR / AP / customers
 days = calendar.monthrange(int(cur[:4]), int(cur[5:]))[1]
-ar_rows, ap_rows = W.csv("ar_aging"), W.csv("ap_aging")
-ar_t = sum(num(r["Open Balance"]) for r in ar_rows); ap_t = sum(num(r["Open Balance"]) for r in ap_rows)
+HAS_AR, HAS_AP = W.has("ar_aging"), W.has("ap_aging")
+ar_rows = W.csv("ar_aging") if HAS_AR else []
+ap_rows = W.csv("ap_aging") if HAS_AP else []
+# without aging files, AR / AP come from the balance sheet; aging buckets and debtor detail are unavailable
+ar_t = sum(num(r["Open Balance"]) for r in ar_rows) if HAS_AR else sum(bs(c, cur) for c in ("ar",))
+ap_t = sum(num(r["Open Balance"]) for r in ap_rows) if HAS_AP else sum(bs(c, cur) for c in ("ap",))
 bkt = defaultdict(float)
 for r in ar_rows:
     bkt[r.get("Bucket") or "n/a"] += num(r["Open Balance"])
@@ -180,19 +184,21 @@ non_payroll_cost = sum(a["v"].get(cur, 0) for c, a in S["pl_acct"].items()
 dso = ar_t / rev[cur] * days
 dpo = ap_t / non_payroll_cost * days if non_payroll_cost else None
 overdue = {c: sum(num(r["Open Balance"]) for r in ar_rows if r["Customer"] == c and num(r.get("Days Past Due")) > 0) for c in by_cust}
-top_debtor = max(by_cust.items(), key=lambda x: x[1])
-top_cred = max(by_vend.items(), key=lambda x: x[1])
 o60 = sum(num(r["Open Balance"]) for r in ar_rows if num(r.get("Days Past Due")) > 60)
 arap = dict(ar_total=ar_t, ar_buckets=dict(bkt), dso_days=r2(dso), dso_band=band("dso_days", dso)["band"], dso_range=band("dso_days", dso)["range"],
             ar_top=[dict(customer=c, open=v, overdue=overdue[c], share_pct=r2(v / ar_t * 100)) for c, v in sorted(by_cust.items(), key=lambda x: -x[1])[:5]],
-            ar_overdue_total=sum(overdue.values()), ar_overdue_60_plus=o60, ar_overdue_60_pct=r2(o60 / ar_t * 100),
-            ar_overdue_60_band=band("ar_overdue_60_pct", o60 / ar_t * 100)["band"],
+            ar_overdue_total=sum(overdue.values()) if HAS_AR else None, ar_overdue_60_plus=o60 if HAS_AR else None,
+            ar_overdue_60_pct=r2(o60 / ar_t * 100) if HAS_AR and ar_t else None,
+            ar_overdue_60_band=band("ar_overdue_60_pct", o60 / ar_t * 100)["band"] if HAS_AR and ar_t else None,
+            ar_source="AR aging" if HAS_AR else "balance sheet (AR aging not provided)",
+            ap_source="AP aging" if HAS_AP else "balance sheet (AP aging not provided)",
             overdue_customers=[dict(customer=c, overdue=v, total_open=by_cust[c]) for c, v in sorted(overdue.items(), key=lambda x: -x[1]) if v > 0],
             ap_total=ap_t, dpo_days=r2(dpo), dpo_basis="AP / non-payroll COGS+opex of the month x days",
-            ap_top=[dict(vendor=c, open=v, share_pct=r2(v / ap_t * 100)) for c, v in sorted(by_vend.items(), key=lambda x: -x[1])[:5]],
+            ap_top=[dict(vendor=c, open=v, share_pct=r2(v / ap_t * 100)) for c, v in sorted(by_vend.items(), key=lambda x: -x[1])[:5]] if ap_t else [],
             ccc_days=r2(dso - dpo) if dpo is not None else None)
 
-rbc = W.csv("revenue_by_customer")
+HAS_RBC = W.has("revenue_by_customer")
+rbc = W.csv("revenue_by_customer") if HAS_RBC else [{"Customer": "n/a"}]
 hdr = list(rbc[0].keys())
 col = {month_key(h): h for h in hdr if month_key(h)}
 def cv(r, m): return num(r[col[m]]) if m in col else 0
@@ -201,7 +207,7 @@ churn = [(r["Customer"], cv(r, prev)) for r in rbc if cv(r, prev) > 0 and cv(r, 
 exp = sum(max(0, cv(r, cur) - cv(r, prev)) for r in rbc if cv(r, prev) > 0 and cv(r, cur) > 0)
 con = sum(min(0, cv(r, cur) - cv(r, prev)) for r in rbc if cv(r, prev) > 0 and cv(r, cur) > 0)
 ranked = sorted(((r["Customer"], cv(r, cur)) for r in rbc), key=lambda x: -x[1])
-customers = dict(count_cur=sum(1 for r in rbc if cv(r, cur) > 0 and "various" not in r["Customer"].lower()),
+customers = dict(available=HAS_RBC, count_cur=sum(1 for r in rbc if cv(r, cur) > 0 and "various" not in r["Customer"].lower()),
                  new_logos=[dict(customer=c, revenue=v) for c, v in new], new_total=sum(v for _, v in new),
                  churned=[dict(customer=c, prev_revenue=v) for c, v in churn], churn_total=sum(v for _, v in churn),
                  expansion=exp, contraction=con,
@@ -209,6 +215,11 @@ customers = dict(count_cur=sum(1 for r in rbc if cv(r, cur) > 0 and "various" no
                  top1=dict(customer=ranked[0][0], share_pct=r2(ranked[0][1] / rev[cur] * 100)),
                  top5_share_pct=r2(sum(v for _, v in ranked[:5]) / rev[cur] * 100),
                  top1_band=band("top1_customer_pct", ranked[0][1] / rev[cur] * 100)["band"])
+
+if not HAS_RBC:
+    customers = dict(available=False, count_cur=None, new_logos=[], new_total=0, churned=[], churn_total=0, expansion=0,
+                     contraction=0, bridge_check=None, top1=None, top5_share_pct=None, top1_band=None,
+                     note="revenue by customer not provided: customer bridge and concentration not available")
 
 # ------------------------------------------------------------------ BS ratios
 ca = sum(bs(c, cur) for c in ("cash", "ar", "prepaid", "other_current_assets"))

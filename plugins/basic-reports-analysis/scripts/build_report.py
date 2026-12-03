@@ -116,7 +116,8 @@ LE = N.get("line_explanations", {})
 gm_col = bcol(K["gross_margin_band"])
 r40 = K.get("rule_of_40")
 n_warn = I["summary"]["warnings"]
-open_items = [c for c in I["checks"] if c["status"] != "pass"]
+open_items = [c for c in I["checks"] if c["status"] in ("warn", "fail")]
+skipped = [c for c in I["checks"] if c["status"] == "skip"]
 
 SO_MAP = {"approved": ("#2BBC62", "APPROVED"), "approved_with_changes": ("#864DFE", "APPROVED*"), "rejected": ("#EC4862", "REJECTED")}
 if FB:
@@ -127,7 +128,7 @@ else:
 trust = f"""
 <section class="trust">
   <div class="t-item"><div class="t-h">Inputs (intake)</div><div class="t-v" style="color:{'#2BBC62' if not I['blocked'] else '#EC4862'}">{'OK' if not I['blocked'] else 'BLOCKED'}</div>
-    <div class="t-s">{I['summary']['passed']} checks passed · {n_warn} warnings · {I['summary']['failed']} failed</div></div>
+    <div class="t-s">{I['summary']['passed']} checks passed · {n_warn} warnings · {I['summary']['failed']} failed{(' · ' + str(len(skipped)) + ' skipped (file not provided)') if skipped else ''}</div></div>
   <div class="t-item"><div class="t-h">Explanations (QA)</div><div class="t-v" style="color:{'#2BBC62' if Q['status'] == 'PASS' else '#EC4862'}">{Q['status']}</div>
     <div class="t-s">{sum(c['status'] == 'pass' for c in Q['checks'])}/{len(Q['checks'])} checks · every number traced to source</div></div>
   <div class="t-item"><div class="t-h">Intake warnings to act on</div><div class="t-v" style="color:{'#864DFE' if open_items else '#2BBC62'}">{len(open_items)}</div>
@@ -157,8 +158,8 @@ kpi = f"""
 <div class="kpi-group-label">Balance sheet</div><div class="kpi-row">
 {card('Current ratio', f"{R['current_ratio']}x", bchip(R['current_ratio_band']), bcol(R['current_ratio_band']))}
 {card('Debt / equity', f"{R['debt_to_equity']}x", bchip(R['debt_to_equity_band']), bcol(R['debt_to_equity_band']))}
-{card('AR', money(A['ar_total']), f"{bchip(A['dso_band'])} overdue {money(A['ar_overdue_total'])}", bcol(A['dso_band']), f"DSO {A['dso_days']} days")}
-{card('AP', money(A['ap_total']), f"top: {e(A['ap_top'][0]['vendor'])} {pc(A['ap_top'][0]['share_pct'])}", '#2BBC62', f"DPO {A['dpo_days']} days")}
+{card('AR', money(A['ar_total']), f"{bchip(A['dso_band'])} " + (f"overdue {money(A['ar_overdue_total'])}" if A.get('ar_overdue_total') is not None else "no aging provided"), bcol(A['dso_band']), f"DSO {A['dso_days']} days")}
+{card('AP', money(A['ap_total']), (f"top: {e(A['ap_top'][0]['vendor'])} {pc(A['ap_top'][0]['share_pct'])}" if A['ap_top'] else "from balance sheet"), '#2BBC62', f"DPO {A['dpo_days']} days")}
 {card('Working capital', money(R['working_capital']), f"{money(R['working_capital_change'])} MoM · {R['working_capital_x_monthly_rev']}x monthly revenue", '#11B3E7')}
 </div>
 <div class="headline-row">
@@ -247,12 +248,14 @@ cf_tbl = (f'<table><thead><tr><th>Account</th><th class="num">Opening</th><th cl
           f'<div class="flat-note">Investing: {money(C["cfi"][cur])} (CapEx {money(C["capex_cur"])}). Financing: {money(C["cff"][cur])} (loan repayment).</div>')
 CE = N.get("cash_explanations", {})
 cf_expl = "".join(f'<div class="callout"><b>{e(k.upper())}:</b> {e(v)}</div>' for k, v in CE.items())
-aging = " · ".join(f"{e(k)} {money(v)}" for k, v in sorted(A["ar_buckets"].items()))
+aging = " · ".join(f"{e(k)} {money(v)}" for k, v in sorted(A["ar_buckets"].items())) or "not provided"
 debt_rows = "".join(f'<tr><td>{e(t["customer"])}</td><td class="num">{money(t["open"])}</td><td class="num">{pc(t["share_pct"])}</td>'
                     f'<td class="num" style="color:{"#EC4862" if t["overdue"] else "inherit"}">{money(t["overdue"])}</td></tr>' for t in A["ar_top"])
 cred_rows = "".join(f'<tr><td>{e(t["vendor"])}</td><td class="num">{money(t["open"])}</td><td class="num">{pc(t["share_pct"])}</td></tr>' for t in A["ap_top"])
+ar_note = (f'Over 60 days: {money(A["ar_overdue_60_plus"])} ({pc(A["ar_overdue_60_pct"])}).' if A.get("ar_overdue_60_plus") is not None
+           else f'Source: {e(A.get("ar_source", ""))}; aging buckets and overdue detail not available.')
 arap = (f'<div class="two"><div><h3 class="sub-title">AR {money(A["ar_total"])} · DSO {A["dso_days"]} days {bchip(A["dso_band"])}</h3><p class="note wide">Aging: {aging}. '
-        f'Over 60 days: {money(A["ar_overdue_60_plus"])} ({pc(A["ar_overdue_60_pct"])}).</p>'
+        f'{ar_note}</p>'
         f'<table><thead><tr><th>Top debtors</th><th class="num">Open</th><th class="num">Share</th><th class="num">Overdue</th></tr></thead><tbody>{debt_rows}</tbody></table></div>'
         f'<div><h3 class="sub-title">AP {money(A["ap_total"])} · DPO {A["dpo_days"]} days</h3><p class="note wide">{e(A["dpo_basis"])}.</p>'
         f'<table><thead><tr><th>Top creditors</th><th class="num">Open</th><th class="num">Share</th></tr></thead><tbody>{cred_rows}</tbody></table></div></div>')
@@ -263,7 +266,7 @@ ratios = "".join(f'<div class="metric-note-row"><div class="m-label">{l}</div><d
     ("Interest coverage", f"{R['interest_coverage']}x", bchip(R["interest_coverage_band"])),
     ("Working capital", money(R["working_capital"]), f"{money(R['working_capital_change'])} MoM — trend matters more than a fixed benchmark")))
 
-cust = (f'<div class="metric-note-row"><div class="m-label">Customers</div><div class="m-value">{CU["count_cur"]}</div><div class="m-note">new: '
+cust = (f'<p class="note wide">Revenue by customer was not provided, so the customer bridge and concentration are not available. Add the file to 01_inputs to enable them.</p>' if CU.get("available") is False else None) or (f'<div class="metric-note-row"><div class="m-label">Customers</div><div class="m-value">{CU["count_cur"]}</div><div class="m-note">new: '
         + ", ".join(f"{e(n['customer'])} {money(n['revenue'])}" for n in CU["new_logos"]) + f'; churned: {len(CU["churned"])}</div></div>'
         f'<div class="metric-note-row"><div class="m-label">Revenue bridge</div><div class="m-value">{money(CU["new_total"] + CU["expansion"] + CU["contraction"] - CU["churn_total"])}</div>'
         f'<div class="m-note">new {money(CU["new_total"])} + expansion {money(CU["expansion"])} − contraction {money(abs(CU["contraction"]))} − churn {money(CU["churn_total"])} {"✓ ties to P&amp;L" if CU["bridge_check"] else "✗ does not tie"}</div></div>'
@@ -280,7 +283,7 @@ fu_rows = "".join(f'<tr><td class="note">{e(f.get("ref", ""))}</td><td class="ca
 followups = (f'<table><thead><tr><th>Ref</th><th>Action from last month</th><th>Status</th><th>Evidence</th></tr></thead><tbody>{fu_rows}</tbody></table>'
              if fu_rows else f'<p class="note wide">No actions to follow up: no run found for {e(D.get("prior_period", "the previous period"))}. From next month this section tracks every action committed here.</p>')
 
-ST = {"pass": ("#2BBC62", "PASS"), "warn": ("#864DFE", "WARN"), "fail": ("#EC4862", "FAIL")}
+ST = {"pass": ("#2BBC62", "PASS"), "warn": ("#864DFE", "WARN"), "fail": ("#EC4862", "FAIL"), "skip": ("#9CA3AF", "SKIP")}
 ichk = "".join(f'<tr><td>{c["id"]}</td><td>{e(c["check"])}</td><td>{chip(ST[c["status"]][1], ST[c["status"]][0])}</td><td class="note wide">{e(c["detail"])}</td></tr>' for c in I["checks"])
 qchk = "".join(f'<tr><td>{c["id"]}</td><td>{e(c["check"])}</td><td>{chip(ST[c["status"]][1], ST[c["status"]][0])}</td><td class="note wide">{e(c["detail"])}</td></tr>' for c in Q["checks"])
 steps = [("1. Intake — completeness & integrity", "01_intake_checks.json", "script"), ("2. Statements analysis — P&L, CF, ratios", "02_metrics.json", "script"),

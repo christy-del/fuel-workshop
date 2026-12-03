@@ -10,6 +10,7 @@ PL_CATS = {"revenue", "cogs", "sm", "rnd", "ga", "da", "interest", "tax", "other
 BS_CATS = {"cash", "ar", "prepaid", "fixed_assets", "other_current_assets", "other_assets", "ap", "accrued",
            "deferred_revenue", "debt", "other_current_liabilities", "other_liabilities", "equity"}
 ROLES_SINGLE = ["gl_detail", "revenue_by_customer", "ar_aging", "ap_aging", "payroll"]
+OPTIONAL = {"revenue_by_customer", "ar_aging", "ap_aging", "payroll", "bank_statements"}   # GL + statements are required
 NORM_CLASSES = {"one_time", "temporary", "error", "recurring", "variable", "timing"}
 
 
@@ -27,17 +28,26 @@ def main(ws, period):
     inp = os.path.join(ws, "01_inputs", period)
 
     files = dm.get("files", {})
+    unavailable = dm.get("unavailable") or {}
     for role in ROLES_SINGLE:
         pat = files.get(role)
         if not pat:
-            errs.append(f"data_map.files.{role} not set (use null + reason in data_map.unavailable if truly missing)")
+            if role in OPTIONAL and role in unavailable:
+                warns.append(f"{role} not provided ({unavailable[role]}) - the checks that need it will be skipped")
+            elif role in OPTIONAL:
+                errs.append(f"data_map.files.{role} not set: give a pattern, or null + a reason in data_map.unavailable.{role}")
+            else:
+                errs.append(f"data_map.files.{role} not set - required")
             continue
         hits = glob.glob(os.path.join(inp, pat))
         if len(hits) != 1:
             errs.append(f"data_map.files.{role} pattern '{pat}' matches {len(hits)} files in 01_inputs/{period} (need exactly 1)")
     banks = files.get("bank_statements") or []
     if not banks:
-        errs.append("data_map.files.bank_statements: list at least one pattern")
+        if "bank_statements" in unavailable:
+            warns.append(f"bank_statements not provided ({unavailable['bank_statements']}) - bank vs books check will be skipped")
+        else:
+            errs.append("data_map.files.bank_statements: list at least one pattern, or [] + a reason in data_map.unavailable.bank_statements")
     for pat in banks:
         if len(glob.glob(os.path.join(inp, pat))) != 1:
             errs.append(f"bank pattern '{pat}' does not match exactly 1 file")

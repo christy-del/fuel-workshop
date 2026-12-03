@@ -36,6 +36,11 @@ and tolerances from `thresholds.json`. It writes `02_working/<period>/01_intake_
 | C15 | Duplicate postings (same counterparty + reference + amount) | warn — books error |
 | C16 | AR overdue profile | warn — business risk |
 
+Only the three statements and the GL are required. Revenue by customer, AR/AP aging, payroll and bank
+statements are optional: when one is not provided (null in `data_map.files`), the checks that need it
+show **SKIP** — they are not failures. Tell the CFO in one line which checks were skipped and which file
+would enable them.
+
 ## What you do with the result
 
 - **Exit code 2 (BLOCKED):** stop the workflow. Show each failing check with its detail and say

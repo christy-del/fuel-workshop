@@ -54,7 +54,7 @@ for a in M["account_variance"]:
                       current_month_lines=sorted(lines_cur[a["account"]], key=lambda x: -abs(x["amount"]))[:6] if a["line"] != "revenue" else []))
 
 # payroll evidence
-pr = W.csv("payroll")
+pr = W.csv("payroll") if W.has("payroll") else []   # optional: without it, no headcount evidence
 lab = lambda k: f"{MONTHS[int(k[5:]) - 1]} {k[:4]}"
 pay = {}
 for dep, acct in (W.dm.get("payroll_department_map") or {}).items():

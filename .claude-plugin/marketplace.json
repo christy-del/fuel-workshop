@@ -5,20 +5,20 @@
   },
   "metadata": {
     "description": "Workshop kit: build accurate finance automations on Claude. Two plugins: finance-context-builder and basic-reports-analysis.",
-    "version": "1.2.0"
+    "version": "1.3.0"
   },
   "plugins": [
     {
       "name": "finance-context-builder",
       "source": "./plugins/finance-context-builder",
       "description": "Builds and updates the finance context (data map, account mapping, thresholds, known events) by scanning the company folder and a 5-7 question CFO interview.",
-      "version": "1.2.0"
+      "version": "1.3.0"
     },
     {
       "name": "basic-reports-analysis",
       "source": "./plugins/basic-reports-analysis",
       "description": "Monthly P&L / cash-flow / balance-sheet analysis as a closed loop: intake integrity checks, script-computed metrics, model-written insights under CFO-approved learned rules, a QA gate, a fixed-template HTML report, CFO sign-off and lessons that feed the next run.",
-      "version": "1.2.0"
+      "version": "1.3.0"
     }
   ]
 }

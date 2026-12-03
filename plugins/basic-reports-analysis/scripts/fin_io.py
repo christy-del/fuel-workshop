@@ -48,7 +48,18 @@ class Workspace:
         return hits[0]
 
     def bank_paths(self):
-        return [p for pat in self.dm["files"]["bank_statements"] for p in glob.glob(os.path.join(self.inp, pat))]
+        return [p for pat in (self.dm["files"].get("bank_statements") or []) for p in glob.glob(os.path.join(self.inp, pat))]
+
+    # Required: the three statements + GL. Everything else is optional: when a file is not
+    # provided (data_map.files[role] is null / missing, or the pattern finds nothing), the checks
+    # and metrics that need it are SKIPPED and the report says so - the run is not blocked.
+    OPTIONAL = ("revenue_by_customer", "ar_aging", "ap_aging", "payroll", "bank_statements")
+
+    def has(self, role):
+        if role == "bank_statements":
+            return bool(self.bank_paths())
+        pat = self.dm["files"].get(role)
+        return bool(pat) and len(glob.glob(os.path.join(self.inp, pat))) == 1
 
     def csv(self, role_or_path):
         p = role_or_path if os.path.exists(str(role_or_path)) else self.path(role_or_path)

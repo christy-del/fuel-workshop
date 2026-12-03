@@ -50,6 +50,11 @@ report → CFO sign-off + feedback (06_cfo_feedback.json)
 The model does not learn; the system does — through written, CFO-approved memory. Agents never
 loosen a threshold, delete a rule or change code by themselves, and a learned rule never overrides the data.
 
+## Inputs
+
+**Required:** P&L, balance sheet and cash flow (monthly, ideally 13+ months) and GL detail.
+**Optional:** revenue by customer, AR/AP aging, payroll register, bank statements. Without them the related checks are skipped (shown as SKIP) and the report says what was not checked.
+
 ## Folder contract
 
 ```

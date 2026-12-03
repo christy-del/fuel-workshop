@@ -106,6 +106,11 @@ you: `learned_rules.json` (classification rules learned from CFO feedback, read 
 and `improvement_backlog.md` (candidates for new checks, for the skill owner).
 
 Rules:
+- **Required inputs:** P&L, balance sheet, cash flow and GL detail. **Optional:** revenue by customer,
+  AR/AP aging, payroll register, bank statements. If an optional file does not exist, set
+  `data_map.files.<role>` to `null` (bank statements: `[]`) and give the reason in
+  `data_map.unavailable.<role>` (e.g. "not exported, CFO 2026-12-03"). The analysis then skips the checks
+  that need it and the report says what was not checked. Never invent a pattern for a missing file.
 - File-name **patterns**, not exact names (e.g. `AR_aging_*.csv`), so next month works unchanged.
 - Thresholds and mappings live **only** here, never inside a workflow skill. Logic in skills,
   settings in context.
